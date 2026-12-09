@@ -1,0 +1,122 @@
+/* ==========================================================================
+   GENU – Trang "Học cùng Genu" (ver02)
+   Nạp sau style.css + home.css (dùng chung màu, font, nút, header, footer).
+   File này chỉ thêm các mục riêng: mở đầu, môn học, các bước của buổi học, xem tiếp.
+   ========================================================================== */
+
+/* ---------- 1. Mở đầu: nền hero như trang chủ nhưng thấp hơn, robot bên phải ---------- */
+.page-hero { min-height: 0; padding: 150px 0 90px; }
+@media (min-width: 900px) { .page-hero { padding: 150px 0 90px; } }
+.page-hero .hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 420px); }
+.page-hero .hero-lead { margin: 18px 0 30px; }
+.page-hero-visual {
+  position: relative; justify-self: end; width: 100%; max-width: 420px; aspect-ratio: 1;
+  border-radius: 50%; background: linear-gradient(160deg, #DCE6FF, #BCCFFF);
+}
+.page-hero-visual img { position: absolute; inset: -6% -6% 0; width: 112%; height: auto; }
+
+/* ---------- 2. Con học gì cùng Genu ---------- */
+.subjects { --bg: #fff; }
+.subject-list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+.subject {
+  padding: 24px; border-radius: 24px; background: var(--gray);
+  transition: transform .25s ease, background-color .25s, box-shadow .25s;
+}
+.subject:hover { transform: translateY(-4px); background: #fff; box-shadow: 0 24px 48px -22px rgba(11, 18, 32, .22), 0 4px 14px -6px rgba(11, 18, 32, .08); }
+.subject-ic, .way-ic {
+  display: grid; place-items: center; width: 52px; height: 52px; margin-bottom: 18px;
+  border-radius: 16px; background: var(--blue); color: #fff;
+}
+.subject-ic.is-ink, .way-ic.is-ink { background: var(--ink); }
+.subject-ic .ic, .way-ic .ic { width: 24px; height: 24px; stroke-width: 2; }
+.subject h3 { font-size: 18px; margin-bottom: 6px; }
+.subject p { font-size: 15px; line-height: 1.55; color: var(--ink-2); }
+.subjects-note { margin-top: 18px; font-size: 14px; color: var(--ink-2); }
+
+/* ---------- 3. Một buổi học diễn ra thế nào ---------- */
+.session { --bg: var(--gray); }
+.session-figure { margin: 0 0 64px; }
+.session-media {
+  position: relative; overflow: hidden; aspect-ratio: 5 / 2; border-radius: 32px;
+  background:
+    radial-gradient(rgba(10, 33, 96, .07) 2px, transparent 2.5px) 0 0 / 28px 28px,
+    #E3F3FF;
+}
+.session-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.session-media-ph {
+  position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 8px;
+  color: var(--ink-2); font-size: 14px; font-weight: 600;
+}
+.session-media-ph .ic { width: 56px; height: 56px; color: var(--blue); opacity: .55; stroke-width: 1.6; }
+.session-media-ph span { opacity: .7; }
+.session-figure figcaption { margin-top: 12px; font-size: 14px; color: var(--ink-2); text-align: center; }
+
+/* Dòng thời gian 5 bước: số tròn bên trái nối bằng một đường dọc */
+.steps { position: relative; display: grid; gap: 16px; }
+.step { position: relative; display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 24px; align-items: start; }
+.step:not(:last-child)::before {
+  content: ""; position: absolute; left: 27px; top: 56px; bottom: -16px; width: 2px;
+  background: repeating-linear-gradient(to bottom, rgba(37, 87, 240, .3) 0 6px, transparent 6px 12px);
+}
+.step-num {
+  display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%;
+  background: var(--blue); color: #fff; font: 700 22px/1 var(--font-h);
+  box-shadow: 0 0 0 6px var(--gray);
+}
+.step-body { padding: 22px 26px; border-radius: 24px; background: #fff; }
+.step-body h3 { font-size: 18px; margin-bottom: 6px; }
+.step-body > p { font-size: 15px; line-height: 1.6; color: var(--ink-2); }
+
+.ways { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
+.way { padding: 22px; border-radius: 20px; background: var(--tint); }
+.way-ic { margin-bottom: 14px; }
+.way-kicker { font-size: 13px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--blue); }
+.way h4 { margin: 2px 0 6px; font: 700 17px/1.3 var(--font-h); letter-spacing: -.02em; }
+.way p:last-child { font-size: 15px; line-height: 1.55; color: var(--ink-2); }
+
+.session-note {
+  display: flex; align-items: flex-start; gap: 12px; margin-top: 32px; padding: 18px 22px;
+  border-radius: 20px; background: #fff; border: 1px dashed rgba(37, 87, 240, .35);
+  font-weight: 500;
+}
+.session-note .ic { width: 22px; height: 22px; flex: none; margin-top: 2px; color: var(--blue); stroke-width: 2.6; }
+
+/* ---------- 4. Xem tiếp ---------- */
+.next { --bg: #fff; padding: 80px 0 100px; }
+.next-title { font-size: 22px; margin-bottom: 20px; }
+.next-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.next-card {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 22px 24px; border-radius: 20px; background: var(--gray); color: var(--ink);
+  font: 600 16px/1.3 var(--font-h); text-decoration: none;
+  transition: transform .2s ease, background-color .2s, color .2s;
+}
+.next-card .ic { width: 22px; height: 22px; color: var(--blue); transition: transform .2s ease; }
+.next-card:hover { transform: translateY(-2px); background: var(--tint); }
+.next-card:hover .ic { transform: translateX(4px); }
+.next-card.is-primary { background: var(--blue); color: #fff; }
+.next-card.is-primary .ic { color: #fff; }
+.next-card.is-primary:hover { background: var(--blue-d); }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1100px) {
+  .subject-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 899px) {
+  .page-hero { padding: 116px 0 64px; }
+  .page-hero .hero-grid { grid-template-columns: 1fr; }
+  .page-hero-visual { justify-self: center; max-width: 300px; }
+  .ways, .next-list { grid-template-columns: 1fr; }
+  .session-media { border-radius: 18px; }
+}
+@media (max-width: 560px) {
+  .subject-list { grid-template-columns: 1fr; }
+  .step { grid-template-columns: 40px minmax(0, 1fr); gap: 14px; }
+  .step-num { width: 40px; height: 40px; font-size: 17px; }
+  .step:not(:last-child)::before { left: 19px; top: 40px; }
+  .step-body { padding: 18px; }
+}
+
+/* Mục đầu trang (không còn phần mở đầu riêng): chừa chỗ cho header cố định phía trên breadcrumb */
+.sec.is-first { padding-top: 168px; }
+@media (max-width: 899px) { .sec.is-first { padding-top: 136px; } }

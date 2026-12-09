@@ -1,0 +1,916 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Genu – UI Kit</title>
+  <meta name="robots" content="noindex" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap&subset=vietnamese" rel="stylesheet" />
+  <!-- Cùng thứ tự nạp như các trang thật: component hiển thị ở đây chính là component của site -->
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/home.css" />
+  <link rel="stylesheet" href="assets/css/learn.css" />
+  <link rel="stylesheet" href="assets/css/ui-kit.css" />
+</head>
+<body>
+
+<!-- ================= SVG SPRITE (giống index.html) ================= -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="bot-mini" viewBox="0 0 120 110">
+      <line x1="60" y1="24" x2="60" y2="10" stroke="#23305C" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="60" cy="9" r="7" fill="var(--bot, #4FB3FF)" stroke="#23305C" stroke-width="3.5"/>
+      <rect x="5" y="46" width="18" height="30" rx="9" fill="var(--bot, #4FB3FF)" stroke="#23305C" stroke-width="4.5"/>
+      <rect x="97" y="46" width="18" height="30" rx="9" fill="var(--bot, #4FB3FF)" stroke="#23305C" stroke-width="4.5"/>
+      <rect x="14" y="24" width="92" height="78" rx="39" fill="#fff" stroke="#23305C" stroke-width="5"/>
+      <rect x="26" y="38" width="68" height="50" rx="25" fill="#1F2A55"/>
+      <ellipse cx="47" cy="60" rx="6.5" ry="8.5" fill="#7CF3FF"/>
+      <ellipse cx="73" cy="60" rx="6.5" ry="8.5" fill="#7CF3FF"/>
+      <path d="M52 73 Q60 80 68 73" fill="none" stroke="#7CF3FF" stroke-width="4" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-languages" viewBox="0 0 24 24"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+    <symbol id="i-shapes" viewBox="0 0 24 24"><path d="M8.3 10a.7.7 0 0 1-.626-1.079L11.4 3a.7.7 0 0 1 1.198-.043L16.3 8.9a.7.7 0 0 1-.572 1.1Z"/><rect x="3" y="14" width="7" height="7" rx="1"/><circle cx="17.5" cy="17.5" r="3.5"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></symbol>
+    <symbol id="i-video" viewBox="0 0 24 24"><path d="m16 13 5.22 3.48a.5.5 0 0 0 .78-.42V7.87a.5.5 0 0 0-.75-.43L16 10.5"/><rect x="2" y="6" width="14" height="12" rx="2"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.5l2.94 5.96 6.56.95-4.75 4.63 1.12 6.54L12 17.5l-5.87 3.08 1.12-6.54L2.5 9.41l6.56-.95L12 2.5Z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2Z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7Z"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/></symbol>
+    <symbol id="i-smile" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><path d="M9 9h.01M15 9h.01"/></symbol>
+    <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M9.94 14.5A2 2 0 0 0 8.5 13.06l-6.13-1.58a.5.5 0 0 1 0-.96L8.5 8.94A2 2 0 0 0 9.94 7.5l1.58-6.13a.5.5 0 0 1 .96 0L14.06 7.5A2 2 0 0 0 15.5 8.94l6.13 1.58a.5.5 0 0 1 0 .96L15.5 13.06a2 2 0 0 0-1.44 1.44l-1.58 6.13a.5.5 0 0 1-.96 0Z"/><path d="M20 3v4M22 5h-4"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1Z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5Z"/></symbol>
+    <symbol id="i-hand" viewBox="0 0 24 24"><path d="M18 11V6a2 2 0 0 0-4 0v0"/><path d="M14 10V4a2 2 0 0 0-4 0v2"/><path d="M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M11 18h2"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></symbol>
+    <symbol id="i-plug" viewBox="0 0 24 24"><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/></symbol>
+    <symbol id="i-message" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="i-chevron-l" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+    <symbol id="i-chevron-r" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+  </defs>
+</svg>
+
+<div class="kit">
+
+<!-- ================= MỤC LỤC ================= -->
+<aside class="kit-side">
+  <div class="kit-brand">
+    <svg class="logo-bot" aria-hidden="true"><use href="#bot-mini"/></svg>
+    <b>Genu</b><span>UI KIT</span>
+  </div>
+  <p class="kit-ver">ver02 · style.css + home.css + learn.css</p>
+  <nav class="kit-toc" aria-label="Mục lục UI Kit">
+    <p class="kit-toc-h">Nền tảng</p>
+    <a href="#mau">Màu sắc</a>
+    <a href="#chu">Kiểu chữ</a>
+    <a href="#hinh-khoi">Bo góc &amp; đổ bóng</a>
+    <a href="#bo-cuc">Bố cục &amp; khoảng cách</a>
+    <a href="#icon">Icon</a>
+    <p class="kit-toc-h">Thành phần cơ bản</p>
+    <a href="#nut">Nút</a>
+    <a href="#link">Liên kết</a>
+    <a href="#chip">Chip &amp; nhãn</a>
+    <a href="#o-icon">Ô icon</a>
+    <a href="#form">Ô nhập liệu</a>
+    <a href="#chon-mau">Chọn màu</a>
+    <a href="#dieu-huong">Điều hướng carousel</a>
+    <a href="#loader">Đang tải</a>
+    <p class="kit-toc-h">Khối nội dung</p>
+    <a href="#dau-muc">Đầu mục</a>
+    <a href="#the">Thẻ (card)</a>
+    <a href="#tinh-nang">Slide tính năng</a>
+    <a href="#buoc">Các bước</a>
+    <a href="#ghi-chu">Ghi chú &amp; cam kết</a>
+    <a href="#hoi-dap">Hỏi đáp (FAQ)</a>
+    <a href="#tro-chuyen">Hội thoại</a>
+    <a href="#thong-bao">Thông báo</a>
+    <a href="#video">Khung video</a>
+    <a href="#phieu">Phiếu đăng ký</a>
+    <a href="#popup">Popup</a>
+    <p class="kit-toc-h">Khung trang</p>
+    <a href="#header">Header</a>
+    <a href="#breadcrumb">Breadcrumb</a>
+    <a href="#footer">Footer</a>
+  </nav>
+</aside>
+
+<main class="kit-main" id="main">
+
+  <header class="kit-intro">
+    <span class="eyebrow"><svg class="ic c-sky" aria-hidden="true"><use href="#i-grid"/></svg> Thư viện component</span>
+    <h1>Genu UI Kit</h1>
+    <p>Mọi component dùng chung của website Genu (ver02) ở cùng một chỗ. Trang này nạp <code>style.css</code> → <code>home.css</code> → <code>learn.css</code> đúng như trang thật, nên thứ bạn thấy ở đây là thứ sẽ hiện trên site. Bấm <b>Xem mã</b> dưới mỗi khung để lấy HTML, rồi dán vào trang.</p>
+  </header>
+
+  <!-- ==================================================================
+       NỀN TẢNG
+       ================================================================== -->
+  <p class="kit-group-h">Nền tảng</p>
+
+  <section class="kit-sec" id="mau">
+    <h2>Màu sắc</h2>
+    <p>Bảng màu tối giản: trắng, xám nhạt, đen mực và một màu nhấn xanh dương. Giá trị bên dưới được đọc trực tiếp từ biến CSS, nên luôn khớp với file CSS hiện tại.</p>
+
+    <h3 class="kit-sub">Màu chính</h3>
+    <div class="kit-box" data-code="none"><div class="kit-demo"><div class="kit-swatches" data-tokens="--blue|Xanh chủ đạo: nút, link, chữ nhấn;--blue-d|Xanh khi hover nút;--ink|Chữ chính, nền tối, nút tối;--ink-2|Chữ phụ, lời dẫn;--cream|Nền trang (trắng);--gray|Nền phụ, thẻ nhạt, ô nhập;--tint|Xanh rất nhạt: hover, nền nhấn"></div></div></div>
+
+    <h3 class="kit-sub">Màu phụ &amp; nền section</h3>
+    <div class="kit-box" data-code="none"><div class="kit-demo"><div class="kit-swatches" data-tokens="--sky-l|Nền hover link menu;--cyan|Xanh nhạt (tên biến cũ);--yellow|Xanh rất nhạt (tên biến cũ);#E3F3FF|Nền hero, ô ảnh minh hoạ;#123A9E|Nền section AI và CTA;#FFD23F|Chữ nhấn trên nền xanh đậm (.ai .hl);#D02F7A|Chữ báo lỗi form;--line|Viền mảnh mặc định"></div></div></div>
+
+    <h3 class="kit-sub">Màu robot (chỉ dùng cho chấm chọn màu sản phẩm)</h3>
+    <div class="kit-box" data-code="none"><div class="kit-demo"><div class="kit-swatches" data-tokens="#4FB3FF|Xanh Bầu Trời;#FF7EB6|Hồng Kẹo Ngọt;#FFC93C|Vàng Nắng Mai;#3FCF9F|Xanh Bạc Hà;#A78BFA|Tím Mộng Mơ"></div></div></div>
+  </section>
+
+  <section class="kit-sec" id="chu">
+    <h2>Kiểu chữ</h2>
+    <p>Một font duy nhất: <b>Be Vietnam Pro</b> (400 · 500 · 600 · 700), hỗ trợ đủ dấu tiếng Việt. Tiêu đề đậm 700, khoảng chữ âm nhẹ.</p>
+    <div class="kit-box" data-code="none">
+      <div class="kit-demo">
+        <div class="kit-type">
+          <div class="kit-type-row"><code>.hero-title<br>32–54px / 700</code><p class="hero-title" style="margin:0;font-weight:700">Người bạn robot AI</p></div>
+          <div class="kit-type-row"><code>.sec-title (+ .hl)<br>26–38px / 700</code><h2 class="sec-title" style="margin:0">Genu làm được gì cho <span class="hl">gia đình bạn</span></h2></div>
+          <div class="kit-type-row"><code>.feat-body h3<br>22–28px / 700</code><div class="feat-body"><h3 style="margin:0">Dạy bé học</h3></div></div>
+          <div class="kit-type-row"><code>Card h3<br>17–18px / 700</code><h3 style="font-size:18px">Trò chuyện và đồng hành</h3></div>
+          <div class="kit-type-row"><code>.hero-lead<br>15–17px / ink-2</code><p class="hero-lead" style="margin:0">Genu giúp học sinh tiểu học chủ động khám phá kiến thức.</p></div>
+          <div class="kit-type-row"><code>body<br>16px / 1.6</code><p>Genu cùng con học bài, ôn từ vựng, luyện đọc và làm toán theo chương trình tiểu học.</p></div>
+          <div class="kit-type-row"><code>.sec-lead<br>16px / ink-2</code><p class="sec-lead">Những điều bố mẹ hay hỏi trước khi đón Genu về nhà.</p></div>
+          <div class="kit-type-row"><code>.color-kicker / .way-kicker<br>13px / 600 / HOA</code><p class="color-kicker">Màu đang chọn</p></div>
+          <div class="kit-type-row"><code>.field-err<br>13px / 700</code><p class="field-err">Vui lòng nhập số điện thoại.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="kit-sec" id="hinh-khoi">
+    <h2>Bo góc &amp; đổ bóng</h2>
+    <p>Bo tròn nhiều, bóng mềm và nhạt. Nút, chip, menu luôn bo dạng viên thuốc (999px).</p>
+    <h3 class="kit-sub">Bo góc</h3>
+    <div class="kit-box" data-code="none"><div class="kit-demo is-gray"><div class="kit-tiles">
+      <div class="kit-tile"><i style="border-radius:var(--r-sm)"></i><b>14px</b><code>--r-sm</code></div>
+      <div class="kit-tile"><i style="border-radius:var(--r-md)"></i><b>22px</b><code>--r-md</code></div>
+      <div class="kit-tile"><i style="border-radius:var(--r-lg)"></i><b>32px</b><code>--r-lg</code></div>
+      <div class="kit-tile"><i style="border-radius:var(--r-xl)"></i><b>44px</b><code>--r-xl</code></div>
+      <div class="kit-tile"><i style="border-radius:999px"></i><b>999px</b><code>viên thuốc</code></div>
+    </div></div></div>
+    <h3 class="kit-sub">Đổ bóng</h3>
+    <div class="kit-box" data-code="none"><div class="kit-demo is-gray"><div class="kit-tiles">
+      <div class="kit-tile"><i style="border-radius:20px;box-shadow:0 0 0 1px var(--line)"></i><b>Viền mảnh</b><code>--line</code></div>
+      <div class="kit-tile"><i style="border-radius:20px;box-shadow:var(--sh-sm)"></i><b>Nhỏ</b><code>--sh-sm</code></div>
+      <div class="kit-tile"><i style="border-radius:20px;box-shadow:var(--sh)"></i><b>Vừa</b><code>--sh</code></div>
+      <div class="kit-tile"><i style="border-radius:20px;box-shadow:var(--sh-lg)"></i><b>Lớn</b><code>--sh-lg</code></div>
+    </div></div></div>
+  </section>
+
+  <section class="kit-sec" id="bo-cuc">
+    <h2>Bố cục &amp; khoảng cách</h2>
+    <p>Nội dung nằm trong <code>.container</code>; mỗi mục lớn là <code>.sec</code>, đổi màu nền bằng biến <code>--bg</code>.</p>
+    <div class="kit-box" data-code="none">
+      <table class="kit-table">
+        <thead><tr><th>Biến / class</th><th>Giá trị</th><th>Dùng cho</th></tr></thead>
+        <tbody>
+          <tr><td><code>--container</code></td><td>1320px</td><td>Bề rộng tối đa khung nội dung</td></tr>
+          <tr><td><code>--gutter</code></td><td>clamp(20px, 5vw, 96px)</td><td>Lề hai bên</td></tr>
+          <tr><td><code>.sec</code></td><td>padding 110px 0 · 84px (&lt; 900px)</td><td>Khoảng cách trên/dưới mỗi mục</td></tr>
+          <tr><td><code>.sec.is-first</code></td><td>padding-top 168px · 136px</td><td>Mục đầu trang con (chừa chỗ cho header cố định)</td></tr>
+          <tr><td><code>.sec-head</code></td><td>max 760px, cách nội dung 64px</td><td>Tiêu đề mục căn giữa</td></tr>
+          <tr><td>Điểm gãy</td><td>1100 · 960 · 899 · 560px</td><td>Menu thu gọn ở 960px; lưới 2 cột về 1 cột ở 899px</td></tr>
+          <tr><td><code>--spring</code></td><td>cubic-bezier(.34, 1.56, .64, 1)</td><td>Chuyển động nảy nhẹ khi hover</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="kit-sec" id="icon">
+    <h2>Icon</h2>
+    <p>Icon nét (stroke 2.2px) đặt trong SVG sprite ở đầu mỗi trang. Gọi bằng <code>&lt;svg class="ic"&gt;&lt;use href="#i-tên"/&gt;&lt;/svg&gt;</code>; màu theo <code>currentColor</code>. Bấm vào icon để chép mã.</p>
+    <div class="kit-box" data-code="none"><div class="kit-demo"><div class="kit-icons" id="kit-icons"></div></div></div>
+    <h3 class="kit-sub">Mascot thu nhỏ</h3>
+    <div class="kit-box">
+      <div class="kit-demo">
+        <svg class="logo-bot" style="width:72px;height:66px" aria-hidden="true"><use href="#bot-mini"/></svg>
+        <svg class="logo-bot" style="--bot:#FF7EB6;width:72px;height:66px" aria-hidden="true"><use href="#bot-mini"/></svg>
+        <svg class="logo-bot" style="--bot:#3FCF9F;width:72px;height:66px" aria-hidden="true"><use href="#bot-mini"/></svg>
+      </div>
+      <div class="kit-meta"><span>Symbol <code>#bot-mini</code> · đổi màu thân bằng biến <code>--bot</code></span></div>
+    </div>
+  </section>
+
+  <!-- ==================================================================
+       THÀNH PHẦN CƠ BẢN
+       ================================================================== -->
+  <p class="kit-group-h">Thành phần cơ bản</p>
+
+  <section class="kit-sec" id="nut">
+    <h2>Nút</h2>
+    <p>Dùng <code>&lt;a class="btn"&gt;</code> khi chuyển trang, <code>&lt;button class="btn"&gt;</code> khi thực hiện hành động. Mỗi vùng chỉ nên có một nút chính.</p>
+
+    <h3 class="kit-sub">Kiểu</h3>
+    <div class="kit-box">
+      <div class="kit-demo">
+        <a class="btn" href="#">Đăng ký sớm</a>
+        <a class="btn btn-ghost" href="#">Xem ứng dụng</a>
+        <a class="btn btn-dark" href="#">Gửi thông tin</a>
+        <a class="btn btn-sky" href="#">Xem chi tiết robot</a>
+      </div>
+      <div class="kit-meta"><span><code>.btn</code> chính · <code>.btn-ghost</code> viền · <code>.btn-dark</code> đen mực · <code>.btn-sky</code> (= chính, dùng khi cần ghi đè màu)</span></div>
+    </div>
+
+    <h3 class="kit-sub">Kèm icon</h3>
+    <div class="kit-box">
+      <div class="kit-demo">
+        <a class="btn" href="#">Đăng ký sớm <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn-ghost" href="#"><span class="play-dot"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg></span> Xem Genu hoạt động</a>
+        <a class="btn btn-ghost" href="#">Khám phá giai đoạn tiếp theo <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="kit-meta"><span>Icon đặt sau chữ (mũi tên) hoặc <code>.play-dot</code> trước chữ</span></div>
+    </div>
+
+    <h3 class="kit-sub">Kích thước</h3>
+    <div class="kit-box">
+      <div class="kit-demo">
+        <a class="btn" href="#">Mặc định · 52px</a>
+        <a class="btn btn-sm" href="#">Nhỏ · 44px</a>
+        <button class="btn btn-wide" type="button">Rộng hết khung · .btn-wide <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+      </div>
+    </div>
+
+    <h3 class="kit-sub">Trên nền tối</h3>
+    <div class="kit-box">
+      <div class="kit-demo is-dark">
+        <a class="btn btn-sun btn-sm" href="#">Chat với chúng mình</a>
+        <a class="btn btn-ghost" href="#">Xem thêm</a>
+      </div>
+      <div class="kit-meta"><span><code>.btn-sun</code>: nền sáng, chữ mực — dùng trên thẻ hoặc section nền tối</span></div>
+    </div>
+
+    <h3 class="kit-sub">Trạng thái đang gửi</h3>
+    <div class="kit-box">
+      <div class="kit-demo" style="max-width:420px">
+        <button class="btn btn-wide signup-submit" type="button" disabled>Đang gửi…</button>
+      </div>
+      <div class="kit-meta"><span><code>.signup-submit[disabled]</code>: mờ 70%, con trỏ chờ</span></div>
+    </div>
+  </section>
+
+  <section class="kit-sec" id="link">
+    <h2>Liên kết</h2>
+    <p>Link “xem thêm” có mũi tên trượt sang phải khi hover.</p>
+    <div class="kit-box">
+      <div class="kit-demo">
+        <a class="feat-link" href="#" style="margin:0;padding:0">Xem cách Genu dạy <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="kit-meta"><span><code>.feat-link</code> · trong thẻ flex dọc nó tự đẩy xuống đáy (<code>margin-top: auto</code>)</span></div>
+    </div>
+    <h3 class="kit-sub">Thẻ link “Xem tiếp”</h3>
+    <div class="kit-box">
+      <div class="kit-demo">
+        <div class="next-list">
+          <a class="next-card is-primary" href="#">Đặt trước Genu <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="next-card" href="#">Ứng dụng cho bố mẹ <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="next-card" href="#">Câu hỏi thường gặp <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+      </div>
+      <div class="kit-meta"><span><code>.next-list</code> &gt; <code>.next-card</code> (+ <code>.is-primary</code>) · nằm ở learn.css</span></div>
+    </div>
+  </section>
+
+  <section class="kit-sec" id="chip">
+    <h2>Chip &amp; nhãn</h2>
+    <div class="kit-box">
+      <div class="kit-demo">
+        <span class="chip"><svg class="ic c-mint" aria-hidden="true"><use href="#i-shield"/></svg> Nhựa an toàn cho bé</span>
+        <span class="chip"><svg class="ic c-sky" aria-hidden="true"><use href="#i-plug"/></svg> Cắm nguồn USB-C</span>
+        <span class="chip">Không icon</span>
+      </div>
+      <div class="kit-meta"><span><code>.chip</code> · thông số ngắn, không bấm được. Nhóm nhiều chip bằng <code>&lt;ul class="spec-chips"&gt;</code></span></div>
+    </div>
+    <div class="kit-box">
+      <div class="kit-demo is-gray">
+        <span class="eyebrow"><svg class="ic c-sky" aria-hidden="true"><use href="#i-sparkles"/></svg> Công nghệ AI</span>
+        <span class="hero-badge"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg> Ra mắt 2026</span>
+      </div>
+      <div class="kit-meta"><span><code>.eyebrow</code> nhãn trên tiêu đề mục · <code>.hero-badge</code> nhãn trên tiêu đề hero</span></div>
+    </div>
+    <div class="kit-box">
+      <div class="kit-demo is-tint">
+        <p class="hero-bubble">Cùng học nhé!</p>
+        <p class="stage-hint" style="position:static;transform:none"><svg class="ic" aria-hidden="true"><use href="#i-hand"/></svg> Kéo để xoay Genu</p>
+      </div>
+      <div class="kit-meta"><span><code>.hero-bubble</code> bóng thoại · <code>.stage-hint</code> gợi ý thao tác (vốn đặt tuyệt đối trong khung 3D)</span></div>
+    </div>
+  </section>
+
+  <section class="kit-sec" id="o-icon">
+    <h2>Ô icon</h2>
+    <p>Icon đặt trong ô bo góc, màu nền lấy từ biến <code>--c</code>.</p>
+    <div class="kit-box">
+      <div class="kit-demo">
+        <span class="feat-icon" style="--c:var(--blue);margin:0"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg></span>
+        <span class="feat-icon" style="--c:var(--ink);margin:0"><svg class="ic" aria-hidden="true"><use href="#i-message"/></svg></span>
+        <span class="app-ic" style="--c:var(--blue)"><svg class="ic" aria-hidden="true"><use href="#i-grid"/></svg></span>
+        <span class="subject-ic" style="margin:0"><svg class="ic" aria-hidden="true"><use href="#i-languages"/></svg></span>
+        <span class="subject-ic is-ink" style="margin:0"><svg class="ic" aria-hidden="true"><use href="#i-shapes"/></svg></span>
+        <span class="faq-icon"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></span>
+        <span class="mic"><svg class="ic" aria-hidden="true"><use href="#i-mic"/></svg></span>
+        <span class="step-num" style="box-shadow:none">1</span>
+      </div>
+      <div class="kit-meta"><span><code>.feat-icon</code> 60px · <code>.app-ic</code> / <code>.subject-ic</code> 52px (<code>.is-ink</code>) · <code>.faq-icon</code> 42px · <code>.mic</code> 48px · <code>.step-num</code> 56px</span></div>
+    </div>
+  </section>
+
+  <section class="kit-sec" id="form">
+    <h2>Ô nhập liệu</h2>
+    <p>Mỗi ô gồm nhãn, ô nhập và dòng báo lỗi. Gắn <code>aria-invalid="true"</code> để hiện trạng thái lỗi.</p>
+    <div class="kit-box">
+      <div class="kit-demo" style="align-items:flex-start">
+        <div class="field" style="flex:1 1 240px">
+          <label for="k-name">Họ và tên</label>
+          <input id="k-name" type="text" placeholder="Nguyễn Văn A" aria-describedby="k-name-err" />
+          <p class="field-err" id="k-name-err" aria-live="polite"></p>
+        </div>
+        <div class="field" style="flex:1 1 240px">
+          <label for="k-phone">Số điện thoại</label>
+          <input id="k-phone" type="tel" value="0912" aria-invalid="true" aria-describedby="k-phone-err" />
+          <p class="field-err" id="k-phone-err" aria-live="polite">Số điện thoại chưa đúng.</p>
+        </div>
+      </div>
+      <div class="kit-meta"><span><code>.field</code> &gt; <code>label</code> + <code>input</code> + <code>.field-err</code> · bấm vào ô để xem viền focus</span></div>
+    </div>
+  </section>
+
+  <section class="kit-sec" id="chon-mau">
+    <h2>Chọn màu</h2>
+    <p>Nhóm radio đổi màu robot. Màu của chấm đặt bằng biến <code>--sw</code>; viền khi chọn trùng màu đó.</p>
+    <h3 class="kit-sub">Chấm lớn có nhãn</h3>
+    <div class="kit-box">
+      <div class="kit-demo">
+        <fieldset class="swatches" style="margin:0">
+          <legend class="sr-only">Chọn màu cho Genu</legend>
+          <label class="swatch" style="--sw:#4FB3FF"><input type="radio" name="kit-color" value="sky" checked /><span class="swatch-dot"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span><span class="swatch-label">Bầu Trời</span></label>
+          <label class="swatch" style="--sw:#FF7EB6"><input type="radio" name="kit-color" value="pink" /><span class="swatch-dot"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span><span class="swatch-label">Kẹo Ngọt</span></label>
+          <label class="swatch" style="--sw:#FFC93C"><input type="radio" name="kit-color" value="sun" /><span class="swatch-dot"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span><span class="swatch-label">Nắng Mai</span></label>
+          <label class="swatch" style="--sw:#3FCF9F"><input type="radio" name="kit-color" value="mint" /><span class="swatch-dot"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span><span class="swatch-label">Bạc Hà</span></label>
+          <label class="swatch" style="--sw:#A78BFA"><input type="radio" name="kit-color" value="lilac" /><span class="swatch-dot"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span><span class="swatch-label">Mộng Mơ</span></label>
+        </fieldset>
+      </div>
+    </div>
+    <h3 class="kit-sub">Thanh chấm nhỏ</h3>
+    <div class="kit-box">
+      <div class="kit-demo is-tint">
+        <div class="hero-colors" role="radiogroup" aria-label="Chọn màu Genu">
+          <span class="hero-dots">
+            <label class="hc" style="--sw:#4FB3FF"><input type="radio" name="kit-hc" value="sky" checked aria-label="Xanh Bầu Trời" /><span class="hc-dot"></span></label>
+            <label class="hc" style="--sw:#FF7EB6"><input type="radio" name="kit-hc" value="pink" aria-label="Hồng Kẹo Ngọt" /><span class="hc-dot"></span></label>
+            <label class="hc" style="--sw:#FFC93C"><input type="radio" name="kit-hc" value="sun" aria-label="Vàng Nắng Mai" /><span class="hc-dot"></span></label>
+            <label class="hc" style="--sw:#3FCF9F"><input type="radio" name="kit-hc" value="mint" aria-label="Xanh Bạc Hà" /><span class="hc-dot"></span></label>
+            <label class="hc" style="--sw:#A78BFA"><input type="radio" name="kit-hc" value="lilac" aria-label="Tím Mộng Mơ" /><span class="hc-dot"></span></label>
+          </span>
+        </div>
+      </div>
+      <div class="kit-meta"><span><code>.hero-colors</code> · trên trang chủ nó được đặt tuyệt đối ngay dưới robot</span></div>
+    </div>
+  </section>
+
+  <section class="kit-sec" id="dieu-huong">
+    <h2>Điều hướng carousel</h2>
+    <p>Hai nút mũi tên và dãy chấm; chấm đang chọn dài ra. Bấm thử để xem trạng thái.</p>
+    <div class="kit-box">
+      <div class="kit-demo" style="justify-content:center">
+        <div class="feat-nav" data-kit-carousel style="margin:0">
+          <button class="feat-arrow" type="button" data-dir="-1" aria-label="Trước"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <div class="feat-dots">
+            <button class="feat-dot is-active" type="button" aria-label="Slide 1" aria-current="true"><i></i></button>
+            <button class="feat-dot" type="button" aria-label="Slide 2"><i></i></button>
+            <button class="feat-dot" type="button" aria-label="Slide 3"><i></i></button>
+          </div>
+          <button class="feat-arrow" type="button" data-dir="1" aria-label="Tiếp theo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        </div>
+      </div>
+      <div class="kit-meta"><span><code>.feat-nav</code> · <code>.feat-arrow</code> · <code>.feat-dot.is-active</code> · logic tự chạy nằm ở main.js</span></div>
+    </div>
+  </section>
+
+  <section class="kit-sec" id="loader">
+    <h2>Đang tải</h2>
+    <div class="kit-box">
+      <div class="kit-demo is-tint" style="justify-content:center">
+        <div class="stage-loader"><span></span><span></span><span></span><p>Genu đang tới…</p></div>
+      </div>
+      <div class="kit-meta"><span><code>.stage-loader</code> · ba chấm nhảy, dùng khi chờ mô hình 3D</span></div>
+    </div>
+  </section>
+
+  <!-- ==================================================================
+       KHỐI NỘI DUNG
+       ================================================================== -->
+  <p class="kit-group-h">Khối nội dung</p>
+
+  <section class="kit-sec" id="dau-muc">
+    <h2>Đầu mục</h2>
+    <p>Tiêu đề mục có phần chữ nhấn <code>.hl</code>. Trên nền xanh đậm (<code>.ai</code>, <code>.cta</code>) chữ tự chuyển trắng.</p>
+    <div class="kit-box">
+      <div class="kit-demo" style="justify-content:center">
+        <header class="sec-head">
+          <span class="eyebrow"><svg class="ic c-sky" aria-hidden="true"><use href="#i-sparkles"/></svg> Tính năng</span>
+          <h2 class="sec-title">Genu làm được gì cho <span class="hl">gia đình bạn</span></h2>
+          <p class="sec-lead">Một người bạn nhỏ, triệu khoảnh khắc học vui cho bé.</p>
+        </header>
+      </div>
+    </div>
+    <div class="kit-box">
+      <div class="kit-demo is-flush">
+        <section class="sec ai" style="padding:56px 32px">
+          <header class="sec-head">
+            <h2 class="sec-title">AI giúp Genu dạy học <span class="hl">thân thiện với bé</span></h2>
+            <p class="sec-lead">Trí tuệ nhân tạo được thiết kế riêng cho trẻ nhỏ: kiên nhẫn, dịu dàng.</p>
+          </header>
+        </section>
+      </div>
+      <div class="kit-meta"><span>Nền xanh đậm: <code>&lt;section class="sec ai"&gt;</code> hoặc <code>.cta</code></span></div>
+    </div>
+  </section>
+
+  <section class="kit-sec" id="the">
+    <h2>Thẻ (card)</h2>
+
+    <h3 class="kit-sub">Thẻ có ảnh minh hoạ</h3>
+    <div class="kit-box">
+      <div class="kit-demo is-dark">
+        <ul class="ai-feats" role="list">
+          <li class="ai-feat" style="--c:var(--sky)">
+            <div class="ai-media"><span class="ai-media-ph" aria-hidden="true"><svg class="ic"><use href="#i-mic"/></svg><span>Ảnh minh hoạ</span></span></div>
+            <span class="ai-icon"><svg class="ic" aria-hidden="true"><use href="#i-mic"/></svg></span>
+            <h3>Nghe</h3>
+            <p>Micro nhận giọng con trong phòng học, kể cả khi con nói nhỏ.</p>
+          </li>
+          <li class="ai-feat" style="--c:var(--sun)">
+            <div class="ai-media"><span class="ai-media-ph" aria-hidden="true"><svg class="ic"><use href="#i-bulb"/></svg><span>Ảnh minh hoạ</span></span></div>
+            <span class="ai-icon"><svg class="ic" aria-hidden="true"><use href="#i-bulb"/></svg></span>
+            <h3>Hiểu</h3>
+            <p>AI hiểu câu hỏi của con và chọn cách giải thích phù hợp lứa tuổi.</p>
+          </li>
+        </ul>
+      </div>
+      <div class="kit-meta"><span><code>.ai-feats</code> &gt; <code>.ai-feat</code> · thêm <code>&lt;img&gt;</code> vào <code>.ai-media</code> (16:10) để thay ô giữ chỗ</span></div>
+    </div>
+
+    <h3 class="kit-sub">Thẻ chủ đề</h3>
+    <div class="kit-box">
+      <div class="kit-demo">
+        <ul class="subject-list" role="list">
+          <li class="subject"><span class="subject-ic"><svg class="ic" aria-hidden="true"><use href="#i-languages"/></svg></span><h3>Tiếng Anh</h3><p>Từ vựng, phát âm và hội thoại ngắn theo chủ đề.</p></li>
+          <li class="subject"><span class="subject-ic is-ink"><svg class="ic" aria-hidden="true"><use href="#i-shapes"/></svg></span><h3>Toán tư duy</h3><p>Đếm, so sánh, hình khối qua trò chơi đố vui.</p></li>
+          <li class="subject"><span class="subject-ic"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg></span><h3>Kể chuyện</h3><p>Truyện ngắn có câu hỏi để con nghĩ và trả lời.</p></li>
+          <li class="subject"><span class="subject-ic is-ink"><svg class="ic" aria-hidden="true"><use href="#i-sun"/></svg></span><h3>Nếp sinh hoạt</h3><p>Nhắc uống nước, giờ học, giờ ngủ mỗi ngày.</p></li>
+        </ul>
+      </div>
+      <div class="kit-meta"><span><code>.subject-list</code> &gt; <code>.subject</code> · lưới 4 → 2 → 1 cột</span></div>
+    </div>
+
+    <h3 class="kit-sub">Dòng tính năng (icon + chữ)</h3>
+    <div class="kit-box">
+      <div class="kit-demo is-gray">
+        <ul class="app-feats" role="list">
+          <li><span class="app-ic" style="--c:var(--pink)"><svg class="ic" aria-hidden="true"><use href="#i-heart"/></svg></span><div><h3>Vì sao có ứng dụng?</h3><p>Bố mẹ không phải ngồi cạnh cả buổi vẫn biết con học gì.</p></div></li>
+          <li><span class="app-ic" style="--c:var(--sky)"><svg class="ic" aria-hidden="true"><use href="#i-grid"/></svg></span><div><h3>Ứng dụng dùng để làm gì?</h3><p>Đặt lịch học, xem báo cáo, đặt phần thưởng cho con.</p></div></li>
+        </ul>
+      </div>
+      <div class="kit-meta"><span><code>.app-feats</code> · nền trắng, nên đặt trên section nền xám</span></div>
+    </div>
+
+    <h3 class="kit-sub">Thẻ phương thức</h3>
+    <div class="kit-box">
+      <div class="kit-demo">
+        <div class="ways">
+          <div class="way"><span class="way-ic"><svg class="ic" aria-hidden="true"><use href="#i-mic"/></svg></span><p class="way-kicker">Cách 1</p><h4>Con tự gọi Genu</h4><p>Nói “Genu ơi, học bài nhé” là bắt đầu.</p></div>
+          <div class="way"><span class="way-ic is-ink"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg></span><p class="way-kicker">Cách 2</p><h4>Bố mẹ giao bài</h4><p>Đặt lịch trên ứng dụng, Genu nhắc đúng giờ.</p></div>
+        </div>
+      </div>
+      <div class="kit-meta"><span><code>.ways</code> &gt; <code>.way</code> (+ <code>.way-kicker</code>, <code>h4</code>)</span></div>
+    </div>
+
+    <h3 class="kit-sub">Thẻ hỗ trợ</h3>
+    <div class="kit-box">
+      <div class="kit-demo">
+        <div class="help-card">
+          <svg class="help-bot" aria-hidden="true"><use href="#bot-mini"/></svg>
+          <div>
+            <p class="help-title">Vẫn còn thắc mắc?</p>
+            <p>Đội ngũ Genu luôn sẵn lòng trò chuyện cùng bố mẹ.</p>
+          </div>
+          <a class="btn btn-sm btn-sun" href="#">Chat với chúng mình</a>
+        </div>
+      </div>
+      <div class="kit-meta"><span><code>.help-card</code></span></div>
+    </div>
+
+    <h3 class="kit-sub">Thẻ thông tin sản phẩm</h3>
+    <div class="kit-box">
+      <div class="kit-demo is-gray">
+        <div class="color-card">
+          <p class="color-kicker">Màu đang chọn</p>
+          <p class="color-name">Xanh Bầu Trời</p>
+          <p class="color-desc">Mát lành như bầu trời mùa hè — dành cho bé thích khám phá.</p>
+          <ul class="spec-chips" role="list" style="margin-top:18px">
+            <li class="chip"><svg class="ic c-mint" aria-hidden="true"><use href="#i-shield"/></svg> Nhựa an toàn cho bé</li>
+            <li class="chip"><svg class="ic c-sky" aria-hidden="true"><use href="#i-plug"/></svg> Cắm nguồn USB-C</li>
+          </ul>
+          <div class="color-actions">
+            <a class="btn btn-sky" href="#">Xem chi tiết robot</a>
+            <a class="btn btn-ghost" href="#">Giai đoạn tiếp theo <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+        </div>
+      </div>
+      <div class="kit-meta"><span><code>.color-card</code> · <code>.color-kicker</code> · <code>.color-name</code> · <code>.spec-chips</code> · <code>.color-actions</code></span></div>
+    </div>
+  </section>
+
+  <section class="kit-sec" id="tinh-nang">
+    <h2>Slide tính năng</h2>
+    <p>Ảnh trái, nội dung phải; dưới 900px xếp dọc. Trên trang chủ nhiều slide nằm trong <code>.feat-scroller</code> &gt; <code>.feat-list</code>.</p>
+    <div class="kit-box">
+      <div class="kit-demo is-col">
+        <div class="feat-row" style="--c:var(--sky);--t:var(--sky-l)">
+          <div class="feat-visual">
+            <div class="feat-media">
+              <img src="assets/img/home/genu-daybehoc.webp" alt="Bé trai làm bài tập cùng robot Genu" width="1448" height="1086" loading="lazy" decoding="async" />
+            </div>
+          </div>
+          <div class="feat-body">
+            <span class="feat-icon"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg></span>
+            <h3>Dạy bé học</h3>
+            <p>Genu cùng con học bài, ôn từ vựng, luyện đọc và làm toán theo chương trình tiểu học.</p>
+            <a class="feat-link" href="#">Xem cách Genu dạy <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </div>
+      <div class="kit-meta"><span><code>.feat-row</code> · ảnh 4:3 trong <code>.feat-media</code>; không có ảnh thì dùng <code>.feat-media-ph</code></span></div>
+    </div>
+  </section>
+
+  <section class="kit-sec" id="buoc">
+    <h2>Các bước</h2>
+    <p>Dòng thời gian có số tròn nối bằng đường chấm. Đặt trên nền xám để vòng sáng quanh số hoà vào nền.</p>
+    <div class="kit-box">
+      <div class="kit-demo is-gray">
+        <ol class="steps">
+          <li class="step"><span class="step-num">1</span><div class="step-body"><h3>Genu chào con</h3><p>Gọi tên con, hỏi hôm nay con thấy thế nào.</p></div></li>
+          <li class="step"><span class="step-num">2</span><div class="step-body"><h3>Chọn bài học</h3><p>Theo lịch bố mẹ đặt hoặc con tự chọn.</p></div></li>
+          <li class="step"><span class="step-num">3</span><div class="step-body"><h3>Khen và gửi kết quả</h3><p>Hết buổi, Genu khen con và báo cho bố mẹ.</p></div></li>
+        </ol>
+      </div>
+      <div class="kit-meta"><span><code>.steps</code> &gt; <code>.step</code> &gt; <code>.step-num</code> + <code>.step-body</code></span></div>
+    </div>
+  </section>
+
+  <section class="kit-sec" id="ghi-chu">
+    <h2>Ghi chú &amp; cam kết</h2>
+    <div class="kit-box">
+      <div class="kit-demo is-gray is-col">
+        <p class="session-note" style="margin:0"><svg class="ic" aria-hidden="true"><use href="#i-bulb"/></svg> Mỗi buổi học dài 15–25 phút, vừa sức tập trung của trẻ tiểu học.</p>
+      </div>
+      <div class="kit-meta"><span><code>.session-note</code> · ghi chú viền đứt xanh</span></div>
+    </div>
+    <div class="kit-box">
+      <div class="kit-demo is-col">
+        <aside class="faq-pledge" style="margin:0">
+          <h3><svg class="ic c-mint" aria-hidden="true"><use href="#i-shield"/></svg> Cam kết của Genu với gia đình bạn</h3>
+          <p>Khu vực dành cho cam kết an toàn, quyền riêng tư của trẻ và điều khoản.</p>
+        </aside>
+      </div>
+      <div class="kit-meta"><span><code>.faq-pledge</code> · khối cam kết nền xám viền đứt</span></div>
+    </div>
+  </section>
+
+  <section class="kit-sec" id="hoi-dap">
+    <h2>Hỏi đáp (FAQ)</h2>
+    <p>Accordion: mỗi lúc chỉ mở một câu. Nút có <code>aria-expanded</code> và <code>aria-controls</code> trỏ tới phần trả lời.</p>
+    <div class="kit-box">
+      <div class="kit-demo">
+        <div class="faq-list">
+          <div class="faq-item is-open">
+            <h3><button class="faq-q" type="button" aria-expanded="true" aria-controls="kfaq-1">Genu dành cho bé mấy tuổi?<span class="faq-icon"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></span></button></h3>
+            <div class="faq-a" id="kfaq-1" role="region"><div class="faq-a-inner"><p>Giai đoạn 1 dành cho bé tiểu học, khoảng 6 đến 11 tuổi.</p></div></div>
+          </div>
+          <div class="faq-item">
+            <h3><button class="faq-q" type="button" aria-expanded="false" aria-controls="kfaq-2">Con có cần điện thoại để học không?<span class="faq-icon"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></span></button></h3>
+            <div class="faq-a" id="kfaq-2" role="region" hidden><div class="faq-a-inner"><p>Không. Con học hoàn toàn bằng giọng nói với Genu.</p></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="kit-meta"><span><code>.faq-list</code> &gt; <code>.faq-item</code> (<code>.is-open</code>) · trên site, hiệu ứng mở do main.js xử lý</span></div>
+    </div>
+  </section>
+
+  <section class="kit-sec" id="tro-chuyen">
+    <h2>Hội thoại</h2>
+    <div class="kit-box">
+      <div class="kit-demo is-dark" style="justify-content:center">
+        <div class="chat-card">
+          <div class="chat-top">
+            <span class="chat-avatar"><svg aria-hidden="true"><use href="#bot-mini"/></svg></span>
+            <div class="chat-who"><p class="chat-name">Genu</p><p class="chat-status">Đang lắng nghe bé…</p></div>
+            <span class="voice" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+          </div>
+          <div class="chat-body">
+            <div class="msg msg-kid"><span class="msg-who">Bé Bi</span><span class="msg-text">Genu ơi, con mèo tiếng Anh là gì?</span></div>
+            <div class="msg msg-genu"><span class="msg-who">Genu</span><span class="msg-text">Là “cat” đó! Bé thử nói theo mình nha: cat!</span></div>
+          </div>
+          <div class="chat-foot">
+            <span class="mic"><svg class="ic" aria-hidden="true"><use href="#i-mic"/></svg></span>
+            <p>Genu hiểu cả khi bé nói chưa tròn vành</p>
+          </div>
+        </div>
+      </div>
+      <div class="kit-meta"><span><code>.chat-card</code> · tin nhắn <code>.msg-kid</code> (phải) / <code>.msg-genu</code> (trái)</span></div>
+    </div>
+  </section>
+
+  <section class="kit-sec" id="thong-bao">
+    <h2>Thông báo</h2>
+    <div class="kit-box">
+      <div class="kit-demo is-gray">
+        <div class="notify">
+          <span class="notify-ic"><svg class="ic" aria-hidden="true"><use href="#i-bell"/></svg></span>
+          <p><b>Bé Bi vừa nhận 3 sao!</b><br/>Hoàn thành bài “Con vật”</p>
+        </div>
+      </div>
+      <div class="kit-meta"><span><code>.notify</code> · thẻ thông báo nổi (vốn đặt tuyệt đối cạnh điện thoại)</span></div>
+    </div>
+  </section>
+
+  <section class="kit-sec" id="video">
+    <h2>Khung video</h2>
+    <p>Tỉ lệ 16:9. Đặt <code>&lt;video&gt;</code> hoặc <code>&lt;iframe&gt;</code> YouTube vào trong; khi chưa có video dùng <code>.video-ph</code>.</p>
+    <div class="kit-box">
+      <div class="kit-demo" style="justify-content:center">
+        <div class="video-frame">
+          <div class="video-ph">
+            <span class="video-play"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg></span>
+            <span class="video-ph-text"><strong>Video sắp ra mắt</strong><span>Một buổi học cùng Genu</span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="kit-sec" id="phieu">
+    <h2>Phiếu đăng ký</h2>
+    <p>Họ tên một hàng, SĐT + Email chung hàng (dưới 760px xếp dọc). Gửi dữ liệu qua <code>data-endpoint</code> trên thẻ form (xem main.js).</p>
+    <div class="kit-box">
+      <div class="kit-demo is-dark" style="justify-content:center">
+        <div class="signup-card">
+          <form class="signup-form" novalidate onsubmit="return false">
+            <p class="signup-title">Đăng ký sớm để nhận thông tin mới nhất về Genu</p>
+            <div class="signup-fields">
+              <div class="field">
+                <label for="ks-name">Họ và tên</label>
+                <input id="ks-name" name="name" type="text" autocomplete="name" placeholder="Nguyễn Văn A" />
+                <p class="field-err" aria-live="polite"></p>
+              </div>
+              <div class="field">
+                <label for="ks-phone">Số điện thoại</label>
+                <input id="ks-phone" name="phone" type="tel" inputmode="tel" placeholder="0912 345 678" />
+                <p class="field-err" aria-live="polite"></p>
+              </div>
+              <div class="field">
+                <label for="ks-email">Email</label>
+                <input id="ks-email" name="email" type="email" placeholder="ban@email.com" />
+                <p class="field-err" aria-live="polite"></p>
+              </div>
+            </div>
+            <button class="btn btn-wide signup-submit" type="submit">Đăng ký sớm <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            <p class="signup-note">Genu chỉ dùng thông tin này để gửi tin về sản phẩm, không chia sẻ cho bên thứ ba.</p>
+          </form>
+        </div>
+      </div>
+      <div class="kit-meta"><span><code>.signup-card</code> · <code>.signup-fields</code> · <code>.signup-submit</code> (nền đen mực)</span></div>
+    </div>
+  </section>
+
+  <section class="kit-sec" id="popup">
+    <h2>Popup</h2>
+    <p>Dùng thẻ <code>&lt;dialog&gt;</code> gốc, mở bằng <code>showModal()</code>; đóng bằng nút X, nút Đóng, phím Esc hoặc bấm ra nền mờ.</p>
+    <div class="kit-box">
+      <div class="kit-demo">
+        <button class="btn" type="button" data-kit-open="kit-dialog">Mở popup cảm ơn</button>
+        <dialog class="signup-done" id="kit-dialog" aria-labelledby="kd-title" aria-describedby="kd-text">
+          <button class="signup-done-x" type="button" aria-label="Đóng" data-close><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
+          <svg class="signup-done-bot" aria-hidden="true"><use href="#bot-mini"/></svg>
+          <p class="signup-title" id="kd-title">Cảm ơn bạn đã đăng ký!</p>
+          <p class="signup-done-text" id="kd-text">Genu sẽ gửi thông tin mới nhất tới bạn sớm nhất có thể.</p>
+          <button class="btn btn-wide" type="button" data-close>Đóng</button>
+        </dialog>
+      </div>
+      <div class="kit-meta"><span><code>dialog.signup-done</code> · <code>.signup-done-x</code> · <code>.signup-done-bot</code></span></div>
+    </div>
+  </section>
+
+  <!-- ==================================================================
+       KHUNG TRANG
+       ================================================================== -->
+  <p class="kit-group-h">Khung trang</p>
+
+  <section class="kit-sec" id="header">
+    <h2>Header</h2>
+    <p>Component dùng chung: markup, menu và hành vi nằm trọn trong <code>assets/js/site-header.js</code>. Mỗi trang chỉ cần <b>một dòng script</b>, đặt ngay sau SVG sprite; trang đang mở được tự đánh dấu <code>aria-current="page"</code>. Dưới 960px menu thu vào nút ☰ (đóng bằng link, Esc hoặc bấm ra ngoài); khi cuộn header có thêm <code>.is-scrolled</code> để đổ bóng. Sửa menu ở mảng <code>MENU</code> / <code>CTA</code> trong file đó là mọi trang đổi theo.</p>
+    <div class="kit-box" data-code="none">
+      <div class="kit-demo is-tint" style="padding-bottom:32px">
+        <!-- Header thật do component sinh ra (data-current: giả lập đang ở trang Sản phẩm) -->
+        <script src="assets/js/site-header.js" data-current="san-pham.html" data-menu-id="kit-nav-menu" data-static></script>
+      </div>
+      <div class="kit-meta"><span><code>header.site-header</code> &gt; <code>nav.nav</code> · <code>.logo</code> · <code>.nav-links</code> · <code>.nav-end</code> · <code>.nav-toggle</code></span><span style="display:flex;gap:6px"><button class="kit-copy" type="button" data-copy="kit-header-use">Chép mã</button></span></div>
+      <pre class="kit-code" id="kit-header-use" style="display:block">&lt;!-- Đặt ngay sau SVG sprite, trước &lt;main&gt; — không thêm defer/async --&gt;
+&lt;script src="assets/js/site-header.js"&gt;&lt;/script&gt;
+
+&lt;!-- Chỉ định tay mục được tô đậm (vd. trang con thuộc mục Hỗ trợ) --&gt;
+&lt;script src="assets/js/site-header.js" data-current="ho-tro.html"&gt;&lt;/script&gt;</pre>
+    </div>
+  </section>
+
+  <section class="kit-sec" id="breadcrumb">
+    <h2>Breadcrumb</h2>
+    <p>Dùng ở các trang con, là phần tử đầu tiên trong mục đầu trang. Trên site nó được đặt tuyệt đối dưới header.</p>
+    <div class="kit-box">
+      <div class="kit-demo">
+        <nav class="breadcrumb" aria-label="Đường dẫn">
+          <ol>
+            <li><a href="index.html">Trang chủ</a></li>
+            <li><a href="ho-tro.html">Hỗ trợ</a></li>
+            <li aria-current="page">Chính sách riêng tư</li>
+          </ol>
+        </nav>
+      </div>
+      <div class="kit-meta"><span><code>&lt;nav class="container breadcrumb"&gt;</code> · cấp cuối có <code>aria-current="page"</code></span></div>
+    </div>
+  </section>
+
+  <section class="kit-sec" id="footer">
+    <h2>Footer</h2>
+    <div class="kit-box">
+      <div class="kit-demo is-flush">
+        <footer class="sec footer">
+          <div class="container footer-grid">
+            <div>
+              <a class="logo logo-light" href="index.html"><svg class="logo-bot" aria-hidden="true"><use href="#bot-mini"/></svg><span>Genu</span></a>
+              <p class="footer-note">Robot AI dạy học cho bé cấp 1.</p>
+            </div>
+            <nav aria-label="Sản phẩm"><p class="footer-h">Sản phẩm</p><ul><li><a href="san-pham.html">Sản phẩm Genu</a></li></ul></nav>
+            <nav aria-label="Học tập"><p class="footer-h">Học tập</p><ul><li><a href="hoc-cung-genu.html">Học cùng Genu</a></li><li><a href="ung-dung.html">Ứng dụng</a></li></ul></nav>
+            <nav aria-label="Công ty"><p class="footer-h">Công ty</p><ul><li><a href="ve-chung-toi.html">Về chúng tôi</a></li><li><a href="ve-chung-toi.html#lien-he">Liên hệ</a></li></ul></nav>
+            <nav aria-label="Hỗ trợ"><p class="footer-h">Hỗ trợ</p><ul><li><a href="ho-tro.html">Hỗ trợ và pháp lý</a></li><li><a href="ho-tro.html#phap-ly">Chính sách riêng tư</a></li><li><a href="dat-truoc.html">Đặt trước &amp; tư vấn</a></li></ul></nav>
+          </div>
+          <p class="container footer-copy">© 2026 Genu. Làm bằng cả trái tim cho các bạn nhỏ.</p>
+        </footer>
+      </div>
+      <div class="kit-meta"><span><code>footer.sec.footer</code> · <code>.footer-grid</code> (5 cột → 2 cột dưới 560px)</span></div>
+    </div>
+  </section>
+
+</main>
+</div>
+
+<p class="kit-toast" role="status" aria-live="polite"></p>
+
+<script>
+/* ==========================================================================
+   UI KIT – chỉ phục vụ trang này: đọc biến màu, sinh mã HTML, demo tương tác.
+   ========================================================================== */
+(function () {
+  const $  = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const root = getComputedStyle(document.documentElement);
+  const toast = $('.kit-toast');
+  let toastT;
+  const say = (msg) => { toast.textContent = msg; toast.classList.add('is-on'); clearTimeout(toastT); toastT = setTimeout(() => toast.classList.remove('is-on'), 1400); };
+  const copy = (text, msg) => navigator.clipboard?.writeText(text).then(() => say(msg || 'Đã chép'), () => say('Không chép được'));
+
+  /* ---- Bảng màu: đọc giá trị thật từ biến CSS ---- */
+  $$('[data-tokens]').forEach((wrap) => {
+    wrap.dataset.tokens.split(';').forEach((item) => {
+      const [tok, desc] = item.split('|');
+      const isVar = tok.startsWith('--');
+      const val = isVar ? root.getPropertyValue(tok).trim() : tok;
+      const el = document.createElement('button');
+      el.type = 'button'; el.className = 'kit-sw'; el.style.cssText = '--v:' + val + ';border:0;padding:0;text-align:left;cursor:pointer;font:inherit;color:inherit';
+      el.innerHTML = '<i></i><div><b>' + (isVar ? tok : val) + '</b><code>' + (isVar ? val : 'giá trị cố định') + '</code><small>' + desc + '</small></div>';
+      el.addEventListener('click', () => copy(isVar ? 'var(' + tok + ')' : val, 'Đã chép ' + (isVar ? 'var(' + tok + ')' : val)));
+      wrap.appendChild(el);
+    });
+  });
+
+  /* ---- Bảng icon: liệt kê mọi symbol #i-* trong sprite ---- */
+  const icons = $('#kit-icons');
+  $$('symbol[id^="i-"]').forEach((sym) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'kit-icon'; b.title = 'Chép mã icon';
+    b.innerHTML = '<svg class="ic" aria-hidden="true"><use href="#' + sym.id + '"/></svg>' + sym.id;
+    b.addEventListener('click', () => copy('<svg class="ic" aria-hidden="true"><use href="#' + sym.id + '"/></svg>', 'Đã chép #' + sym.id));
+    icons.appendChild(b);
+  });
+
+  /* ---- Mã HTML cho mỗi khung demo (lấy từ chính phần tử đang hiển thị) ---- */
+  const tidy = (html) => {
+    const lines = html.replace(/^\n+|\s+$/g, '').split('\n');
+    const pad = Math.min(...lines.filter((l) => l.trim()).map((l) => l.match(/^ */)[0].length));
+    return lines.map((l) => l.slice(pad)).join('\n')
+      .replace(/ style="margin:0"| style="margin:0;padding:0"| style="position:static;transform:none"| style="box-shadow:none"| style="margin-top:18px"/g, '')
+      .replace(/ style="flex:1 1 240px"| onsubmit="return false"/g, '')
+      .replace(/;margin:0"/g, '"');
+  };
+  $$('.kit-box').forEach((box) => {
+    if (box.dataset.code === 'none') return;
+    const demo = $('.kit-demo', box);
+    if (!demo) return;
+    let meta = $('.kit-meta', box);
+    if (!meta) { meta = document.createElement('div'); meta.className = 'kit-meta'; meta.innerHTML = '<span></span>'; box.appendChild(meta); }
+    const pre = document.createElement('pre'); pre.className = 'kit-code';
+    const code = tidy(demo.innerHTML);
+    pre.textContent = code;
+    box.appendChild(pre);
+    const btns = document.createElement('span'); btns.style.cssText = 'display:flex;gap:6px';
+    btns.innerHTML = '<button class="kit-copy" type="button" data-act="toggle">&lt;/&gt; Xem mã</button><button class="kit-copy" type="button" data-act="copy">Chép</button>';
+    meta.appendChild(btns);
+    btns.addEventListener('click', (e) => {
+      const act = e.target.closest('button')?.dataset.act;
+      if (act === 'toggle') { const on = box.classList.toggle('show-code'); e.target.innerHTML = on ? '&lt;/&gt; Ẩn mã' : '&lt;/&gt; Xem mã'; }
+      if (act === 'copy') copy(code, 'Đã chép HTML');
+    });
+  });
+
+  /* ---- Chặn link "#" trong demo để trang không nhảy ---- */
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('.kit-demo a[href="#"]');
+    if (a) e.preventDefault();
+  });
+
+  /* ---- FAQ: mỗi lúc mở một câu ---- */
+  $$('.faq-q').forEach((btn) => btn.addEventListener('click', () => {
+    const open = btn.getAttribute('aria-expanded') !== 'true';
+    $$('.faq-q', btn.closest('.faq-list')).forEach((b) => {
+      const on = b === btn ? open : false;
+      b.setAttribute('aria-expanded', on);
+      b.closest('.faq-item').classList.toggle('is-open', on);
+      document.getElementById(b.getAttribute('aria-controls')).hidden = !on;
+    });
+  }));
+
+  /* ---- Carousel: chấm + mũi tên ---- */
+  $$('[data-kit-carousel]').forEach((nav) => {
+    const dots = $$('.feat-dot', nav);
+    let i = 0;
+    const go = (n) => {
+      i = (n + dots.length) % dots.length;
+      dots.forEach((d, k) => { d.classList.toggle('is-active', k === i); k === i ? d.setAttribute('aria-current', 'true') : d.removeAttribute('aria-current'); });
+    };
+    dots.forEach((d, k) => d.addEventListener('click', () => go(k)));
+    $$('.feat-arrow', nav).forEach((a) => a.addEventListener('click', () => go(i + Number(a.dataset.dir))));
+  });
+
+  /* ---- Header: menu ☰ do chính site-header.js xử lý; ở đây chỉ nối nút chép mã cách dùng ---- */
+  $$('[data-copy]').forEach((b) => b.addEventListener('click', () => copy(document.getElementById(b.dataset.copy).textContent, 'Đã chép mã')));
+
+  /* ---- Popup ---- */
+  $$('[data-kit-open]').forEach((b) => b.addEventListener('click', () => {
+    const d = document.getElementById(b.dataset.kitOpen);
+    if (d && typeof d.showModal === 'function') d.showModal();
+  }));
+  $$('dialog.signup-done').forEach((d) => {
+    d.addEventListener('click', (e) => { if (e.target === d || e.target.closest('[data-close]')) d.close(); });
+  });
+
+  /* ---- Ô nhập: báo lỗi demo khi bỏ trống ---- */
+  $$('.kit-demo .field input').forEach((inp) => inp.addEventListener('blur', () => {
+    if (inp.id === 'k-phone') return;
+    const err = inp.parentElement.querySelector('.field-err');
+    const bad = !inp.value.trim();
+    inp.setAttribute('aria-invalid', bad);
+    if (err) err.textContent = bad ? 'Vui lòng điền thông tin này.' : '';
+  }));
+
+  /* ---- Mục lục: tô mục đang xem ---- */
+  const links = $$('.kit-toc a');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((en) => {
+      if (!en.isIntersecting) return;
+      links.forEach((l) => l.classList.toggle('is-active', l.getAttribute('href') === '#' + en.target.id));
+    });
+  }, { rootMargin: '-20% 0px -70% 0px' });
+  $$('.kit-sec').forEach((s) => io.observe(s));
+})();
+</script>
+</body>
+</html>

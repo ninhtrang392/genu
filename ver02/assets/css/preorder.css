@@ -1,0 +1,148 @@
+/* ==========================================================================
+   GENU – Trang "Đặt trước & tư vấn" (ver02)
+   Nạp sau style.css + home.css + learn.css (dùng chung màu, font, nút, header,
+   footer, FAQ, dòng thời gian các bước). File này chỉ thêm các mục riêng:
+   1. Mở đầu + phiếu tư vấn   2. Bốn bước sau khi gửi + ảnh robot   3. Hỏi đáp đặt trước
+   ========================================================================== */
+
+/* ---------- 1. Mở đầu: lời mời + quyền lợi bên trái, phiếu tư vấn bên phải ---------- */
+.po-hero {
+  --bg: #E3F3FF;
+  background:
+    radial-gradient(circle at 12% 18%, rgba(255, 255, 255, .9) 0 8%, transparent 30%),
+    radial-gradient(rgba(10, 33, 96, .07) 2px, transparent 2.5px) 0 0 / 28px 28px,
+    var(--bg);
+}
+.po-hero-grid {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 560px);
+  gap: 64px; align-items: start;
+}
+.po-copy { position: sticky; top: 120px; }
+.po-eyebrow {
+  display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px;
+  border-radius: 999px; background: #fff; color: var(--ink);
+  font: 600 14px/1.3 var(--font-h);
+}
+.po-eyebrow i { width: 8px; height: 8px; border-radius: 50%; background: var(--blue); box-shadow: 0 0 0 4px rgba(37, 87, 240, .18); }
+.po-title { margin: 20px 0 16px; font-size: clamp(30px, 4vw, 48px); line-height: 1.15; letter-spacing: -.03em; text-wrap: balance; }
+.po-title .hl { color: var(--blue); }
+.po-lead { max-width: 520px; font-size: 17px; line-height: 1.6; color: var(--ink-2); }
+
+/* Đăng ký sớm được gì */
+.po-perks-title { margin: 32px 0 14px; font-size: 20px; }
+.po-perks { display: grid; gap: 12px; }
+.po-perks li { display: flex; align-items: center; gap: 14px; font-weight: 500; line-height: 1.45; }
+.po-perk-ic {
+  display: grid; place-items: center; width: 40px; height: 40px; flex: none;
+  border-radius: 12px; background: #fff; color: var(--blue);
+}
+.po-perk-ic .ic { width: 20px; height: 20px; }
+
+/* Hai hộp: chưa thu tiền / hỏi nhanh */
+.po-boxes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 28px; }
+.po-box { padding: 18px 20px; border-radius: 20px; background: rgba(255, 255, 255, .75); }
+.po-box-title { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; font: 700 16px/1.3 var(--font-h); letter-spacing: -.02em; }
+.po-box-title .ic { width: 18px; height: 18px; flex: none; color: var(--blue); }
+.po-box p:not(.po-box-title) { font-size: 14px; line-height: 1.55; color: var(--ink-2); }
+/* "Bước này chưa thu tiền": nền xanh lá nhạt cho cảm giác an tâm */
+.po-box.is-free { background: #DDF5E8; }
+.po-box.is-free .po-box-title, .po-box.is-free .po-box-title .ic { color: #157A47; }
+.po-box.is-free p:not(.po-box-title) { color: #1F6B45; }
+
+/* ---------- Phiếu tư vấn ---------- */
+.po-card { padding: 32px; border-radius: 28px; background: #fff; box-shadow: 0 30px 60px -36px rgba(11, 18, 32, .35); }
+.po-form-title { font: 700 22px/1.3 var(--font-h); letter-spacing: -.02em; }
+.po-form-sub { margin: 6px 0 22px; font-size: 14px; color: var(--ink-2); }
+.po-req { color: #D02F7A; }
+
+.po-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 16px; }
+.po-fields .is-full { grid-column: 1 / -1; }
+.po-form .field textarea {
+  width: 100%; min-height: 88px; padding: 12px 16px; resize: vertical;
+  font: 400 16px/1.4 var(--font-b); color: var(--ink);
+  background: var(--gray); border: 1px solid transparent; border-radius: 16px;
+  transition: box-shadow .2s, background-color .2s;
+}
+.po-form .field textarea:focus { outline: none; background-color: #fff; box-shadow: 0 0 0 3px rgba(37, 87, 240, .3); }
+.po-form .field textarea::placeholder { color: #94A3C4; }
+
+.po-submit { margin-top: 10px; background: var(--ink); }
+.po-submit:hover { background: #1C2740; box-shadow: none; }
+.po-submit[disabled] { opacity: .7; cursor: progress; }
+
+/* Gửi xong: popup cảm ơn (<dialog>, dùng chung khung .signup-done của style.css) */
+.po-done { width: min(500px, calc(100vw - 32px)); padding: 40px 32px 32px; text-align: center; }
+.po-done:focus { outline: none; }
+.po-done-badge { position: relative; width: 120px; height: 110px; margin: 0 auto 14px; }
+.po-done-bot { width: 120px; height: 110px; }
+.po-done-check {
+  position: absolute; right: -6px; bottom: 0; display: grid; place-items: center;
+  width: 40px; height: 40px; border-radius: 50%; background: var(--blue); color: #fff;
+  box-shadow: 0 0 0 4px #fff;
+}
+.po-done-check .ic { width: 20px; height: 20px; stroke-width: 3; }
+.po-done .po-form-title { font-size: 24px; }
+.po-done-text { max-width: 400px; margin: 8px auto 24px; line-height: 1.6; color: var(--ink-2); }
+.po-done-actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px; }
+
+/* ---------- 2. Bốn bước sau khi gửi thông tin + ảnh robot ---------- */
+.po-steps { --bg: var(--gray); }
+.po-steps-grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 64px; align-items: center; }
+.po-visual {
+  position: relative; width: 100%; max-width: 480px; aspect-ratio: 1; justify-self: center;
+  border-radius: 50%; background: linear-gradient(160deg, #DCE6FF, #BCCFFF);
+}
+.po-visual img { position: absolute; left: -4%; bottom: -2%; width: 108%; height: auto; }
+.po-visual { transition: background .5s ease; }
+.po-visual[data-tone="hong"] { background: linear-gradient(160deg, #FFE3EF, #FFC2DA); }
+/* Bấm vào từng bước để đổi ảnh robot */
+.po-steps .step-body { cursor: pointer; border: 2px solid transparent; transition: border-color .25s, box-shadow .25s, transform .25s; }
+.po-steps .step-body:hover { box-shadow: var(--sh); transform: translateY(-2px); }
+.po-steps .step-body:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+.po-steps .step.is-active .step-body { border-color: var(--blue); box-shadow: var(--sh); }
+.po-bubble {
+  position: absolute; z-index: 1; top: 6%; right: -4%; max-width: 210px; padding: 12px 16px;
+  border-radius: 20px 20px 20px 6px; background: #fff; box-shadow: var(--sh);
+  font: 600 15px/1.35 var(--font-h);
+}
+.po-tag {
+  position: absolute; z-index: 1; left: -2%; bottom: 16%; display: inline-flex; align-items: center; gap: 8px;
+  padding: 10px 14px; border-radius: 16px; background: var(--ink); color: #fff;
+  font: 600 14px/1.2 var(--font-h);
+}
+.po-tag .ic { width: 18px; height: 18px; }
+
+.po-steps .sec-head { text-align: left; margin: 0 0 32px; }
+.po-steps .sec-lead { margin: 0; }
+.po-step-title { display: flex; align-items: center; gap: 10px; }
+.po-step-title .ic { width: 22px; height: 22px; flex: none; color: var(--blue); }
+/* Bước đã xong (sau khi gửi phiếu, bước 1 bật trạng thái này) */
+.step.is-done .step-num { background: var(--ink); }
+.step-done-tag {
+  display: none; margin-left: auto; padding: 4px 10px; border-radius: 999px;
+  background: var(--tint); color: var(--blue); font: 600 12px/1.3 var(--font-h); white-space: nowrap;
+}
+.step.is-done .step-done-tag { display: inline-block; }
+
+/* ---------- 3. Hỏi đáp đặt trước ---------- */
+.po-faq .help-card .btn { color: var(--ink); background: #fff; }
+.po-faq .help-card .btn:hover { background: var(--tint); }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1100px) {
+  .po-hero-grid { gap: 40px; grid-template-columns: minmax(0, 1fr) minmax(0, 500px); }
+  .po-boxes { grid-template-columns: 1fr; }
+}
+@media (max-width: 899px) {
+  .po-hero-grid, .po-steps-grid { grid-template-columns: 1fr; gap: 40px; }
+  .po-copy { position: static; }
+  .po-boxes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .po-visual { max-width: 340px; }
+  .po-bubble { right: -2%; max-width: 170px; font-size: 14px; }
+}
+@media (max-width: 560px) {
+  .po-card { padding: 24px 18px; border-radius: 22px; }
+  .po-fields, .po-boxes { grid-template-columns: 1fr; gap: 6px; }
+  .po-boxes { gap: 12px; }
+  .po-visual { max-width: 280px; }
+}

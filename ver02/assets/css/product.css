@@ -1,0 +1,288 @@
+/* ==========================================================================
+   GENU – Trang Sản phẩm (ver02)
+   Dùng chung style.css (biến màu, nút, header, hero, mục AI, footer).
+   File này chỉ thêm phần riêng: hero facts, "Genu đang nghĩ gì", Giai đoạn 2, Thông số.
+   ========================================================================== */
+
+/* ---------- 1. HERO ---------- */
+.product-hero .hero-title { max-width: 620px; }
+.hero-facts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+.hero-facts li {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 8px 14px; background: rgba(255, 255, 255, .8);
+  border: 1px solid var(--line); border-radius: 999px; box-shadow: var(--sh-sm);
+  font-weight: 700; font-size: 15px;
+}
+.hero-facts .ic { width: 18px; height: 18px; color: var(--blue); }
+@media (max-width: 899px) { .hero-facts { justify-content: center; } }
+
+/* ---------- 2. GENU ĐANG NGHĨ GÌ ---------- */
+.think { --bg: var(--cream); }
+.think-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 72px; align-items: center; }
+.think-stage { display: flex; flex-direction: column; align-items: center; gap: 28px; }
+
+/* Đầu Genu: viền trắng, màn hình tối, hai tai màu theo robot, ăng-ten trên đỉnh */
+.think-device { position: relative; width: 100%; max-width: 560px; padding-top: 46px; }
+.think-device::before { /* thân ăng-ten */
+  content: ""; position: absolute; top: 12px; left: 50%; width: 8px; height: 38px; margin-left: -4px;
+  border-radius: 4px; background: var(--ink);
+}
+.think-device::after { /* bóng ăng-ten */
+  content: ""; position: absolute; top: 0; left: 50%; width: 28px; height: 28px; margin-left: -14px;
+  border-radius: 50%; background: #FF7EB6; box-shadow: 0 0 0 5px #fff, 0 0 24px rgba(255, 126, 182, .7);
+}
+.think-ear {
+  position: absolute; top: calc(46px + 50% - 23px); width: 36px; height: 120px; margin-top: -60px;
+  border-radius: 18px; background: var(--bot, #4FB3FF); box-shadow: var(--sh-sm);
+}
+.think-ear.left { left: -22px; }
+.think-ear.right { right: -22px; }
+.think-screen {
+  position: relative; z-index: 1; aspect-ratio: 400 / 240; padding: 0;
+  border: 18px solid #fff; border-radius: 64px;
+  background: radial-gradient(circle at 30% 20%, #26346F, #141B3D 70%);
+  box-shadow: var(--sh-lg), inset 0 0 50px rgba(124, 243, 255, .12);
+}
+.think-face { display: block; width: 100%; height: 100%; overflow: visible; }
+
+/* Bộ phận gương mặt: CSS quyết định bộ phận nào hiện theo trạng thái; GSAP chỉ thêm chuyển động */
+.tf-waves, .tf-happy, .tf-mouth, .tf-o, .tf-dots, .tf-hearts { opacity: 0; transition: opacity .25s; }
+.tf-eye, .tf-smile { transition: opacity .25s; }
+.think-face[data-state="listen"] .tf-waves { opacity: 1; }
+.think-face[data-state="think"] .tf-o,
+.think-face[data-state="think"] .tf-dots { opacity: 1; }
+.think-face[data-state="think"] .tf-smile { opacity: 0; }
+/* Tư thế tĩnh khi không có chuyển động (giảm chuyển động / không tải được GSAP) */
+.think-face.is-static[data-state="think"] .tf-eyes { transform: translate(12px, -14px); }
+.think-face[data-state="talk"] .tf-mouth { opacity: 1; }
+.think-face[data-state="talk"] .tf-smile { opacity: 0; }
+.think-face[data-state="happy"] .tf-happy,
+.think-face[data-state="happy"] .tf-hearts { opacity: 1; }
+.think-face[data-state="happy"] .tf-eye { opacity: 0; }
+
+.think-label {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 10px 20px; background: #fff; border: 1px solid var(--line); border-radius: 999px; box-shadow: var(--sh);
+  font: 800 18px/1.2 var(--font-h);
+}
+.think-label-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--think-c, var(--sky)); box-shadow: 0 0 0 4px color-mix(in srgb, var(--think-c, var(--sky)) 25%, transparent); }
+
+/* Danh sách trạng thái (tab) */
+.think-states { display: grid; gap: 14px; }
+.think-state {
+  --c: var(--sky);
+  position: relative; overflow: hidden;
+  display: grid; grid-template-columns: auto 1fr; gap: 16px; align-items: start;
+  width: 100%; padding: 18px 20px; text-align: left; cursor: pointer;
+  background: #fff; border: 1px solid var(--line); border-radius: 24px; box-shadow: var(--sh-sm);
+  transition: transform .35s var(--spring), box-shadow .3s, border-color .3s;
+}
+.think-state:hover { transform: translateX(4px); }
+.think-state.is-active { border-color: color-mix(in srgb, var(--c) 55%, transparent); box-shadow: var(--sh); transform: translateX(8px); }
+.think-ic {
+  display: grid; place-items: center; width: 52px; height: 52px; border-radius: 16px;
+  background: color-mix(in srgb, var(--c) 16%, #fff); color: var(--c);
+  transition: background-color .3s, color .3s;
+}
+.think-state[style*="--sun"] .think-ic { color: #B98A00; }
+.think-state.is-active .think-ic { background: var(--c); color: #fff; }
+.think-state[style*="--sun"].is-active .think-ic,
+.think-state[style*="--mint"].is-active .think-ic { color: var(--ink); }
+.think-ic .ic { width: 26px; height: 26px; }
+.think-text b { display: block; font: 800 21px/1.25 var(--font-h); margin-bottom: 2px; }
+.think-text small { display: block; font-size: 15px; line-height: 1.5; color: var(--ink-2); }
+.think-progress {
+  position: absolute; left: 0; bottom: 0; width: 100%; height: 4px; background: var(--c);
+  transform: scaleX(0); transform-origin: left center;
+}
+.think-state.is-active .think-progress { transform: scaleX(1); }
+.think.is-autoplay .think-state .think-progress { transform: scaleX(0); }
+.think.is-autoplay .think-state.is-active .think-progress { animation: thinkFill var(--think-interval, 4.2s) linear forwards; }
+.think.is-autoplay.is-paused .think-state.is-active .think-progress { animation-play-state: paused; }
+@keyframes thinkFill { to { transform: scaleX(1); } }
+
+/* ---------- 3. GENU HOẠT ĐỘNG NHƯ THẾ NÀO: dùng lại style mục .ai ở style.css ---------- */
+
+/* ---------- 4. GIAI ĐOẠN 2 ---------- */
+/* Chữ bên trái (nhãn, tiêu đề, mô tả, nút), khung ảnh minh hoạ nền xanh bên phải */
+.phase { --bg: #DDEEFF; }
+.phase-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 72px; align-items: center; }
+.phase-copy .sec-title { margin-top: 18px; }
+.phase-copy .sec-lead { max-width: 560px; }
+.phase-actions { margin-top: 30px; }
+.phase-badge {
+  display: inline-flex; align-items: center; gap: 8px; padding: 6px 16px; border-radius: 999px;
+  font: 700 15px/1.3 var(--font-h); background: var(--sun-l); color: #8A6A00;
+}
+.phase-visual {
+  position: relative; overflow: hidden; padding: 28px; border-radius: var(--r-xl);
+  background:
+    radial-gradient(circle at 85% 10%, rgba(130, 220, 255, .45), transparent 45%),
+    var(--grid-dark),
+    linear-gradient(150deg, #1F6FFF, #123A9E);
+  box-shadow: 0 24px 50px -20px rgba(31, 111, 255, .65);
+}
+.phase-media {
+  position: relative; z-index: 1; overflow: hidden; aspect-ratio: 4 / 3; border-radius: 24px;
+  background:
+    radial-gradient(rgba(10, 33, 96, .07) 2px, transparent 2.5px) 0 0 / 20px 20px,
+    linear-gradient(150deg, #EAF3FF, #CFE4FF);
+  box-shadow: 0 14px 30px -14px rgba(4, 16, 48, .6);
+}
+.phase-media img { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; object-fit: cover; }
+.phase-media-ph { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 8px; color: var(--ink-2); font-size: 14px; font-weight: 700; }
+.phase-media-ph .ic { width: 64px; height: 64px; color: var(--blue); opacity: .75; stroke-width: 1.6; }
+.phase-media-ph span { opacity: .7; }
+
+/* Biểu tượng STEM bay lơ lửng quanh khung ảnh */
+.stem-float {
+  position: absolute; z-index: 2; display: grid; place-items: center; width: 54px; height: 54px; border-radius: 18px;
+  background: #fff; color: var(--blue); box-shadow: 0 10px 22px -10px rgba(4, 16, 48, .55);
+}
+.stem-float .ic { width: 26px; height: 26px; }
+.stem-float.s1 { top: 10px; left: 10px; }
+.stem-float.s2 { top: 14px; right: 14px; width: 46px; height: 46px; border-radius: 50%; background: var(--yellow); color: var(--ink); }
+.stem-float.s3 { bottom: 12px; left: 18px; width: 46px; height: 46px; border-radius: 14px; background: var(--cyan); color: var(--ink); }
+.stem-float.s4 { bottom: 10px; right: 12px; }
+.stem-float.s2 .ic, .stem-float.s3 .ic { width: 22px; height: 22px; }
+
+/* ---------- 5. THÔNG SỐ KỸ THUẬT ---------- */
+.specs { --bg: #F7FBFF; }
+.specs-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 64px; align-items: start; }
+.specs-visual { position: sticky; top: 110px; display: grid; gap: 20px; }
+.specs-media {
+  position: relative; aspect-ratio: 1 / 1.05; border-radius: var(--r-xl);
+  background:
+    radial-gradient(circle at 50% 45%, rgba(255, 255, 255, .95), transparent 60%),
+    radial-gradient(rgba(10, 33, 96, .07) 2px, transparent 2.5px) 0 0 / 22px 22px,
+    linear-gradient(160deg, #EAF4FF, #D3E7FF);
+  border: 1px solid var(--line); box-shadow: var(--sh-lg);
+}
+.specs-media img { position: absolute; inset: 4% 6% 8%; width: 88%; height: 88%; object-fit: contain; }
+.specs-dims { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.dim-line { fill: none; stroke: var(--blue); stroke-width: .5; stroke-dasharray: 1.2 1.2; vector-effect: non-scaling-stroke; }
+.specs-dims .dim-line { stroke-width: 2; stroke-dasharray: 6 6; }
+.dim-label {
+  position: absolute; padding: 4px 10px; border-radius: 999px; background: #fff; border: 1px solid var(--line);
+  font-size: 13px; font-weight: 700; color: var(--ink-2); box-shadow: var(--sh-sm); white-space: nowrap;
+}
+/* Hai thước đo căn đều nhau: đường kẻ cách mép khung 14%, tâm nhãn cách mép 7% (nằm giữa đường kẻ và mép) */
+.dim-h { right: 7%; top: 48.5%; transform: translate(50%, -50%) rotate(90deg); }
+.dim-w { left: 50%; bottom: 7%; transform: translate(-50%, 50%); }
+.spec-swatches { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 16px; }
+.spec-swatches li { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: 14px; }
+.spec-swatches span {
+  width: 22px; height: 22px; border-radius: 50%; background: var(--sw);
+  box-shadow: inset -3px -4px 6px rgba(0, 0, 0, .15), inset 2px 2px 4px rgba(255, 255, 255, .45), 0 0 0 3px #fff, var(--sh-sm);
+}
+
+.specs-list { display: grid; gap: 24px; }
+.spec-group {
+  padding: 24px 28px 12px; background: #fff; border: 1px solid var(--line); border-radius: var(--r-lg); box-shadow: var(--sh-sm);
+}
+.spec-group h3 { display: flex; align-items: center; gap: 12px; font-size: 22px; margin-bottom: 8px; }
+.spec-ic { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 14px; background: var(--c); color: #fff; }
+.spec-ic .ic { width: 22px; height: 22px; }
+.spec-rows { margin: 0; }
+.spec-row {
+  display: grid; grid-template-columns: minmax(140px, 2fr) 3fr; gap: 16px; align-items: baseline;
+  padding: 13px 0; border-top: 1px dashed rgba(10, 33, 96, .12);
+}
+.spec-row:first-child { border-top: 0; }
+.spec-row dt { font-weight: 800; color: var(--ink); }
+.spec-row dd { margin: 0; color: var(--ink-2); }
+.tbd {
+  display: inline-block; padding: 2px 10px; border-radius: 999px;
+  background: var(--sun-l); color: #8A6A00; font-size: 14px; font-weight: 700;
+}
+.specs-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; margin-top: 4px; }
+.specs-cta .feat-link { margin: 0; padding: 0; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 899px) {
+  .think-grid, .phase-grid, .specs-grid { grid-template-columns: 1fr; gap: 40px; }
+  .think-device { max-width: 460px; }
+  .think-ear { width: 28px; height: 90px; margin-top: -45px; }
+  .think-ear.left { left: -16px; } .think-ear.right { right: -16px; }
+  .think-screen { border-width: 14px; border-radius: 48px; }
+  .think-state.is-active, .think-state:hover { transform: none; }
+  .specs-visual { position: static; max-width: 480px; margin-inline: auto; }
+}
+@media (max-width: 560px) {
+  .phase-visual { padding: 18px; }
+  .stem-float { width: 44px; height: 44px; }
+  .spec-group { padding: 20px 18px 8px; }
+  .spec-row { grid-template-columns: 1fr; gap: 2px; }
+}
+
+
+/* ==========================================================================
+   GIAO DIỆN TỐI GIẢN (đồng bộ với trang chủ ver02 – home.css)
+   home.css nạp trước file này: màu, font, nút, header, hero, mục AI, footer đã dùng chung.
+   Phần dưới chỉ chỉnh các mục riêng của trang Sản phẩm cho cùng phong cách:
+   trắng / xám nhạt / đen mực + một màu nhấn xanh dương, bỏ viền, bóng nhẹ.
+   ========================================================================== */
+
+/* ---------- 1. Hero ---------- */
+.hero-facts li { background: #fff; border: 0; box-shadow: none; font-weight: 500; font-size: 14px; }
+
+/* ---------- 2. Genu đang nghĩ gì ---------- */
+.think { --bg: #fff; }
+.think-device::after { background: var(--bot, #4FB3FF); box-shadow: 0 0 0 5px #fff, 0 0 24px rgba(79, 179, 255, .6); }
+.think-label { border: 0; box-shadow: var(--sh); font: 600 16px/1.2 var(--font-h); }
+.think-state { background: var(--gray); border: 1px solid transparent; box-shadow: none; }
+.think-state.is-active { background: #fff; border-color: rgba(37, 87, 240, .25); box-shadow: 0 24px 48px -22px rgba(11, 18, 32, .22), 0 4px 14px -6px rgba(11, 18, 32, .08); }
+.think-ic { background: #fff; color: var(--c); }
+.think-state[style*="--sun"] .think-ic { color: var(--c); }
+.think-state.is-active .think-ic,
+.think-state[style*="--sun"].is-active .think-ic,
+.think-state[style*="--mint"].is-active .think-ic { background: var(--c); color: #fff; }
+.think-text b { font: 700 18px/1.3 var(--font-h); letter-spacing: -.02em; }
+.think-text small { font-size: 15px; }
+
+/* ---------- 3. Genu hoạt động như thế nào: dùng mục .ai của home.css ---------- */
+
+/* ---------- 4. Giai đoạn 2 ---------- */
+.phase { --bg: var(--gray); }
+.phase-badge { background: var(--tint); color: var(--blue); font: 600 14px/1.3 var(--font-h); }
+/* Khung ảnh: cùng nền xanh hoàng gia + lưới ô vuông như mục AI */
+.phase-visual {
+  background:
+    radial-gradient(circle at 85% 10%, rgba(59, 155, 255, .45), transparent 45%),
+    linear-gradient(rgba(255, 255, 255, .09) 1.5px, transparent 1.5px) 0 0 / 56px 56px,
+    linear-gradient(90deg, rgba(255, 255, 255, .09) 1.5px, transparent 1.5px) 0 0 / 56px 56px,
+    #123A9E;
+  box-shadow: 0 24px 48px -22px rgba(18, 58, 158, .55);
+}
+.phase-media { background: #E3F3FF; }
+.stem-float { color: var(--blue); }
+.stem-float.s2 { background: var(--ink); color: #fff; }
+.stem-float.s3 { background: var(--blue); color: #fff; }
+
+/* ---------- 5. Thông số kỹ thuật ---------- */
+.specs { --bg: #fff; }
+/* Khung ảnh robot: nền xanh nhạt + lưới chấm, giống khung robot ở mục Chọn màu (trang chủ) */
+.specs-media {
+  border: 0;
+  background:
+    radial-gradient(circle at 50% 45%, rgba(255, 255, 255, .7) 0, rgba(255, 255, 255, 0) 55%),
+    radial-gradient(rgba(37, 87, 240, .1) 2px, transparent 2.5px) 0 0 / 28px 28px,
+    #E9EFFF;
+  box-shadow: 0 24px 48px -22px rgba(37, 87, 240, .35), 0 4px 14px -6px rgba(11, 18, 32, .08);
+}
+.dim-label { border: 0; font-weight: 600; }
+.spec-swatches li { font-weight: 500; }
+.spec-group { background: #fff; border: 1px solid rgba(11, 18, 32, .06); box-shadow: 0 2px 6px rgba(11, 18, 32, .04), 0 18px 44px -14px rgba(11, 18, 32, .16); }
+.spec-group h3 { font-size: 18px; letter-spacing: -.02em; }
+.spec-row { border-top-color: rgba(11, 18, 32, .1); }
+.spec-row dt { font-weight: 600; }
+.tbd { background: var(--tint); color: var(--blue); font-weight: 600; }
+
+/* Thông số: khung ảnh robot và bảng thông số cao bằng nhau (desktop) */
+@media (min-width: 900px) {
+  .specs-grid { align-items: stretch; }
+  .specs-visual { position: static; display: flex; }
+  .specs-media { flex: 1; aspect-ratio: auto; min-height: 420px; }
+  .specs-list { display: flex; flex-direction: column; }
+  .spec-group { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+}

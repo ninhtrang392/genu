@@ -1,0 +1,151 @@
+/* ==========================================================================
+   GENU – Trang "Về chúng tôi" (ver02): câu chuyện 6 chương kể bằng thanh cuộn
+   Nạp sau style.css + home.css (dùng chung màu, font, nút, header, footer).
+   Bố cục mặc định ở đây chạy được khi KHÔNG có JS / màn hình nhỏ / bật "giảm chuyển động".
+   Các khối ".is-story" là chế độ kể chuyện do assets/js/about.js bật trên màn hình rộng
+   (ghim màn hình, cuộn ngang).
+   ========================================================================== */
+
+/* ---------- Dùng chung trong trang ---------- */
+/* Khung ảnh: bo góc, ảnh phủ kín. Ảnh phóng nhẹ 3% để che phần góc bo có sẵn trong ảnh cắt tạm. */
+.ph { position: relative; overflow: hidden; margin: 0; border-radius: 32px; background: var(--tint); }
+.ph img { display: block; width: 100%; height: 100%; object-fit: cover; transform: scale(1.03); }
+.about-body { font-size: 17px; line-height: 1.7; color: var(--ink-2); }
+.page-about figcaption { margin-top: 12px; font-size: 14px; font-weight: 500; color: var(--ink-2); }
+.page-about .sec-title .hl { color: var(--blue); }
+
+/* ---------- 1. Mở đầu ---------- */
+.about-hero { position: relative; padding: 132px 0 88px; background: linear-gradient(180deg, #DCEBFF, var(--tint)); overflow: clip; }
+.about-eyebrow {
+  display: inline-flex; align-items: center; gap: 10px; margin-bottom: 14px;
+  font: 600 14px/1.3 var(--font-h); letter-spacing: .08em; text-transform: uppercase; color: var(--blue);
+}
+.about-eyebrow::before { content: ""; width: 28px; height: 2px; border-radius: 2px; background: currentColor; }
+.about-title { margin: 0; max-width: 640px; font-size: clamp(32px, 3.6vw, 52px); line-height: 1.08; letter-spacing: -.04em; text-wrap: balance; }
+.about-title .hl { color: var(--blue); }
+.about-hero-grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 64px; align-items: center; margin-top: 64px; }
+/* Màn hình rộng: phần mở đầu cao tối thiểu 1 màn hình, nội dung nằm gọn trong đó */
+@media (min-width: 1000px) and (min-height: 640px) {
+  .about-hero { display: flex; align-items: center; min-height: 100vh; min-height: 100svh; }
+  .about-hero > .container { width: min(var(--container), 100% - 2 * var(--gutter)); }
+}
+
+/* Ba câu hỏi của trẻ */
+.kid-quote { position: relative; margin: 0 0 26px; padding: 2px 0 2px 46px; }
+.kid-quote::before {
+  content: "“"; position: absolute; left: 0; top: -14px;
+  font: 700 76px/1 var(--font-h); color: var(--blue); opacity: .35;
+}
+.kid-quote p { width: fit-content; font: 700 clamp(18px, 1.7vw, 22px)/1.5 var(--font-h); letter-spacing: -.01em; color: var(--blue); }
+.about-hero-text { display: grid; gap: 16px; max-width: 580px; font-size: 18px; line-height: 1.65; color: var(--ink-2); }
+.about-hero .hero-actions { margin-top: 30px; }
+.about-hero-photo { aspect-ratio: 16 / 9; box-shadow: 0 30px 60px -30px rgba(11, 18, 32, .35); }
+
+
+/* ---------- 2. Công nghệ bắt đầu từ sự thấu hiểu ---------- */
+.about-belief { --bg: #fff; }
+.belief-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 72px; align-items: center; }
+.belief-photo { aspect-ratio: 4 / 3; }
+.belief-copy .sec-title { margin-top: 0; }
+.belief-copy .about-body { font-size: 19px; color: var(--ink); }
+
+/* ---------- 3. Đội ngũ ----------
+   Mặc định nền sáng. Có GSAP: chuyển nền tối lúc cuộn vào giữa màn hình (.is-dark). */
+.about-team {
+  --bg: var(--tint); --fg: var(--ink); --fg-2: var(--ink-2);
+  color: var(--fg); transition: background-color .7s ease, color .7s ease; overflow: clip;
+}
+.about-team.is-dark { --bg: var(--ink); --fg: #fff; --fg-2: rgba(255, 255, 255, .74); }
+.about-team .sec-title { margin-top: 0; color: inherit; }
+.about-team.is-dark .sec-title .hl { color: #8FB0FF; }
+.about-team .about-body, .about-team figcaption { color: var(--fg-2); transition: color .7s ease; }
+.team-head { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 64px; align-items: start; margin-bottom: 56px; }
+.team-main { margin: 0; }
+.team-main-photo { aspect-ratio: 16 / 9; border-radius: 36px; }
+/* Ảnh cao hơn khung để trôi dọc theo cuộn (about.js) */
+.team-main-photo img { position: absolute; left: 0; top: -10%; height: 120%; transform: none; }
+.team-shots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 40px; }
+.team-shots figure { margin: 0; }
+.team-shots .ph { aspect-ratio: 6 / 5; }
+
+/* ---------- 4. Hoạt động và hợp tác giáo dục ---------- */
+.about-acts { --bg: #fff; overflow: clip; }
+/* Cỡ chữ, độ đậm của tiêu đề dùng nguyên .sec-title như trang chủ; ở đây chỉ chỉnh khoảng cách */
+.acts-title { margin: 0 0 36px; }
+/* Mặc định: chữ chiếm cả hàng, 3 ảnh xếp 3 cột, UEH Mekong chiếm cả hàng */
+.acts-track {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px;
+  width: min(var(--container), 100% - 2 * var(--gutter)); margin-inline: auto;
+}
+.acts-panel figure { margin: 0; }
+.acts-panel .ph { aspect-ratio: 4 / 3; }
+.acts-panel h3 { font-size: clamp(22px, 2.3vw, 30px); line-height: 1.25; letter-spacing: -.03em; margin-bottom: 14px; }
+.acts-panel p { font-size: 17px; line-height: 1.7; color: var(--ink-2); }
+.acts-panel p + p { margin-top: 14px; }
+.acts-panel.is-text { grid-column: 1 / -1; max-width: 860px; margin-bottom: 16px; }
+.acts-panel.is-partner { grid-column: 1 / -1; margin-top: 24px; padding: 36px 40px; border-radius: 32px; background: var(--gray); }
+.acts-tag {
+  display: inline-block; margin-bottom: 14px; padding: 6px 14px; border-radius: 999px;
+  background: var(--blue); color: #fff; font: 600 13px/1.3 var(--font-h);
+}
+
+/* --- Chế độ kể chuyện: khối cao 1 màn hình, được ghim; dải panel nằm ngang và chạy theo cuộn dọc --- */
+.about-acts.is-story { padding: 0; }
+.is-story .acts-pin { display: flex; flex-direction: column; height: 100vh; height: 100svh; padding: 116px 0 40px; }
+.is-story .acts-title { margin-bottom: 0; }
+.is-story .acts-track {
+  flex: 1; min-height: 0; display: flex; align-items: center; gap: 48px;
+  width: max-content; margin: 0; padding: 0 max(var(--gutter), (100vw - var(--container)) / 2);
+  will-change: transform;
+}
+.is-story .acts-panel { flex: none; margin: 0; }
+.is-story .acts-panel.is-text { width: min(520px, 80vw); max-width: none; }
+.is-story .acts-panel.is-photo .ph { aspect-ratio: auto; height: min(50vh, 460px); width: calc(min(50vh, 460px) * 4 / 3); }
+.is-story .acts-panel.is-photo figcaption { font-size: 15px; }
+.is-story .acts-panel.is-partner { width: min(540px, 80vw); padding: 36px 38px; }
+
+/* ---------- 5. Cùng con trưởng thành, cùng gia đình kết nối ---------- */
+.about-family { --bg: #DCEBFF; overflow: clip; }
+.family-grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 64px; align-items: center; }
+.family-copy .sec-title { margin-top: 0; }
+.family-text { display: grid; gap: 18px; max-width: 600px; font-size: 19px; line-height: 1.6; color: var(--ink); }
+.family-text p:last-child { font-weight: 700; color: var(--blue); }
+.family-photo { aspect-ratio: 16 / 9; box-shadow: 0 30px 60px -30px rgba(11, 18, 32, .35); }
+
+/* ---------- 6. Kết nối với BizGenie ---------- */
+.about-contact { --bg: var(--tint); }
+.contact-title { margin: 0 0 16px; }
+.contact-lead { max-width: 760px; }
+.contact-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 36px; }
+.contact-card {
+  display: grid; gap: 4px; height: 100%; padding: 26px 28px; border-radius: 24px; background: #fff; color: var(--ink); text-decoration: none;
+  box-shadow: 0 2px 6px rgba(11, 18, 32, .04), 0 18px 44px -22px rgba(11, 18, 32, .18);
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+.contact-card:hover { transform: translateY(-5px); box-shadow: 0 2px 6px rgba(11, 18, 32, .05), 0 28px 56px -24px rgba(11, 18, 32, .3); }
+.contact-ic {
+  display: grid; place-items: center; width: 46px; height: 46px; margin-bottom: 14px; border-radius: 14px;
+  background: var(--tint); color: var(--blue); transition: background-color .3s, color .3s;
+}
+.contact-ic .ic { width: 22px; height: 22px; stroke-width: 2; }
+.contact-card:hover .contact-ic { background: var(--blue); color: #fff; }
+.contact-label { font-size: 14px; font-weight: 500; color: var(--ink-2); }
+.contact-value { font: 700 clamp(18px, 1.7vw, 22px)/1.3 var(--font-h); letter-spacing: -.02em; color: var(--blue); overflow-wrap: anywhere; }
+.contact-actions { margin-top: 32px; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 899px) {
+  .about-hero { padding: 116px 0 64px; }
+  .about-hero-grid, .belief-grid, .team-head, .family-grid { grid-template-columns: 1fr; gap: 28px; }
+  .about-hero-grid { margin-top: 32px; }
+  .ph { border-radius: 22px; }
+  .team-head { margin-bottom: 32px; }
+  .team-main-photo { aspect-ratio: 4 / 3; border-radius: 22px; }
+  .team-shots { gap: 14px; margin-top: 24px; }
+  .acts-track { gap: 14px; }
+  .acts-panel.is-partner { margin-top: 14px; padding: 26px 22px; border-radius: 22px; }
+  .contact-list { grid-template-columns: 1fr; gap: 14px; }
+}
+@media (max-width: 560px) {
+  .team-shots, .acts-track { grid-template-columns: 1fr; }
+}

@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sản phẩm Genu – Robot bạn học AI cho bé</title>
+  <meta name="description" content="Genu là robot bạn học có trí tuệ nhân tạo cho bé tiểu học: nghe, hiểu, trò chuyện và học cùng con. Xem Genu hoạt động thế nào, lộ trình Giai đoạn 2 và thông số kỹ thuật." />
+  <meta name="theme-color" content="#2557F0" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap&subset=vietnamese" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <!-- Dùng chung giao diện tối giản của trang chủ (màu, font, nút, header, hero, mục AI, footer) -->
+  <link rel="stylesheet" href="assets/css/home.css" />
+  <link rel="stylesheet" href="assets/css/product.css" />
+  <script>
+    // Ẩn nội dung intro cho tới khi GSAP chạy; nếu GSAP không tải được thì hiện lại.
+    document.documentElement.classList.add('js');
+    setTimeout(function () { if (!window.gsap) document.documentElement.classList.remove('js'); }, 2500);
+  </script>
+</head>
+<body class="page-product">
+
+<!-- ================= SVG SPRITE (dùng chung với trang chủ + icon riêng trang Sản phẩm) ================= -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="bot-mini" viewBox="0 0 120 110">
+      <line x1="60" y1="24" x2="60" y2="10" stroke="#23305C" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="60" cy="9" r="7" fill="var(--bot, #4FB3FF)" stroke="#23305C" stroke-width="3.5"/>
+      <rect x="5" y="46" width="18" height="30" rx="9" fill="var(--bot, #4FB3FF)" stroke="#23305C" stroke-width="4.5"/>
+      <rect x="97" y="46" width="18" height="30" rx="9" fill="var(--bot, #4FB3FF)" stroke="#23305C" stroke-width="4.5"/>
+      <rect x="14" y="24" width="92" height="78" rx="39" fill="#fff" stroke="#23305C" stroke-width="5"/>
+      <rect x="26" y="38" width="68" height="50" rx="25" fill="#1F2A55"/>
+      <ellipse cx="47" cy="60" rx="6.5" ry="8.5" fill="#7CF3FF"/>
+      <ellipse cx="73" cy="60" rx="6.5" ry="8.5" fill="#7CF3FF"/>
+      <path d="M52 73 Q60 80 68 73" fill="none" stroke="#7CF3FF" stroke-width="4" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-languages" viewBox="0 0 24 24"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+    <symbol id="i-shapes" viewBox="0 0 24 24"><path d="M8.3 10a.7.7 0 0 1-.626-1.079L11.4 3a.7.7 0 0 1 1.198-.043L16.3 8.9a.7.7 0 0 1-.572 1.1Z"/><rect x="3" y="14" width="7" height="7" rx="1"/><circle cx="17.5" cy="17.5" r="3.5"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></symbol>
+    <symbol id="i-video" viewBox="0 0 24 24"><path d="m16 13 5.22 3.48a.5.5 0 0 0 .78-.42V7.87a.5.5 0 0 0-.75-.43L16 10.5"/><rect x="2" y="6" width="14" height="12" rx="2"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.5l2.94 5.96 6.56.95-4.75 4.63 1.12 6.54L12 17.5l-5.87 3.08 1.12-6.54L2.5 9.41l6.56-.95L12 2.5Z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2Z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7Z"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/></symbol>
+    <symbol id="i-smile" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><path d="M9 9h.01M15 9h.01"/></symbol>
+    <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M9.94 14.5A2 2 0 0 0 8.5 13.06l-6.13-1.58a.5.5 0 0 1 0-.96L8.5 8.94A2 2 0 0 0 9.94 7.5l1.58-6.13a.5.5 0 0 1 .96 0L14.06 7.5A2 2 0 0 0 15.5 8.94l6.13 1.58a.5.5 0 0 1 0 .96L15.5 13.06a2 2 0 0 0-1.44 1.44l-1.58 6.13a.5.5 0 0 1-.96 0Z"/><path d="M20 3v4M22 5h-4"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1Z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5Z"/></symbol>
+    <symbol id="i-hand" viewBox="0 0 24 24"><path d="M18 11V6a2 2 0 0 0-4 0v0"/><path d="M14 10V4a2 2 0 0 0-4 0v2"/><path d="M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M11 18h2"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></symbol>
+    <symbol id="i-message" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
+  <!-- Icon riêng trang Sản phẩm -->
+    <symbol id="i-atom" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1"/><path d="M20.2 20.2c2.04-2.03.02-7.36-4.5-11.9-4.54-4.52-9.87-6.54-11.9-4.5-2.04 2.03-.02 7.36 4.5 11.9 4.54 4.52 9.87 6.54 11.9 4.5Z"/><path d="M15.7 15.7c4.52-4.54 6.54-9.87 4.5-11.9-2.03-2.04-7.36-.02-11.9 4.5-4.52 4.54-6.54 9.87-4.5 11.9 2.03 2.04 7.36.02 11.9-4.5Z"/></symbol>
+    <symbol id="i-flask" viewBox="0 0 24 24"><path d="M10 2v7.31"/><path d="M14 9.3V1.99"/><path d="M8.5 2h7"/><path d="M14 9.3a6.5 6.5 0 1 1-4 0"/><path d="M5.52 16h12.96"/></symbol>
+    <symbol id="i-rocket" viewBox="0 0 24 24"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+    <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2"/></symbol>
+    <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M12 20h.01"/><path d="M2 8.82a15 15 0 0 1 20 0"/><path d="M5 12.86a10 10 0 0 1 14 0"/><path d="M8.5 16.43a5 5 0 0 1 7 0"/></symbol>
+    <symbol id="i-palette" viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.93 0 1.65-.75 1.65-1.69 0-.44-.18-.84-.44-1.13-.29-.29-.44-.65-.44-1.13a1.64 1.64 0 0 1 1.67-1.67h2c3.05 0 5.56-2.5 5.56-5.55C21.97 6.01 17.46 2 12 2z"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip-link" href="#main">Bỏ qua tới nội dung chính</a>
+
+<!-- ================= HEADER ================= -->
+<!-- Header + menu dùng chung: sửa ở assets/js/site-header.js (tự đánh dấu trang đang mở) -->
+<script src="assets/js/site-header.js"></script>
+
+<main id="main">
+
+<!-- ================= 1. HERO: HỌC VUI HƠN KHI CÓ NGƯỜI BẠN HỌC CÙNG ================= -->
+<section class="hero product-hero" id="top" aria-labelledby="hero-title">
+  <!-- Breadcrumb: nằm ngay dưới thanh menu, sát mép trái nội dung -->
+  <nav class="container breadcrumb" aria-label="Đường dẫn trang">
+    <ol>
+      <li><a href="index.html">Trang chủ</a></li>
+      <li aria-current="page">Sản phẩm</li>
+    </ol>
+  </nav>
+  <div class="cloud cloud-1" data-speed="0.6" aria-hidden="true"></div>
+  <div class="cloud cloud-2" data-speed="1" aria-hidden="true"></div>
+  <div class="cloud cloud-3" data-speed="0.4" aria-hidden="true"></div>
+
+  <div class="container hero-grid">
+    <div class="hero-copy" data-intro>
+      <h1 class="hero-title" id="hero-title">Học vui hơn khi có <span class="hl">người bạn</span> học cùng</h1>
+      <p class="hero-lead">Genu là robot bạn học có trí tuệ nhân tạo. Genu nghe con nói, trò chuyện, cùng con học bài và khen đúng lúc, để mỗi giờ học là một giờ chơi cùng bạn thân.</p>
+      <div class="hero-actions">
+        <a class="btn" href="dat-truoc.html">Đăng ký sớm <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn-ghost" href="#thong-so">Xem thông số kỹ thuật</a>
+      </div>
+      <ul class="hero-facts" role="list">
+        <li><svg class="ic" aria-hidden="true"><use href="#i-mic"/></svg> Học bằng giọng nói</li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-palette"/></svg> 5 màu cho bé chọn</li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg> Ứng dụng cho bố mẹ</li>
+      </ul>
+    </div>
+
+    <div class="hero-visual" data-intro>
+      <div class="sun-blob" aria-hidden="true"></div>
+      <div class="dash-ring" aria-hidden="true"></div>
+
+      <div class="float-item f1 is-sky" data-depth="22" aria-hidden="true"><span class="float-inner">A</span></div>
+      <div class="float-item f2 is-pink" data-depth="34" aria-hidden="true"><span class="float-inner"><svg class="ic"><use href="#i-star"/></svg></span></div>
+      <div class="float-item f3 is-mint" data-depth="18" aria-hidden="true"><span class="float-inner small">1+2</span></div>
+      <div class="float-item f4 is-lilac" data-depth="28" aria-hidden="true"><span class="float-inner"><svg class="ic"><use href="#i-music"/></svg></span></div>
+      <div class="float-item f5 is-peach" data-depth="14" aria-hidden="true"><span class="float-inner"><svg class="ic"><use href="#i-heart"/></svg></span></div>
+
+      <p class="hero-bubble" aria-hidden="true">Cùng học nhé!</p>
+
+      <canvas class="hero-canvas" id="hero-canvas" role="img" aria-label="Mascot Genu 3D đang vẫy tay chào"></canvas>
+
+      <!-- Robot SVG cũ: đang ẩn, chỉ hiện lại khi không tải được model 3D -->
+      <svg class="bot" viewBox="0 0 400 460" role="img" aria-label="Robot Genu đang vẫy tay chào">
+        <ellipse class="bot-shadow" cx="200" cy="440" rx="110" ry="14" fill="#23305C" opacity=".14"/>
+        <g class="bot-all">
+          <g class="bot-arm-l"><rect x="88" y="282" width="44" height="104" rx="22" transform="rotate(22 110 296)" fill="var(--bot)" stroke="#23305C" stroke-width="6"/></g>
+          <g class="bot-arm-r"><rect x="268" y="282" width="44" height="104" rx="22" transform="rotate(-22 290 296)" fill="var(--bot)" stroke="#23305C" stroke-width="6"/></g>
+          <rect x="140" y="386" width="120" height="40" rx="20" fill="#fff" stroke="#23305C" stroke-width="6"/>
+          <rect x="115" y="248" width="170" height="156" rx="72" fill="var(--bot)" stroke="#23305C" stroke-width="6"/>
+          <path d="M140 300 Q146 276 166 266" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".45"/>
+          <circle cx="200" cy="328" r="38" fill="#fff" stroke="#23305C" stroke-width="5"/>
+          <path class="bot-heart" d="M200 345 C182 333 176 322 180 313 C184 304 196 304 200 313 C204 304 216 304 220 313 C224 322 218 333 200 345 Z" fill="#FF7EB6" stroke="#23305C" stroke-width="4" stroke-linejoin="round"/>
+          <line x1="200" y1="80" x2="200" y2="40" stroke="#23305C" stroke-width="7" stroke-linecap="round"/>
+          <circle class="bot-ball" cx="200" cy="32" r="15" fill="#FF7EB6" stroke="#23305C" stroke-width="5"/>
+          <rect x="56" y="138" width="42" height="74" rx="21" fill="var(--bot)" stroke="#23305C" stroke-width="6"/>
+          <rect x="302" y="138" width="42" height="74" rx="21" fill="var(--bot)" stroke="#23305C" stroke-width="6"/>
+          <rect x="78" y="74" width="244" height="190" rx="95" fill="#fff" stroke="#23305C" stroke-width="6"/>
+          <rect x="106" y="106" width="188" height="126" rx="62" fill="#1F2A55"/>
+          <path d="M132 134 Q142 120 164 117" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".28"/>
+          <g class="bot-face">
+            <g class="bot-eye"><ellipse cx="164" cy="164" rx="16" ry="22" fill="#7CF3FF"/><circle cx="169" cy="155" r="5" fill="#fff"/></g>
+            <g class="bot-eye"><ellipse cx="236" cy="164" rx="16" ry="22" fill="#7CF3FF"/><circle cx="241" cy="155" r="5" fill="#fff"/></g>
+            <path d="M182 198 Q200 214 218 198" fill="none" stroke="#7CF3FF" stroke-width="7" stroke-linecap="round"/>
+            <ellipse cx="134" cy="198" rx="13" ry="8" fill="#FF7EB6" opacity=".8"/>
+            <ellipse cx="266" cy="198" rx="13" ry="8" fill="#FF7EB6" opacity=".8"/>
+          </g>
+        </g>
+      </svg>
+
+      <div class="hero-colors" role="radiogroup" aria-label="Chọn màu Genu">
+        <span class="hero-dots">
+          <label class="hc" style="--sw:#4FB3FF"><input type="radio" name="hero-color" value="sky" data-hex="#4FB3FF" checked aria-label="Xanh Bầu Trời" /><span class="hc-dot"></span></label>
+          <label class="hc" style="--sw:#FF7EB6"><input type="radio" name="hero-color" value="pink" data-hex="#FF7EB6" aria-label="Hồng Kẹo Ngọt" /><span class="hc-dot"></span></label>
+          <label class="hc" style="--sw:#FFC93C"><input type="radio" name="hero-color" value="sun" data-hex="#FFC93C" aria-label="Vàng Nắng Mai" /><span class="hc-dot"></span></label>
+          <label class="hc" style="--sw:#3FCF9F"><input type="radio" name="hero-color" value="mint" data-hex="#3FCF9F" aria-label="Xanh Bạc Hà" /><span class="hc-dot"></span></label>
+          <label class="hc" style="--sw:#A78BFA"><input type="radio" name="hero-color" value="lilac" data-hex="#A78BFA" aria-label="Tím Mộng Mơ" /><span class="hc-dot"></span></label>
+        </span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 2. GENU ĐANG NGHĨ GÌ ================= -->
+<!-- Gương mặt Genu (SVG) đổi biểu cảm theo 4 trạng thái. Tự chuyển trạng thái mỗi 4,2 giây (product.js),
+     dừng khi rê chuột/focus hoặc khi section khuất màn hình; bấm vào thẻ để xem trạng thái đó. -->
+<section class="sec think" id="genu-nghi-gi" aria-labelledby="think-title">
+  <div class="container">
+    <header class="sec-head" data-reveal>
+      <h2 class="sec-title" id="think-title" data-split>Genu <span class="hl">đang nghĩ gì?</span></h2>
+      <p class="sec-lead">Nhìn gương mặt Genu là con biết bạn mình đang làm gì: chăm chú lắng nghe, suy nghĩ, trả lời hay đang vui cùng con.</p>
+    </header>
+
+    <div class="think-grid">
+      <div class="think-stage" data-reveal>
+        <div class="think-device">
+          <span class="think-ear left" aria-hidden="true"></span>
+          <span class="think-ear right" aria-hidden="true"></span>
+          <div class="think-screen">
+            <svg class="think-face" data-state="listen" viewBox="0 0 400 240" role="img" aria-labelledby="think-face-label">
+              <title id="think-face-label">Gương mặt Genu</title>
+              <g class="tf-waves" fill="none" stroke="#7CF3FF" stroke-width="7" stroke-linecap="round">
+                <path class="tf-wave" d="M64 92 Q48 120 64 148"/>
+                <path class="tf-wave" d="M42 72 Q16 120 42 168"/>
+                <path class="tf-wave" d="M336 92 Q352 120 336 148"/>
+                <path class="tf-wave" d="M358 72 Q384 120 358 168"/>
+              </g>
+              <g class="tf-eyes">
+                <g class="tf-eye"><ellipse cx="146" cy="108" rx="26" ry="34" fill="#7CF3FF"/><circle cx="155" cy="94" r="8" fill="#fff"/></g>
+                <g class="tf-eye"><ellipse cx="254" cy="108" rx="26" ry="34" fill="#7CF3FF"/><circle cx="263" cy="94" r="8" fill="#fff"/></g>
+              </g>
+              <g class="tf-happy" fill="none" stroke="#7CF3FF" stroke-width="12" stroke-linecap="round">
+                <path d="M120 116 Q146 84 172 116"/>
+                <path d="M228 116 Q254 84 280 116"/>
+              </g>
+              <ellipse class="tf-cheek" cx="104" cy="158" rx="20" ry="11" fill="#FF7EB6" opacity=".8"/>
+              <ellipse class="tf-cheek" cx="296" cy="158" rx="20" ry="11" fill="#FF7EB6" opacity=".8"/>
+              <path class="tf-smile" d="M176 170 Q200 190 224 170" fill="none" stroke="#7CF3FF" stroke-width="9" stroke-linecap="round"/>
+              <ellipse class="tf-mouth" cx="200" cy="176" rx="22" ry="14" fill="#7CF3FF"/>
+              <circle class="tf-o" cx="212" cy="176" r="9" fill="none" stroke="#7CF3FF" stroke-width="6"/>
+              <g class="tf-dots" fill="#fff">
+                <circle cx="300" cy="44" r="7"/><circle cx="324" cy="44" r="7"/><circle cx="348" cy="44" r="7"/>
+              </g>
+              <g class="tf-hearts" fill="#FF7EB6">
+                <path class="tf-heart" d="M60 70 C50 62 46 55 49 50 C52 45 58 46 60 51 C62 46 68 45 71 50 C74 55 70 62 60 70Z"/>
+                <path class="tf-heart" d="M344 60 C336 54 333 48 335 44 C338 40 343 41 344 45 C346 41 351 40 353 44 C356 48 352 54 344 60Z"/>
+                <path class="tf-heart" d="M330 190 C322 184 319 178 321 174 C324 170 329 171 330 175 C332 171 337 170 339 174 C342 178 338 184 330 190Z"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+        <p class="think-label" aria-live="polite"><span class="think-label-dot" aria-hidden="true"></span><span class="think-label-text">Đang nghe…</span></p>
+      </div>
+
+      <div class="think-states" role="tablist" aria-label="Trạng thái của Genu">
+        <button class="think-state is-active" type="button" role="tab" aria-selected="true" data-state="listen" data-label="Đang nghe…" style="--c:var(--sky)" data-pop>
+          <span class="think-ic"><svg class="ic" aria-hidden="true"><use href="#i-mic"/></svg></span>
+          <span class="think-text"><b>Đang nghe</b><small>Genu quay sang, chăm chú nghe con nói.</small></span>
+          <i class="think-progress" aria-hidden="true"></i>
+        </button>
+        <button class="think-state" type="button" role="tab" aria-selected="false" data-state="think" data-label="Đang nghĩ…" style="--c:var(--sun)" data-pop>
+          <span class="think-ic"><svg class="ic" aria-hidden="true"><use href="#i-sparkles"/></svg></span>
+          <span class="think-text"><b>Đang nghĩ</b><small>Chờ Genu một chút nhé, Genu đang nghĩ.</small></span>
+          <i class="think-progress" aria-hidden="true"></i>
+        </button>
+        <button class="think-state" type="button" role="tab" aria-selected="false" data-state="talk" data-label="Đang nói…" style="--c:var(--pink)" data-pop>
+          <span class="think-ic"><svg class="ic" aria-hidden="true"><use href="#i-message"/></svg></span>
+          <span class="think-text"><b>Đang nói</b><small>Genu giải thích từng bước, rõ và chậm.</small></span>
+          <i class="think-progress" aria-hidden="true"></i>
+        </button>
+        <button class="think-state" type="button" role="tab" aria-selected="false" data-state="happy" data-label="Đang vui!" style="--c:var(--mint)" data-pop>
+          <span class="think-ic"><svg class="ic" aria-hidden="true"><use href="#i-smile"/></svg></span>
+          <span class="think-text"><b>Đang vui</b><small>Con làm đúng rồi, Genu mừng cùng con!</small></span>
+          <i class="think-progress" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 3. GENU HOẠT ĐỘNG NHƯ THẾ NÀO (lấy từ mục Công nghệ AI ở trang chủ) ================= -->
+<section class="sec ai" id="cong-nghe" aria-labelledby="ai-title">
+  <div class="container">
+    <header class="sec-head" data-reveal>
+      <h2 class="sec-title" id="ai-title" data-split>Genu hoạt động <span class="hl">như thế nào?</span></h2>
+      <p class="sec-lead">Trí tuệ nhân tạo được thiết kế riêng cho trẻ nhỏ: kiên nhẫn, dịu dàng, và luôn đặt sự an toàn của bé lên hàng đầu.</p>
+    </header>
+  </div>
+  <div class="container ai-grid">
+    <div class="chat-card" data-reveal>
+      <div class="chat-top">
+        <span class="chat-avatar"><svg aria-hidden="true"><use href="#bot-mini"/></svg></span>
+        <div class="chat-who">
+          <p class="chat-name">Genu</p>
+          <p class="chat-status">Đang lắng nghe bé…</p>
+        </div>
+        <span class="voice" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+      </div>
+      <div class="chat-body">
+        <div class="msg msg-kid"><span class="msg-who">Bé Bi</span><span class="msg-text">Genu ơi, con mèo tiếng Anh là gì?</span></div>
+        <div class="msg msg-genu"><span class="msg-who">Genu</span><span class="msg-text">Là “cat” đó! Bé thử nói theo mình nha: cat!</span><span class="msg-dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
+        <div class="msg msg-kid"><span class="msg-who">Bé Bi</span><span class="msg-text">Két!</span></div>
+        <div class="msg msg-genu"><span class="msg-who">Genu</span><span class="msg-text">Giỏi quá! Thêm chút âm “t” ở cuối là chuẩn luôn. Tặng bé một ngôi sao nè!</span><span class="msg-dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
+      </div>
+      <div class="chat-foot">
+        <span class="mic"><svg class="ic" aria-hidden="true"><use href="#i-mic"/></svg></span>
+        <p>Genu hiểu cả khi bé nói chưa tròn vành</p>
+      </div>
+    </div>
+
+    <div class="ai-copy">
+      <!-- ẢNH MINH HOẠ: khi có ảnh, thêm thẻ <img> vào trong .ai-media (ảnh tự phủ kín khung, tỉ lệ 16:10), ví dụ:
+           <img src="assets/img/ai-nghe.jpg" alt="Bé nói chuyện với Genu" loading="lazy" />
+           Ô "Ảnh minh hoạ" phía dưới sẽ bị ảnh che, có thể xoá đi hoặc để nguyên. -->
+      <ul class="ai-feats" role="list">
+        <li class="ai-feat" data-pop style="--c:var(--sky)">
+          <div class="ai-media">
+            <span class="ai-media-ph" aria-hidden="true"><svg class="ic"><use href="#i-mic"/></svg><span>Ảnh minh hoạ</span></span>
+          </div>
+          <span class="ai-icon"><svg class="ic" aria-hidden="true"><use href="#i-mic"/></svg></span>
+          <h3>Nghe</h3>
+          <p>Micro nhận giọng con trong phòng học, kể cả khi con nói nhỏ.</p>
+        </li>
+        <li class="ai-feat" data-pop style="--c:var(--sun)">
+          <div class="ai-media">
+            <span class="ai-media-ph" aria-hidden="true"><svg class="ic"><use href="#i-bulb"/></svg><span>Ảnh minh hoạ</span></span>
+          </div>
+          <span class="ai-icon"><svg class="ic" aria-hidden="true"><use href="#i-bulb"/></svg></span>
+          <h3>Hiểu</h3>
+          <p>AI hiểu câu hỏi của con và chọn cách giải thích phù hợp với lứa tuổi.</p>
+        </li>
+        <li class="ai-feat" data-pop style="--c:var(--pink)">
+          <div class="ai-media">
+            <span class="ai-media-ph" aria-hidden="true"><svg class="ic"><use href="#i-message"/></svg><span>Ảnh minh hoạ</span></span>
+          </div>
+          <span class="ai-icon"><svg class="ic" aria-hidden="true"><use href="#i-message"/></svg></span>
+          <h3>Nói</h3>
+          <p>Genu trả lời bằng giọng tự nhiên, chậm và rõ, nhắc lại khi con chưa hiểu.</p>
+        </li>
+        <li class="ai-feat" data-pop style="--c:var(--mint)">
+          <div class="ai-media">
+            <span class="ai-media-ph" aria-hidden="true"><svg class="ic"><use href="#i-hand"/></svg><span>Ảnh minh hoạ</span></span>
+          </div>
+          <span class="ai-icon"><svg class="ic" aria-hidden="true"><use href="#i-hand"/></svg></span>
+          <h3>Cử động</h3>
+          <p>Đầu xoay theo người nói, hai tay cử động khi Genu khen con.</p>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 4. THÔNG SỐ KỸ THUẬT ================= -->
+<!-- Số liệu phần cứng theo bảng thông số từ bộ phận kỹ thuật (12/2026). -->
+<section class="sec specs" id="thong-so" aria-labelledby="specs-title">
+  <div class="container">
+    <header class="sec-head" data-reveal>
+      <h2 class="sec-title" id="specs-title" data-split>Thông số <span class="hl">kỹ thuật</span></h2>
+    </header>
+
+    <div class="specs-grid">
+      <div class="specs-visual" data-reveal>
+        <div class="specs-media">
+          <img src="assets/img/genu-xanh.png" alt="Robot Genu màu Xanh Bầu Trời nhìn từ phía trước" width="1280" height="1344" loading="lazy" />
+          <svg class="specs-dims" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+            <path class="dim-line" d="M86 17 V80" />
+            <path class="dim-line" d="M27 86 H73" />
+          </svg>
+          <span class="dim-label dim-h">Cao 233 mm</span>
+          <span class="dim-label dim-w">Rộng 151 mm</span>
+        </div>
+      </div>
+
+      <div class="specs-list">
+        <div class="spec-group">
+          <dl class="spec-rows">
+            <div class="spec-row"><dt>Kích thước</dt><dd>151 × 150 × 233 mm (rộng × sâu × cao)</dd></div>
+            <div class="spec-row"><dt>Cân nặng</dt><dd>Khoảng 600 g</dd></div>
+            <div class="spec-row"><dt>Thời lượng pin</dt><dd>Không dùng pin, hoạt động liên tục khi cắm nguồn USB-C 5 V</dd></div>
+            <div class="spec-row"><dt>Kết nối</dt><dd>Wi-Fi 2,4 GHz, Bluetooth LE 5, cổng USB-C, đế tiếp điểm pogo</dd></div>
+            <div class="spec-row"><dt>Loa và micro</dt><dd>Loa 3 W, 2 micro MEMS thu giọng nói</dd></div>
+            <div class="spec-row"><dt>Cảm biến</dt><dd>Màn hình cảm ứng 3,5 inch, 3 vùng chạm điện dung, nút Home</dd></div>
+            <div class="spec-row"><dt>Chuyển động</dt><dd>3 động cơ servo: xoay đầu ±90°, vẫy hai tay ±90°</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 5. GIAI ĐOẠN 2: TRỢ LÝ CÁ NHÂN VÀ HỌC STEM ================= -->
+<section class="sec phase" id="giai-doan-2" aria-labelledby="phase-title">
+  <div class="container phase-grid">
+    <div class="phase-copy">
+      <p class="phase-badge soon" data-reveal>Sắp ra mắt</p>
+      <h2 class="sec-title" id="phase-title" data-split>Giai đoạn 2: <span class="hl">trợ lý cá nhân và học STEM</span></h2>
+      <p class="sec-lead" data-reveal>Khi con lớn hơn, Genu trở thành trợ lý cá nhân của con và dạy con những bài đầu tiên về mạch điện, điện tử. Con tự tay lắp, Genu hướng dẫn từng bước và nhắc con làm an toàn.</p>
+      <div class="phase-actions" data-reveal>
+        <a class="btn" href="dat-truoc.html">Đăng ký sớm <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+
+    <div class="phase-visual" data-reveal>
+      <span class="stem-float s1" aria-hidden="true"><svg class="ic"><use href="#i-cpu"/></svg></span>
+      <span class="stem-float s2" aria-hidden="true"><svg class="ic"><use href="#i-atom"/></svg></span>
+      <span class="stem-float s3" aria-hidden="true"><svg class="ic"><use href="#i-flask"/></svg></span>
+      <span class="stem-float s4" aria-hidden="true"><svg class="ic"><use href="#i-rocket"/></svg></span>
+      <!-- ẢNH MINH HOẠ: thêm <img src="assets/img/giai-doan-2.jpg" alt="Bé tự lắp mạch điện cùng Genu" loading="lazy" /> vào trong .phase-media -->
+      <div class="phase-media">
+        <span class="phase-media-ph" aria-hidden="true"><svg class="ic"><use href="#i-cpu"/></svg><span>Ảnh minh hoạ</span></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="sec footer">
+  <div class="container footer-grid">
+    <div>
+      <a class="logo logo-light" href="index.html"><svg class="logo-bot" aria-hidden="true"><use href="#bot-mini"/></svg><span>Genu</span></a>
+      <p class="footer-note">Robot AI dạy học cho bé cấp 1.</p>
+    </div>
+    <!-- TODO: các link href="#" chờ trang riêng (Về chúng tôi, Liên hệ, Chính sách riêng tư) -->
+    <nav aria-label="Sản phẩm">
+      <p class="footer-h">Sản phẩm</p>
+      <ul><li><a href="san-pham.html" aria-current="page">Sản phẩm Genu</a></li></ul>
+    </nav>
+    <nav aria-label="Học tập">
+      <p class="footer-h">Học tập</p>
+      <ul><li><a href="hoc-cung-genu.html">Học cùng Genu</a></li><li><a href="ung-dung.html">Ứng dụng</a></li></ul>
+    </nav>
+    <nav aria-label="Công ty">
+      <p class="footer-h">Công ty</p>
+      <ul><li><a href="ve-chung-toi.html">Về chúng tôi</a></li><li><a href="ve-chung-toi.html#lien-he">Liên hệ</a></li></ul>
+    </nav>
+    <nav aria-label="Hỗ trợ">
+      <p class="footer-h">Hỗ trợ</p>
+      <ul><li><a href="ho-tro.html">Hỗ trợ và pháp lý</a></li><li><a href="ho-tro.html#phap-ly">Chính sách riêng tư</a></li><li><a href="dat-truoc.html">Đặt trước &amp; tư vấn</a></li></ul>
+    </nav>
+  </div>
+  <p class="container footer-copy">© 2026 Genu. Làm bằng cả trái tim cho các bạn nhỏ.</p>
+</footer>
+
+<!-- ================= SCRIPTS ================= -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/product.js"></script>
+<script src="assets/js/genu-model.js"></script>
+<script src="assets/js/hero-3d.js"></script>
+
+<script type="importmap">
+  { "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+  } }
+</script>
+<!-- hero-3d.js là script thường, module này chỉ nạp Three.js (+ GLTFLoader) rồi truyền vào -->
+<script type="module">
+  import * as THREE from 'three';
+  import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+  window.initHero3D && window.initHero3D(THREE, GLTFLoader);
+</script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+# Chỉ đưa ver02 lên git – mọi thứ khác ở thư mục gốc (bản cũ, mascot gốc, .vscode) giữ ở máy
+/*
+!/.gitignore
+!/ver02/
+
+# Video gốc (82MB) – web dùng bản nén ver02/assets/video/genu.mp4
+*.MOV
+*.mov
+
+# Rác hệ điều hành / editor
+Thumbs.db
+desktop.ini
+.DS_Store

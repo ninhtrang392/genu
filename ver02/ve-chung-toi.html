@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Về chúng tôi – BizGenie và hành trình phát triển Genu</title>
+  <meta name="description" content="Genu bắt đầu từ những câu hỏi nhỏ của trẻ. Tìm hiểu về BizGenie, đội ngũ phát triển Genu, các hoạt động hợp tác giáo dục và cách kết nối với chúng tôi." />
+  <meta name="theme-color" content="#2557F0" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap&subset=vietnamese" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <!-- Dùng chung giao diện tối giản của trang chủ (màu, font, nút, header, footer) -->
+  <link rel="stylesheet" href="assets/css/home.css" />
+  <link rel="stylesheet" href="assets/css/about.css" />
+  <script>
+    // Ẩn nội dung intro cho tới khi GSAP chạy; nếu GSAP không tải được thì hiện lại.
+    document.documentElement.classList.add('js');
+    setTimeout(function () { if (!window.gsap) document.documentElement.classList.remove('js'); }, 2500);
+  </script>
+</head>
+<body class="page-about">
+
+<!-- ================= SVG SPRITE ================= -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="bot-mini" viewBox="0 0 120 110">
+      <line x1="60" y1="24" x2="60" y2="10" stroke="#23305C" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="60" cy="9" r="7" fill="var(--bot, #4FB3FF)" stroke="#23305C" stroke-width="3.5"/>
+      <rect x="5" y="46" width="18" height="30" rx="9" fill="var(--bot, #4FB3FF)" stroke="#23305C" stroke-width="4.5"/>
+      <rect x="97" y="46" width="18" height="30" rx="9" fill="var(--bot, #4FB3FF)" stroke="#23305C" stroke-width="4.5"/>
+      <rect x="14" y="24" width="92" height="78" rx="39" fill="#fff" stroke="#23305C" stroke-width="5"/>
+      <rect x="26" y="38" width="68" height="50" rx="25" fill="#1F2A55"/>
+      <ellipse cx="47" cy="60" rx="6.5" ry="8.5" fill="#7CF3FF"/>
+      <ellipse cx="73" cy="60" rx="6.5" ry="8.5" fill="#7CF3FF"/>
+      <path d="M52 73 Q60 80 68 73" fill="none" stroke="#7CF3FF" stroke-width="4" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 7 9 6 9-6"/></symbol>
+    <symbol id="i-call" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15 15 0 0 1 0 20a15 15 0 0 1 0-20Z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip-link" href="#main">Bỏ qua tới nội dung chính</a>
+
+<!-- ================= HEADER ================= -->
+<!-- Header + menu dùng chung: sửa ở assets/js/site-header.js (tự đánh dấu trang đang mở) -->
+<script src="assets/js/site-header.js"></script>
+
+<!-- ẢNH TRÊN TRANG NÀY: nằm trong assets/img/about/. Hiện là ảnh cắt tạm từ bản thiết kế;
+     khi có ảnh gốc, lưu đè đúng tên file (hoặc đổi src) là xong, không cần sửa CSS. -->
+
+<main id="main">
+
+<!-- ================= 1. MỞ ĐẦU ================= -->
+<!-- CHƯƠNG 1. Mở trang là thấy ngay tiêu đề, ba câu hỏi, lời giới thiệu và ảnh.
+     Ba câu hỏi bật lên lần lượt, ảnh mở dần; khi cuộn đi, ảnh trôi nhẹ và phần chữ mờ dần (about.js). -->
+<section class="about-hero chapter" id="top" data-chapter="Câu hỏi nhỏ" aria-labelledby="hero-title">
+  <!-- Breadcrumb: nằm ngay dưới thanh menu, sát mép trái nội dung -->
+  <nav class="container breadcrumb" aria-label="Đường dẫn trang">
+    <ol>
+      <li><a href="index.html">Trang chủ</a></li>
+      <li aria-current="page">Về chúng tôi</li>
+    </ol>
+  </nav>
+  <div class="container hero-stage">
+    <div class="hero-head" data-intro>
+      <h1 class="hero-title about-title" id="hero-title">Genu bắt đầu từ những <span class="hl">câu hỏi nhỏ</span></h1>
+    </div>
+
+    <div class="hero-body" data-intro>
+    <div class="about-hero-grid">
+      <div class="about-hero-copy">
+        <!-- Ba câu hỏi của trẻ: lần lượt bật lên (about.js) -->
+        <blockquote class="kid-quote">
+          <p>Vì sao lại thế?</p>
+          <p>Điều này có nghĩa là gì?</p>
+          <p>Con muốn biết thêm!</p>
+        </blockquote>
+        <div class="about-hero-text">
+          <p>Mỗi câu hỏi là một bước nhỏ trong hành trình khám phá thế giới của trẻ.</p>
+          <p>Với mong muốn nuôi dưỡng sự tò mò và niềm yêu thích học tập ấy, BizGenie phát triển Genu - robot AI hướng đến vai trò người bạn đồng hành cùng trẻ tiểu học, giúp mỗi ngày học tập trở thành một hành trình khám phá đầy hứng thú.</p>
+        </div>
+        <div class="hero-actions">
+          <a class="btn" href="san-pham.html">Khám phá Genu <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+      </div>
+      <figure class="ph about-hero-photo">
+        <img src="assets/img/about/cau-hoi-nho.jpg" alt="Bé trai chống tay lên bàn, háo hức trò chuyện với robot Genu bên cuốn sách đang mở" width="1146" height="642" />
+      </figure>
+    </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ================= 2. CÔNG NGHỆ BẮT ĐẦU TỪ SỰ THẤU HIỂU ================= -->
+<!-- CHƯƠNG 2. Ảnh mở dần và đoạn chữ sáng dần từng từ theo thanh cuộn -->
+<section class="sec about-belief chapter" id="niem-tin" data-chapter="Niềm tin" aria-labelledby="belief-title">
+  <div class="container belief-grid">
+    <figure class="ph belief-photo" data-wipe>
+      <img src="assets/img/about/thau-hieu.jpg" alt="Bé trai ngồi viết bài, robot Genu đứng trên bàn bên cạnh" loading="lazy" width="1146" height="858" />
+    </figure>
+    <div class="belief-copy">
+      <h2 class="sec-title" id="belief-title" data-split>Công nghệ bắt đầu từ <span class="hl">sự thấu hiểu</span></h2>
+      <p class="about-body" data-words>Tại BizGenie, chúng tôi tin rằng giá trị của công nghệ không chỉ nằm ở sự thông minh, mà còn ở cách công nghệ hỗ trợ con người phát triển. Với trẻ em, công nghệ cần khơi gợi trí tò mò, khuyến khích những câu hỏi và nuôi dưỡng sự tự tin trong học tập. Genu được phát triển với mong muốn hỗ trợ trẻ khám phá tri thức theo cách gần gũi hơn, đồng thời góp phần kết nối cha mẹ với hành trình học tập của con.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 3. ĐỘI NGŨ: nền chuyển tối khi cuộn tới, ảnh lớn trôi nhẹ theo cuộn ================= -->
+<!-- CHƯƠNG 3. Nền chuyển tối, ảnh đội ngũ mở rộng dần theo cuộn, ba ảnh nhỏ trượt lên lệch nhịp -->
+<section class="sec about-team chapter" id="doi-ngu" data-chapter="Con người" aria-labelledby="team-title">
+  <div class="container">
+    <header class="team-head">
+      <h2 class="sec-title" id="team-title" data-split>Đằng sau một người bạn AI là <span class="hl">những con người thật</span></h2>
+      <p class="about-body" data-reveal>Từ niềm tin ấy, Genu là hành trình phát triển sản phẩm của đội ngũ BizGenie, nơi công nghệ và những mong muốn dành cho thế hệ tương lai cùng gặp nhau. Với tinh thần hợp tác, trách nhiệm và không ngừng học hỏi, chúng tôi hướng đến việc tạo ra những trải nghiệm công nghệ gần gũi, ý nghĩa hơn cho trẻ em và gia đình.</p>
+    </header>
+
+    <figure class="team-main">
+      <div class="ph team-main-photo" data-grow>
+        <img src="assets/img/about/doi-ngu.jpg" alt="Đội ngũ BizGenie chụp ảnh chung trong ngày khai trương văn phòng" loading="lazy" width="2394" height="1666" />
+      </div>
+      <figcaption>Đội ngũ BizGenie</figcaption>
+    </figure>
+
+    <ul class="team-shots" role="list">
+      <li class="team-shot"><figure><div class="ph"><img src="assets/img/about/doi-ngu-1.jpg" alt="Thành viên BizGenie giới thiệu thiết bị cho phụ huynh và các bé tại một gian trưng bày" loading="lazy" width="762" height="624" /></div><figcaption>Hợp tác nghiên cứu</figcaption></figure></li>
+      <li class="team-shot"><figure><div class="ph"><img src="assets/img/about/doi-ngu-2.jpg" alt="Các thành viên trong nhóm trao đổi quanh bàn làm việc" loading="lazy" width="762" height="624" /></div><figcaption>Thảo luận</figcaption></figure></li>
+      <li class="team-shot"><figure><div class="ph"><img src="assets/img/about/doi-ngu-3.jpg" alt="Nhóm cùng xem và thử robot Genu trong phòng làm việc" loading="lazy" width="762" height="624" /></div><figcaption>Thử nghiệm sản phẩm</figcaption></figure></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= 4. HOẠT ĐỘNG VÀ HỢP TÁC GIÁO DỤC =================
+     CHƯƠNG 4. Màn hình rộng: khối .acts-pin được ghim, cuộn dọc đẩy dải .acts-track chạy ngang
+     (chữ → 3 ảnh → UEH Mekong) (about.js).
+     Màn hình nhỏ / không có JS: chữ ở trên, 3 ảnh xếp lưới, UEH Mekong ở dưới.
+     THÊM ẢNH: thêm 1 thẻ <li class="acts-panel is-photo"> như các thẻ bên dưới. -->
+<section class="sec about-acts chapter" id="hoat-dong" data-chapter="Hợp tác" aria-labelledby="acts-title">
+  <div class="acts-pin">
+    <div class="container">
+      <h2 class="sec-title acts-title" id="acts-title" data-split>Hoạt động và <span class="hl">hợp tác giáo dục</span></h2>
+    </div>
+
+    <ul class="acts-track" role="list">
+      <li class="acts-panel is-text">
+        <h3>Từ nghiên cứu đến kết nối thực tiễn</h3>
+        <p>Hành trình phát triển công nghệ giáo dục không chỉ diễn ra trong quá trình nghiên cứu và thử nghiệm sản phẩm, mà còn được chúng tôi mở rộng qua những cơ hội gặp gỡ, trao đổi và học hỏi cùng cộng đồng giáo dục.</p>
+        <p>Thông qua các hoạt động kết nối và hợp tác trong lĩnh vực giáo dục STEM, BizGenie mong muốn tiếp cận những góc nhìn đa dạng, tích lũy thêm kinh nghiệm thực tiễn và từng bước tạo nền tảng cho những giải pháp giáo dục trong tương lai.</p>
+      </li>
+      <li class="acts-panel is-photo"><figure><div class="ph"><img src="assets/img/about/hoat-dong-1.jpg" alt="Bốn thành viên chụp ảnh trước phông sự kiện RTD 2026 Vietnam, Futurescape: Adaptation and Social Innovation" loading="lazy" width="762" height="570" /></div><figcaption>Kết nối cùng cộng đồng giáo dục tại RTD 2026</figcaption></figure></li>
+      <li class="acts-panel is-photo"><figure><div class="ph"><img src="assets/img/about/hoat-dong-2.jpg" alt="Buổi họp quanh bàn hội nghị, mọi người theo dõi màn hình trình chiếu" loading="lazy" width="762" height="570" /></div><figcaption>Trao đổi chuyên môn về công nghệ giáo dục</figcaption></figure></li>
+      <li class="acts-panel is-photo"><figure><div class="ph"><img src="assets/img/about/hoat-dong-3.jpg" alt="Một thành viên đứng giới thiệu bộ thiết bị trên bàn hội nghị" loading="lazy" width="762" height="570" /></div><figcaption>Giới thiệu giải pháp công nghệ giáo dục STEM</figcaption></figure></li>
+      <li class="acts-panel is-partner">
+        <span class="acts-tag">Giai đoạn 2</span>
+        <h3>Đồng hành cùng UEH Mekong</h3>
+        <p>Hợp tác giáo dục STEM cùng UEH Mekong là một bước chuẩn bị cho giai đoạn 2 của Genu. Ở giai đoạn này, Genu được định hướng trở thành trợ lý cá nhân và hướng dẫn trẻ làm quen với mạch điện, điện tử qua các bài thực hành từng bước.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= 5. CÙNG CON TRƯỞNG THÀNH, CÙNG GIA ĐÌNH KẾT NỐI =================
+     CHƯƠNG 5. Ảnh mở rộng dần, ba đoạn chữ lần lượt sáng lên theo cuộn -->
+<section class="sec about-family chapter" id="gia-dinh" data-chapter="Gia đình" aria-labelledby="family-title">
+  <div class="container family-grid">
+    <div class="family-copy">
+      <h2 class="sec-title" id="family-title" data-split>Cùng con trưởng thành, cùng <span class="hl">gia đình kết nối</span></h2>
+      <div class="family-text" data-steps>
+        <p>Chúng tôi mong muốn Genu trở thành một người bạn giúp trẻ thêm yêu việc học, tự tin khám phá và chủ động đặt câu hỏi về thế giới xung quanh.</p>
+        <p>Một người bạn đồng hành cùng trẻ, một công cụ hỗ trợ cha mẹ và một nhịp cầu kết nối công nghệ với những giá trị của gia đình.</p>
+        <p>Đó là hành trình mà BizGenie đang hướng tới cùng Genu.</p>
+      </div>
+    </div>
+    <figure class="ph family-photo" data-grow>
+      <img src="assets/img/about/gia-dinh.jpg" alt="Bố mẹ và bé trai ngồi quanh bàn trò chuyện vui vẻ, robot Genu đứng trên bàn" loading="lazy" width="1146" height="642" />
+    </figure>
+  </div>
+</section>
+
+<!-- ================= 6. KẾT NỐI VỚI BIZGENIE ================= -->
+<section class="sec about-contact chapter" id="lien-he" data-chapter="Kết nối" aria-labelledby="contact-title">
+  <div class="container">
+    <h2 class="sec-title contact-title" id="contact-title" data-split>Kết nối với <span class="hl">BizGenie</span></h2>
+    <p class="about-body contact-lead" data-reveal>BizGenie mong được kết nối với các trường học và tổ chức giáo dục để cùng phát triển những trải nghiệm học tập với Genu cho trẻ em.</p>
+    <ul class="contact-list" role="list">
+      <li data-pop>
+        <a class="contact-card" href="mailto:contact@bizgenie.vn">
+          <span class="contact-ic"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg></span>
+          <span class="contact-label">Email</span>
+          <span class="contact-value">contact@bizgenie.vn</span>
+        </a>
+      </li>
+      <li data-pop>
+        <a class="contact-card" href="tel:0328866539">
+          <span class="contact-ic"><svg class="ic" aria-hidden="true"><use href="#i-call"/></svg></span>
+          <span class="contact-label">Điện thoại</span>
+          <span class="contact-value">032 8866 539</span>
+        </a>
+      </li>
+      <li data-pop>
+        <a class="contact-card" href="https://bizgenie.vn" target="_blank" rel="noopener">
+          <span class="contact-ic"><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg></span>
+          <span class="contact-label">Website</span>
+          <span class="contact-value">bizgenie.vn</span>
+        </a>
+      </li>
+    </ul>
+    <div class="contact-actions" data-reveal>
+      <a class="btn btn-magnet" href="mailto:contact@bizgenie.vn?subject=Li%C3%AAn%20h%E1%BB%87%20h%E1%BB%A3p%20t%C3%A1c%20c%C3%B9ng%20Genu">Liên hệ hợp tác <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="sec footer">
+  <div class="container footer-grid">
+    <div>
+      <a class="logo logo-light" href="index.html"><svg class="logo-bot" aria-hidden="true"><use href="#bot-mini"/></svg><span>Genu</span></a>
+      <p class="footer-note">Robot AI dạy học cho bé cấp 1.</p>
+    </div>
+    <!-- TODO: link href="#" chờ trang riêng (Chính sách riêng tư) -->
+    <nav aria-label="Sản phẩm">
+      <p class="footer-h">Sản phẩm</p>
+      <ul><li><a href="san-pham.html">Sản phẩm Genu</a></li></ul>
+    </nav>
+    <nav aria-label="Học tập">
+      <p class="footer-h">Học tập</p>
+      <ul><li><a href="hoc-cung-genu.html">Học cùng Genu</a></li><li><a href="ung-dung.html">Ứng dụng</a></li></ul>
+    </nav>
+    <nav aria-label="Công ty">
+      <p class="footer-h">Công ty</p>
+      <ul><li><a href="ve-chung-toi.html" aria-current="page">Về chúng tôi</a></li><li><a href="#lien-he">Liên hệ</a></li></ul>
+    </nav>
+    <nav aria-label="Hỗ trợ">
+      <p class="footer-h">Hỗ trợ</p>
+      <ul><li><a href="ho-tro.html">Hỗ trợ và pháp lý</a></li><li><a href="ho-tro.html#phap-ly">Chính sách riêng tư</a></li><li><a href="dat-truoc.html">Đặt trước &amp; tư vấn</a></li></ul>
+    </nav>
+  </div>
+  <p class="container footer-copy">© 2026 Genu. Làm bằng cả trái tim cho các bạn nhỏ.</p>
+</footer>
+
+<!-- ================= SCRIPTS ================= -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/about.js"></script>
+</body>
+</html>

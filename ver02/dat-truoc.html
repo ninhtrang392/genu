@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Đặt trước &amp; tư vấn – Nhận Genu trong đợt đầu</title>
+  <meta name="description" content="Đăng ký sớm để nhận robot Genu trong đợt đầu. Gửi thông tin để được tư vấn cách Genu đồng hành cùng bé." />
+  <meta name="theme-color" content="#2557F0" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap&subset=vietnamese" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <!-- Dùng chung giao diện tối giản của trang chủ (màu, font, nút, header, hero, mục AI, footer) -->
+  <link rel="stylesheet" href="assets/css/home.css" />
+  <!-- learn.css: dùng lại dòng thời gian các bước (.steps) và khoảng đệm mục đầu trang (.is-first) -->
+  <link rel="stylesheet" href="assets/css/learn.css" />
+  <link rel="stylesheet" href="assets/css/preorder.css" />
+  <script>
+    // Ẩn nội dung intro cho tới khi GSAP chạy; nếu GSAP không tải được thì hiện lại.
+    document.documentElement.classList.add('js');
+    setTimeout(function () { if (!window.gsap) document.documentElement.classList.remove('js'); }, 2500);
+  </script>
+</head>
+<body class="page-preorder">
+
+<!-- ================= SVG SPRITE (dùng chung với trang chủ + trang Sản phẩm) ================= -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="bot-mini" viewBox="0 0 120 110">
+      <line x1="60" y1="24" x2="60" y2="10" stroke="#23305C" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="60" cy="9" r="7" fill="var(--bot, #4FB3FF)" stroke="#23305C" stroke-width="3.5"/>
+      <rect x="5" y="46" width="18" height="30" rx="9" fill="var(--bot, #4FB3FF)" stroke="#23305C" stroke-width="4.5"/>
+      <rect x="97" y="46" width="18" height="30" rx="9" fill="var(--bot, #4FB3FF)" stroke="#23305C" stroke-width="4.5"/>
+      <rect x="14" y="24" width="92" height="78" rx="39" fill="#fff" stroke="#23305C" stroke-width="5"/>
+      <rect x="26" y="38" width="68" height="50" rx="25" fill="#1F2A55"/>
+      <ellipse cx="47" cy="60" rx="6.5" ry="8.5" fill="#7CF3FF"/>
+      <ellipse cx="73" cy="60" rx="6.5" ry="8.5" fill="#7CF3FF"/>
+      <path d="M52 73 Q60 80 68 73" fill="none" stroke="#7CF3FF" stroke-width="4" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-languages" viewBox="0 0 24 24"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+    <symbol id="i-shapes" viewBox="0 0 24 24"><path d="M8.3 10a.7.7 0 0 1-.626-1.079L11.4 3a.7.7 0 0 1 1.198-.043L16.3 8.9a.7.7 0 0 1-.572 1.1Z"/><rect x="3" y="14" width="7" height="7" rx="1"/><circle cx="17.5" cy="17.5" r="3.5"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></symbol>
+    <symbol id="i-video" viewBox="0 0 24 24"><path d="m16 13 5.22 3.48a.5.5 0 0 0 .78-.42V7.87a.5.5 0 0 0-.75-.43L16 10.5"/><rect x="2" y="6" width="14" height="12" rx="2"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.5l2.94 5.96 6.56.95-4.75 4.63 1.12 6.54L12 17.5l-5.87 3.08 1.12-6.54L2.5 9.41l6.56-.95L12 2.5Z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2Z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7Z"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/></symbol>
+    <symbol id="i-smile" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><path d="M9 9h.01M15 9h.01"/></symbol>
+    <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M9.94 14.5A2 2 0 0 0 8.5 13.06l-6.13-1.58a.5.5 0 0 1 0-.96L8.5 8.94A2 2 0 0 0 9.94 7.5l1.58-6.13a.5.5 0 0 1 .96 0L14.06 7.5A2 2 0 0 0 15.5 8.94l6.13 1.58a.5.5 0 0 1 0 .96L15.5 13.06a2 2 0 0 0-1.44 1.44l-1.58 6.13a.5.5 0 0 1-.96 0Z"/><path d="M20 3v4M22 5h-4"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1Z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5Z"/></symbol>
+    <symbol id="i-hand" viewBox="0 0 24 24"><path d="M18 11V6a2 2 0 0 0-4 0v0"/><path d="M14 10V4a2 2 0 0 0-4 0v2"/><path d="M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M11 18h2"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></symbol>
+    <symbol id="i-message" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
+  <!-- Icon riêng trang Sản phẩm -->
+    <symbol id="i-atom" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1"/><path d="M20.2 20.2c2.04-2.03.02-7.36-4.5-11.9-4.54-4.52-9.87-6.54-11.9-4.5-2.04 2.03-.02 7.36 4.5 11.9 4.54 4.52 9.87 6.54 11.9 4.5Z"/><path d="M15.7 15.7c4.52-4.54 6.54-9.87 4.5-11.9-2.03-2.04-7.36-.02-11.9 4.5-4.52 4.54-6.54 9.87-4.5 11.9 2.03 2.04 7.36.02 11.9-4.5Z"/></symbol>
+    <symbol id="i-flask" viewBox="0 0 24 24"><path d="M10 2v7.31"/><path d="M14 9.3V1.99"/><path d="M8.5 2h7"/><path d="M14 9.3a6.5 6.5 0 1 1-4 0"/><path d="M5.52 16h12.96"/></symbol>
+    <symbol id="i-rocket" viewBox="0 0 24 24"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+    <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2"/></symbol>
+    <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M12 20h.01"/><path d="M2 8.82a15 15 0 0 1 20 0"/><path d="M5 12.86a10 10 0 0 1 14 0"/><path d="M8.5 16.43a5 5 0 0 1 7 0"/></symbol>
+    <symbol id="i-palette" viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.93 0 1.65-.75 1.65-1.69 0-.44-.18-.84-.44-1.13-.29-.29-.44-.65-.44-1.13a1.64 1.64 0 0 1 1.67-1.67h2c3.05 0 5.56-2.5 5.56-5.55C21.97 6.01 17.46 2 12 2z"/></symbol>
+  <!-- Icon riêng trang Đặt trước -->
+    <symbol id="i-truck" viewBox="0 0 24 24"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></symbol>
+    <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/></symbol>
+    <symbol id="i-mail-check" viewBox="0 0 24 24"><path d="M22 13V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v12c0 1.1.9 2 2 2h8"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/><path d="m16 19 2 2 4-4"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip-link" href="#main">Bỏ qua tới nội dung chính</a>
+
+<!-- ================= HEADER ================= -->
+<!-- Header + menu dùng chung: sửa ở assets/js/site-header.js (tự đánh dấu trang đang mở) -->
+<script src="assets/js/site-header.js"></script>
+
+<main id="main">
+
+<!-- ================= 1. ĐĂNG KÝ SỚM + PHIẾU TƯ VẤN (mục đầu trang: có breadcrumb, tiêu đề là h1) ================= -->
+<section class="sec po-hero is-first" id="top" aria-labelledby="po-title">
+  <nav class="container breadcrumb" aria-label="Đường dẫn trang">
+    <ol>
+      <li><a href="index.html">Trang chủ</a></li>
+      <li aria-current="page">Đặt trước &amp; tư vấn</li>
+    </ol>
+  </nav>
+  <div class="container po-hero-grid">
+    <!-- Cột trái: lời mời + Đăng ký sớm được gì -->
+    <div class="po-copy">
+      <p class="po-eyebrow" data-reveal><i aria-hidden="true"></i> Đang mở đăng ký đợt đầu</p>
+      <h1 class="po-title" id="po-title" data-split>Đăng ký sớm để nhận Genu <span class="hl">trong đợt đầu</span></h1>
+      <p class="po-lead" data-reveal>Để lại thông tin, tư vấn viên Genu sẽ liên hệ để trả lời mọi câu hỏi trước khi bạn quyết định.</p>
+
+      <h2 class="po-perks-title" data-reveal>Đăng ký sớm được gì</h2>
+      <ul class="po-perks" role="list">
+        <li data-reveal><span class="po-perk-ic"><svg class="ic" aria-hidden="true"><use href="#i-truck"/></svg></span>Giữ chỗ trong đợt giao hàng đầu tiên.</li>
+        <li data-reveal><span class="po-perk-ic"><svg class="ic" aria-hidden="true"><use href="#i-message"/></svg></span>Được tư vấn trực tiếp xem Genu có hợp với con bạn không.</li>
+        <li data-reveal><span class="po-perk-ic"><svg class="ic" aria-hidden="true"><use href="#i-bell"/></svg></span>Nhận tin sớm nhất khi ứng dụng và giai đoạn 2 ra mắt.</li>
+        <!-- TODO: điền mức ưu đãi khi đã xác nhận -->
+        <li data-reveal><span class="po-perk-ic"><svg class="ic" aria-hidden="true"><use href="#i-gift"/></svg></span>Ưu đãi dành riêng cho người đăng ký sớm, mức ưu đãi chờ bạn xác nhận.</li>
+      </ul>
+
+      <div class="po-boxes">
+        <div class="po-box is-free" data-reveal>
+          <p class="po-box-title"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg> Bước này chưa thu tiền</p>
+          <p>Đăng ký sớm không ràng buộc bạn phải mua. Bạn có thể dừng bất cứ lúc nào sau khi nghe tư vấn.</p>
+        </div>
+        <!-- TODO: thay bằng số Hotline và link Zalo thật, ví dụ <a href="tel:0900000000">0900 000 000</a> -->
+        <div class="po-box" data-reveal>
+          <p class="po-box-title"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg> Muốn hỏi nhanh?</p>
+          <p>Hotline và Zalo: đang cập nhật, chờ bạn cung cấp.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cột phải: PHIẾU TƯ VẤN
+         data-endpoint: URL nhận dữ liệu (POST JSON: { name, phone, email, city, question, source }),
+         ví dụ Google Apps Script / Formspree / API riêng.
+         Để trống thì phiếu chỉ kiểm tra dữ liệu và hiện popup cảm ơn, CHƯA lưu ở đâu cả. -->
+    <div class="po-card" id="dang-ky" data-reveal>
+      <form class="po-form" id="preorder-form" data-endpoint="" data-source="preorder" novalidate aria-labelledby="po-form-title">
+        <p class="po-form-title" id="po-form-title">Gửi thông tin để được tư vấn</p>
+        <p class="po-form-sub">Các trường có dấu sao là bắt buộc.</p>
+
+        <div class="po-fields">
+          <div class="field is-full">
+            <label for="po-name">Họ và tên <span class="po-req" aria-hidden="true">*</span></label>
+            <input id="po-name" name="name" type="text" autocomplete="name" placeholder="Nguyễn Văn A" required aria-describedby="po-name-err" />
+            <p class="field-err" id="po-name-err" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label for="po-phone">Số điện thoại <span class="po-req" aria-hidden="true">*</span></label>
+            <input id="po-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="09xx xxx xxx" required aria-describedby="po-phone-err" />
+            <p class="field-err" id="po-phone-err" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label for="po-email">Email <span class="po-req" aria-hidden="true">*</span></label>
+            <input id="po-email" name="email" type="email" autocomplete="email" placeholder="email@cuaban.com" required aria-describedby="po-email-err" />
+            <p class="field-err" id="po-email-err" aria-live="polite"></p>
+          </div>
+          <div class="field is-full">
+            <label for="po-city">Tỉnh hoặc thành phố</label>
+            <input id="po-city" name="city" type="text" autocomplete="address-level1" placeholder="Hà Nội" />
+            <p class="field-err" aria-hidden="true"></p>
+          </div>
+          <div class="field is-full">
+            <label for="po-question">Câu hỏi cho chúng tôi</label>
+            <textarea id="po-question" name="question" rows="3" placeholder="Con tôi 7 tuổi, Genu có hợp không?"></textarea>
+            <p class="field-err" aria-hidden="true"></p>
+          </div>
+        </div>
+
+        <button class="btn btn-wide po-submit" type="submit">Gửi đăng ký <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        <p class="signup-note">Chúng tôi chỉ dùng thông tin này để tư vấn và báo tin về Genu, không chia sẻ cho bên thứ ba.</p>
+        <p class="signup-msg" role="alert"></p>
+      </form>
+
+      <!-- POPUP CẢM ƠN: preorder.js mở bằng showModal() khi gửi phiếu thành công -->
+      <dialog class="signup-done po-done" aria-labelledby="po-done-title" aria-describedby="po-done-text">
+        <button class="signup-done-x" type="button" aria-label="Đóng" data-close><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+        <div class="po-done-badge">
+          <svg class="po-done-bot" aria-hidden="true"><use href="#bot-mini"/></svg>
+          <span class="po-done-check"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span>
+        </div>
+        <p class="po-form-title" id="po-done-title">Cảm ơn bạn đã đăng ký</p>
+        <p class="po-done-text" id="po-done-text">Chúng tôi đã nhận thông tin của bạn và sẽ liên hệ trong 1 đến 2 ngày làm việc. Nếu cần gấp, bạn có thể gọi hotline ở trang Hỗ trợ.</p>
+        <div class="po-done-actions">
+          <a class="btn btn-sm btn-ghost" href="index.html">Về trang chủ</a>
+          <a class="btn btn-sm" href="hoc-cung-genu.html">Xem Genu học cùng con <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+      </dialog>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 2. SAU KHI GỬI THÔNG TIN: 4 BƯỚC + ẢNH ROBOT ================= -->
+<section class="sec po-steps" id="cac-buoc" aria-labelledby="po-steps-title">
+  <div class="container po-steps-grid">
+    <!-- Ảnh robot: muốn đổi ảnh thì thay src (ảnh PNG nền trong suốt, tỉ lệ gần vuông).
+         Bấm vào từng bước bên phải sẽ đổi ảnh/lời thoại theo data-img, data-alt, data-bubble, data-tag, data-icon, data-tone của bước đó. -->
+    <figure class="po-visual" aria-live="polite">
+      <img src="assets/img/genu-xanh.png" alt="Robot Genu màu Xanh Bầu Trời đang mỉm cười" width="1280" height="1344" loading="lazy" />
+      <p class="po-bubble">Hẹn gặp bạn nhỏ trong đợt đầu nhé!</p>
+      <p class="po-tag"><svg class="ic" aria-hidden="true"><use href="#i-truck"/></svg> Giao đợt đầu</p>
+    </figure>
+
+    <div>
+      <header class="sec-head" data-reveal>
+        <h2 class="sec-title" id="po-steps-title" data-split>Sau khi bạn gửi thông tin <span class="hl">sẽ diễn ra thế nào?</span></h2>
+        <p class="sec-lead">Bốn bước đơn giản, từ lúc đăng ký đến khi Genu về nhà.</p>
+      </header>
+
+      <ol class="steps" role="list">
+        <li class="step" data-reveal data-step="1" data-img="assets/img/genu-xanh.png" data-alt="Robot Genu màu Xanh Bầu Trời vui vẻ báo đã nhận đăng ký" data-bubble="Genu nhận được thông tin của bạn rồi nhé!" data-tag="Đã nhận đăng ký" data-icon="i-mail-check" data-tone="xanh">
+          <span class="step-num" aria-hidden="true">1</span>
+          <div class="step-body">
+            <h3 class="po-step-title"><svg class="ic" aria-hidden="true"><use href="#i-mail-check"/></svg>Genu xác nhận đăng ký <span class="step-done-tag">Bạn đã xong bước này</span></h3>
+            <p>Bạn nhận tin nhắn hoặc email xác nhận Genu đã nhận thông tin.</p>
+          </div>
+        </li>
+        <li class="step" data-reveal data-step="2" data-img="assets/img/genu-hong.png" data-alt="Robot Genu màu Hồng đang chờ tư vấn viên gọi" data-bubble="Tư vấn viên sắp gọi cho bố mẹ đó!" data-tag="Tư vấn 1-1" data-icon="i-phone" data-tone="hong">
+          <span class="step-num" aria-hidden="true">2</span>
+          <div class="step-body">
+            <h3 class="po-step-title"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg>Tư vấn viên gọi lại</h3>
+            <p>Tư vấn viên hỏi về tuổi, lớp và nhu cầu học của bé, rồi giải đáp mọi thắc mắc của bố mẹ.</p>
+          </div>
+        </li>
+        <li class="step" data-reveal data-step="3" data-img="assets/img/genu-xanh.png" data-alt="Robot Genu màu Xanh Bầu Trời, một trong các màu để chọn" data-bubble="Bé thích Genu màu nào nhất?" data-tag="Chọn màu yêu thích" data-icon="i-palette" data-tone="xanh">
+          <span class="step-num" aria-hidden="true">3</span>
+          <div class="step-body">
+            <h3 class="po-step-title"><svg class="ic" aria-hidden="true"><use href="#i-palette"/></svg>Chọn màu và xác nhận đặt trước</h3>
+            <p>Bạn chọn màu Genu yêu thích và xác nhận đặt trước để giữ chỗ trong đợt giao đầu tiên.</p>
+          </div>
+        </li>
+        <li class="step" data-reveal data-step="4" data-img="assets/img/genu-hong.png" data-alt="Robot Genu màu Hồng sẵn sàng về nhà" data-bubble="Hẹn gặp bạn nhỏ trong đợt đầu nhé!" data-tag="Giao đợt đầu" data-icon="i-truck" data-tone="hong">
+          <span class="step-num" aria-hidden="true">4</span>
+          <div class="step-body">
+            <h3 class="po-step-title"><svg class="ic" aria-hidden="true"><use href="#i-truck"/></svg>Genu về nhà</h3>
+            <p>Genu được giao tới tận nhà và bắt đầu buổi học đầu tiên cùng bé.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 3. HỎI ĐÁP VỀ ĐẶT TRƯỚC ================= -->
+<section class="sec faq po-faq" id="hoi-dap" aria-labelledby="faq-title">
+  <div class="container faq-grid">
+    <div class="faq-side" data-reveal>
+      <h2 class="sec-title" id="faq-title" data-split>Câu hỏi về <span class="hl">đặt trước</span></h2>
+      <p class="sec-lead">Những điều bố mẹ hay hỏi trước khi đăng ký nhận Genu đợt đầu.</p>
+      <div class="help-card">
+        <svg class="help-bot" aria-hidden="true"><use href="#bot-mini"/></svg>
+        <div>
+          <p class="help-title">Muốn hỏi trực tiếp?</p>
+          <p>Để lại số điện thoại, tư vấn viên Genu sẽ gọi cho bạn.</p>
+        </div>
+        <a class="btn btn-sm" href="#dang-ky">Gửi thông tin tư vấn</a>
+      </div>
+    </div>
+
+    <!-- TODO: các câu trả lời có ghi "đang được cập nhật" chờ chính sách chính thức (đặt cọc, ngày giao, ưu đãi, huỷ) -->
+    <div class="faq-list">
+      <div class="faq-item" data-pop>
+        <h3><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-1">Đặt trước Genu là gì?<span class="faq-icon"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></span></button></h3>
+        <div class="faq-a" id="faq-1" role="region"><div class="faq-a-inner"><p>Là đăng ký giữ chỗ để nhận Genu trong đợt giao đầu tiên. Bạn để lại thông tin, tư vấn viên gọi lại để trao đổi, sau đó bạn mới xác nhận đặt trước.</p></div></div>
+      </div>
+      <div class="faq-item" data-pop>
+        <h3><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-2">Đăng ký có mất phí hay phải đặt cọc không?<span class="faq-icon"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></span></button></h3>
+        <div class="faq-a" id="faq-2" role="region"><div class="faq-a-inner"><!-- TODO: cập nhật khi có chính sách đặt cọc --><p>Bước đăng ký chưa thu tiền. Thông tin về đặt cọc (nếu có) sẽ được tư vấn viên báo rõ khi gọi lại cho bạn.</p></div></div>
+      </div>
+      <div class="faq-item" data-pop>
+        <h3><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-3">Đăng ký tư vấn có bắt buộc phải mua không?<span class="faq-icon"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></span></button></h3>
+        <div class="faq-a" id="faq-3" role="region"><div class="faq-a-inner"><p>Không. Đăng ký sớm không ràng buộc bạn phải mua. Bạn có thể dừng bất cứ lúc nào sau khi nghe tư vấn.</p></div></div>
+      </div>
+      <div class="faq-item" data-pop>
+        <h3><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-4">Khi nào tôi nhận được Genu?<span class="faq-icon"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></span></button></h3>
+        <div class="faq-a" id="faq-4" role="region"><div class="faq-a-inner"><!-- TODO: thay bằng thời gian giao đợt đầu --><p>Thời gian giao đợt đầu đang được cập nhật. Genu sẽ báo ngày giao dự kiến qua số điện thoại hoặc email bạn đã đăng ký.</p></div></div>
+      </div>
+      <div class="faq-item" data-pop>
+        <h3><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-5">Người đăng ký sớm được ưu đãi gì?<span class="faq-icon"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></span></button></h3>
+        <div class="faq-a" id="faq-5" role="region"><div class="faq-a-inner"><!-- TODO: thay bằng ưu đãi thật --><p>Người đăng ký sớm có ưu đãi riêng. Mức ưu đãi cụ thể đang chờ xác nhận, tư vấn viên sẽ báo chi tiết khi gọi lại cho bạn.</p></div></div>
+      </div>
+      <div class="faq-item" data-pop>
+        <h3><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-6">Tôi có thể đổi màu hoặc huỷ đặt trước không?<span class="faq-icon"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></span></button></h3>
+        <div class="faq-a" id="faq-6" role="region"><div class="faq-a-inner"><!-- TODO: bổ sung chính sách huỷ --><p>Màu Genu được chốt khi bạn xác nhận đặt trước (bước 3), nên trước đó bạn cứ đổi thoải mái. Chính sách huỷ đặt trước đang được cập nhật.</p></div></div>
+      </div>
+      <div class="faq-item" data-pop>
+        <h3><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-7">Genu dành cho bé mấy tuổi?<span class="faq-icon"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></span></button></h3>
+        <div class="faq-a" id="faq-7" role="region"><div class="faq-a-inner"><p>Giai đoạn 1 dành cho bé tiểu học, khoảng 6 đến 11 tuổi. Giai đoạn 2 sẽ thêm phần trợ lý cá nhân và học STEM cho bé lớn hơn.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+
+<!-- ================= FOOTER ================= -->
+<footer class="sec footer">
+  <div class="container footer-grid">
+    <div>
+      <a class="logo logo-light" href="index.html"><svg class="logo-bot" aria-hidden="true"><use href="#bot-mini"/></svg><span>Genu</span></a>
+      <p class="footer-note">Robot AI dạy học cho bé cấp 1.</p>
+    </div>
+    <!-- TODO: các link href="#" chờ trang riêng (Về chúng tôi, Liên hệ, Chính sách riêng tư) -->
+    <nav aria-label="Sản phẩm">
+      <p class="footer-h">Sản phẩm</p>
+      <ul><li><a href="san-pham.html">Sản phẩm Genu</a></li></ul>
+    </nav>
+    <nav aria-label="Học tập">
+      <p class="footer-h">Học tập</p>
+      <ul><li><a href="hoc-cung-genu.html">Học cùng Genu</a></li><li><a href="ung-dung.html">Ứng dụng</a></li></ul>
+    </nav>
+    <nav aria-label="Công ty">
+      <p class="footer-h">Công ty</p>
+      <ul><li><a href="ve-chung-toi.html">Về chúng tôi</a></li><li><a href="ve-chung-toi.html#lien-he">Liên hệ</a></li></ul>
+    </nav>
+    <nav aria-label="Hỗ trợ">
+      <p class="footer-h">Hỗ trợ</p>
+      <ul><li><a href="ho-tro.html">Hỗ trợ và pháp lý</a></li><li><a href="ho-tro.html#phap-ly">Chính sách riêng tư</a></li><li><a href="dat-truoc.html" aria-current="page">Đặt trước &amp; tư vấn</a></li></ul>
+    </nav>
+  </div>
+  <p class="container footer-copy">© 2026 Genu. Làm bằng cả trái tim cho các bạn nhỏ.</p>
+</footer>
+
+<!-- ================= SCRIPTS ================= -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/preorder.js"></script>
+</body>
+</html>

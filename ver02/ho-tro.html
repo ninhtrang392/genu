@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hỗ trợ và pháp lý – Genu</title>
+  <meta name="description" content="Câu hỏi thường gặp, an toàn và quyền riêng tư của trẻ, bảo hành và đổi trả, tài liệu pháp lý và cách liên hệ đội ngũ hỗ trợ Genu." />
+  <meta name="theme-color" content="#2557F0" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap&subset=vietnamese" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <!-- Dùng chung giao diện tối giản của trang chủ (màu, font, nút, header, FAQ, phiếu, footer) -->
+  <link rel="stylesheet" href="assets/css/home.css" />
+  <link rel="stylesheet" href="assets/css/support.css" />
+  <script>
+    // Ẩn nội dung intro cho tới khi GSAP chạy; nếu GSAP không tải được thì hiện lại.
+    document.documentElement.classList.add('js');
+    setTimeout(function () { if (!window.gsap) document.documentElement.classList.remove('js'); }, 2500);
+  </script>
+</head>
+<body class="page-support">
+
+<!-- ================= SVG SPRITE ================= -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="bot-mini" viewBox="0 0 120 110">
+      <line x1="60" y1="24" x2="60" y2="10" stroke="#23305C" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="60" cy="9" r="7" fill="var(--bot, #4FB3FF)" stroke="#23305C" stroke-width="3.5"/>
+      <rect x="5" y="46" width="18" height="30" rx="9" fill="var(--bot, #4FB3FF)" stroke="#23305C" stroke-width="4.5"/>
+      <rect x="97" y="46" width="18" height="30" rx="9" fill="var(--bot, #4FB3FF)" stroke="#23305C" stroke-width="4.5"/>
+      <rect x="14" y="24" width="92" height="78" rx="39" fill="#fff" stroke="#23305C" stroke-width="5"/>
+      <rect x="26" y="38" width="68" height="50" rx="25" fill="#1F2A55"/>
+      <ellipse cx="47" cy="60" rx="6.5" ry="8.5" fill="#7CF3FF"/>
+      <ellipse cx="73" cy="60" rx="6.5" ry="8.5" fill="#7CF3FF"/>
+      <path d="M52 73 Q60 80 68 73" fill="none" stroke="#7CF3FF" stroke-width="4" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1Z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/><path d="M8 16H3v5"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 5-5.5 10.2-7.4 11.8a1 1 0 0 1-1.2 0C9.5 20.2 4 15 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="i-plug" viewBox="0 0 24 24"><path d="M12 22v-5"/><path d="M9 8V2M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M14.5 21.7a.5.5 0 0 0 .94-.03l6.5-19a.5.5 0 0 0-.64-.64l-19 6.5a.5.5 0 0 0-.02.94l7.93 3.18a2 2 0 0 1 1.11 1.11Z"/><path d="m21.85 2.15-10.94 10.93"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip-link" href="#main">Bỏ qua tới nội dung chính</a>
+
+<!-- ================= HEADER ================= -->
+<!-- Header + menu dùng chung: sửa ở assets/js/site-header.js (tự đánh dấu trang đang mở) -->
+<script src="assets/js/site-header.js"></script>
+
+<main id="main">
+
+<!-- ================= 1. MỞ ĐẦU + DẢI CHỦ ĐỀ (kiểu "Showreel" của GSAP Showcase) =================
+     Tiêu đề lớn bên trái, lời dẫn bên phải; bên dưới là 4 thẻ chủ đề lớn, bấm vào để tới mục tương ứng.
+     ẢNH: tạm dùng ảnh robot Genu. Khi có ảnh thật, chỉ cần đổi src/alt của <img> trong .reel-art. -->
+<section class="hero sp-hero" id="top" aria-labelledby="hero-title">
+  <nav class="container breadcrumb" aria-label="Đường dẫn trang">
+    <ol>
+      <li><a href="index.html">Trang chủ</a></li>
+      <li aria-current="page">Hỗ trợ và pháp lý</li>
+    </ol>
+  </nav>
+
+  <div class="container">
+    <div class="sp-hero-head">
+      <h1 class="hero-title" id="hero-title" data-intro>Hỗ trợ <span class="hl">và pháp lý</span></h1>
+      <div class="sp-hero-side" data-intro>
+        <p class="hero-lead">Câu hỏi thường gặp, bảo hành, an toàn cho trẻ và cách liên hệ với chúng tôi.</p>
+        <div class="hero-actions"><a class="btn" href="#lien-he">Gửi câu hỏi cho Genu <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+      </div>
+    </div>
+
+    <ul class="reel" role="list">
+      <li>
+        <a class="reel-card" href="#cau-hoi" style="--tone:#DCE6FF">
+          <span class="reel-media">
+            <span class="reel-art"><img src="assets/img/genu-xanh.png" alt="" width="1280" height="1344" /></span>
+            <span class="reel-tag">Hỏi đáp</span>
+            <span class="reel-go" aria-hidden="true"><svg class="ic"><use href="#i-arrow"/></svg></span>
+          </span>
+          <span class="reel-meta"><span class="reel-title">Câu hỏi thường gặp</span><span class="reel-num">01</span></span>
+          <span class="reel-sub">6 câu hỏi bố mẹ hay hỏi</span>
+        </a>
+      </li>
+      <li>
+        <a class="reel-card" href="#an-toan" style="--tone:#E9EFFF">
+          <span class="reel-media">
+            <span class="reel-art"><img src="assets/img/genu-hong.png" alt="" width="1260" height="1322" /></span>
+            <span class="reel-tag">Quyền riêng tư</span>
+            <span class="reel-go" aria-hidden="true"><svg class="ic"><use href="#i-arrow"/></svg></span>
+          </span>
+          <span class="reel-meta"><span class="reel-title">An toàn và quyền riêng tư</span><span class="reel-num">02</span></span>
+          <span class="reel-sub">3 điều Genu cam kết</span>
+        </a>
+      </li>
+      <li>
+        <a class="reel-card" href="#bao-hanh" style="--tone:#CFDDFF">
+          <span class="reel-media">
+            <span class="reel-art"><img src="assets/img/genu-xanh.png" alt="" width="1280" height="1344" /></span>
+            <span class="reel-tag">Bảo hành</span>
+            <span class="reel-go" aria-hidden="true"><svg class="ic"><use href="#i-arrow"/></svg></span>
+          </span>
+          <span class="reel-meta"><span class="reel-title">Bảo hành và đổi trả</span><span class="reel-num">03</span></span>
+          <span class="reel-sub">Thời gian, phạm vi, nơi sửa</span>
+        </a>
+      </li>
+      <li>
+        <a class="reel-card" href="#lien-he" style="--tone:#F1F4FA">
+          <span class="reel-media">
+            <span class="reel-art"><img src="assets/img/genu-hong.png" alt="" width="1260" height="1322" /></span>
+            <span class="reel-tag">Liên hệ</span>
+            <span class="reel-go" aria-hidden="true"><svg class="ic"><use href="#i-arrow"/></svg></span>
+          </span>
+          <span class="reel-meta"><span class="reel-title">Liên hệ hỗ trợ</span><span class="reel-num">04</span></span>
+          <span class="reel-sub">Để lại câu hỏi, Genu gọi lại</span>
+        </a>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= 2. CÂU HỎI THƯỜNG GẶP =================
+     Thêm câu hỏi: chép 1 khối .faq-item, đổi id "faq-…" (ở cả aria-controls và id của .faq-a). -->
+<section class="sec sp-sec sp-faq" id="cau-hoi" aria-labelledby="faq-title">
+  <div class="container">
+    <header class="sp-head is-center" data-reveal>
+      <div class="sp-head-row">
+        <h2 class="sec-title sp-title" id="faq-title" data-split>Câu hỏi <span class="hl">thường gặp</span></h2>
+      </div>
+    </header>
+
+    <div class="faq-list sp-faq-list" data-reveal>
+      <div class="faq-item is-open">
+        <h3><button class="faq-q" type="button" aria-expanded="true" aria-controls="faq-1">Genu dành cho bé mấy tuổi?<span class="faq-icon"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></span></button></h3>
+        <div class="faq-a" id="faq-1" role="region"><div class="faq-a-inner"><p>Giai đoạn 1 dành cho bé tiểu học, khoảng 6 đến 11 tuổi. Giai đoạn 2 thêm phần trợ lý cá nhân và học STEM cho bé lớn hơn.</p></div></div>
+      </div>
+      <div class="faq-item">
+        <h3><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-2">Con có cần điện thoại hay máy tính để học không?<span class="faq-icon"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></span></button></h3>
+        <div class="faq-a" id="faq-2" role="region"><div class="faq-a-inner"><!-- TODO: thay bằng câu trả lời thật --><p>Câu trả lời đang được cập nhật.</p></div></div>
+      </div>
+      <div class="faq-item">
+        <h3><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-3">Genu có cần kết nối internet không?<span class="faq-icon"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></span></button></h3>
+        <div class="faq-a" id="faq-3" role="region"><div class="faq-a-inner"><!-- TODO: thay bằng câu trả lời thật --><p>Câu trả lời đang được cập nhật.</p></div></div>
+      </div>
+      <div class="faq-item">
+        <h3><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-4">Genu có ghi âm con không, dữ liệu lưu ở đâu?<span class="faq-icon"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></span></button></h3>
+        <div class="faq-a" id="faq-4" role="region"><div class="faq-a-inner"><!-- TODO: thay bằng câu trả lời thật --><p>Câu trả lời đang được cập nhật. Xem thêm mục <a href="#an-toan">An toàn và quyền riêng tư</a>.</p></div></div>
+      </div>
+      <div class="faq-item">
+        <h3><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-5">Genu bảo hành bao lâu?<span class="faq-icon"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></span></button></h3>
+        <div class="faq-a" id="faq-5" role="region"><div class="faq-a-inner"><!-- TODO: thay bằng câu trả lời thật --><p>Câu trả lời đang được cập nhật. Xem thêm mục <a href="#bao-hanh">Bảo hành và đổi trả</a>.</p></div></div>
+      </div>
+      <div class="faq-item">
+        <h3><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-6">Nếu Genu hỏng thì sửa ở đâu?<span class="faq-icon"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></span></button></h3>
+        <div class="faq-a" id="faq-6" role="region"><div class="faq-a-inner"><!-- TODO: thay bằng câu trả lời thật --><p>Câu trả lời đang được cập nhật. Xem thêm mục <a href="#bao-hanh">Bảo hành và đổi trả</a>.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 3. AN TOÀN VÀ QUYỀN RIÊNG TƯ =================
+     Ba cam kết dạng dòng chữ lớn: khi cuộn tới, từng dòng sáng dần lên (support.js). -->
+<section class="sec sp-sec sp-safety" id="an-toan" aria-labelledby="safety-title">
+  <div class="container">
+    <header class="sp-head" data-reveal>
+      <div class="sp-head-row">
+        <h2 class="sec-title sp-title" id="safety-title" data-split>An toàn và <span class="hl">quyền riêng tư</span> của trẻ</h2>
+        <p class="sp-aside">Genu ở trong phòng của con, nên đây là phần chúng tôi làm kỹ nhất.</p>
+      </div>
+    </header>
+
+    <ol class="pledges" role="list">
+      <li class="pledge"><span class="pledge-num">01</span><p class="pledge-text">Genu chỉ trả lời trong phạm vi phù hợp với lứa tuổi tiểu học.</p><svg class="ic pledge-ic" aria-hidden="true"><use href="#i-check"/></svg></li>
+      <li class="pledge"><span class="pledge-num">02</span><p class="pledge-text">Bố mẹ xem được con đã hỏi gì và học gì, ngay trong ứng dụng.</p><svg class="ic pledge-ic" aria-hidden="true"><use href="#i-check"/></svg></li>
+      <li class="pledge"><span class="pledge-num">03</span><p class="pledge-text">Tắt micro bất cứ lúc nào, Genu không nghe khi bạn không muốn.</p><svg class="ic pledge-ic" aria-hidden="true"><use href="#i-check"/></svg></li>
+    </ol>
+
+    <!-- TODO: chờ bộ phận pháp lý cung cấp cam kết chi tiết về dữ liệu giọng nói, thay đoạn <p> bên dưới khi có -->
+    <aside class="sp-pending" data-reveal aria-labelledby="pending-title">
+      <span class="sp-pending-ic"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg></span>
+      <div>
+        <p class="sp-pending-title" id="pending-title">Cam kết về dữ liệu giọng nói của trẻ <span class="soon-pill">Đang hoàn thiện</span></p>
+        <p>Cam kết chi tiết về việc thu thập, lưu trữ và xoá dữ liệu giọng nói của trẻ, cùng quyền của bố mẹ với dữ liệu đó, sẽ được công bố tại đây.</p>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- ================= 4. BẢO HÀNH VÀ ĐỔI TRẢ (lưới ô kiểu bento) =================
+     TODO: thay "Đang cập nhật" bằng nội dung thật; khi đã có thì bỏ class "is-pending" của ô đó. -->
+<section class="sec sp-sec sp-warranty" id="bao-hanh" aria-labelledby="warranty-title">
+  <div class="container">
+    <header class="sp-head" data-reveal>
+      <div class="sp-head-row">
+        <h2 class="sec-title sp-title" id="warranty-title" data-split>Bảo hành và <span class="hl">đổi trả</span></h2>
+        <p class="sp-aside">Chính sách chi tiết đang được hoàn thiện cùng đợt giao hàng đầu tiên.</p>
+      </div>
+    </header>
+
+    <ul class="bento" role="list">
+      <li class="bento-tile is-lg is-pending" data-pop>
+        <span class="bento-ic"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg></span>
+        <h3 class="bento-k">Thời gian bảo hành</h3>
+        <p class="bento-v">Đang cập nhật</p>
+        <img class="bento-bot" src="assets/img/genu-xanh.png" alt="" width="1280" height="1344" loading="lazy" />
+      </li>
+      <li class="bento-tile is-pending" data-pop>
+        <span class="bento-ic"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg></span>
+        <h3 class="bento-k">Phạm vi bảo hành</h3>
+        <p class="bento-v">Đang cập nhật</p>
+      </li>
+      <li class="bento-tile is-pending" data-pop>
+        <span class="bento-ic"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg></span>
+        <h3 class="bento-k">Đổi trả khi lỗi nhà sản xuất</h3>
+        <p class="bento-v">Đang cập nhật</p>
+      </li>
+      <li class="bento-tile is-pending" data-pop>
+        <span class="bento-ic"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg></span>
+        <h3 class="bento-k">Trung tâm bảo hành</h3>
+        <p class="bento-v">Đang cập nhật</p>
+      </li>
+      <li class="bento-tile is-pending" data-pop>
+        <span class="bento-ic"><svg class="ic" aria-hidden="true"><use href="#i-plug"/></svg></span>
+        <h3 class="bento-k">Phụ kiện thay thế</h3>
+        <p class="bento-v">Đang cập nhật</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= 5. TÀI LIỆU PHÁP LÝ (lưới thẻ kiểu gallery) =================
+     TODO: khi có bản duyệt, đổi <article class="doc-card is-soon"> thành <a class="doc-card" href="…pdf">,
+     bỏ thẻ "Sắp ra mắt" và aria-disabled. -->
+<section class="sec sp-sec sp-legal" id="phap-ly" aria-labelledby="legal-title">
+  <div class="container">
+    <header class="sp-head" data-reveal>
+      <div class="sp-head-row">
+        <h2 class="sec-title sp-title" id="legal-title" data-split>Tài liệu <span class="hl">pháp lý</span></h2>
+        <p class="sp-aside">Các tài liệu đang được hoàn thiện và sẽ đăng tại đây khi có bản chính thức.</p>
+      </div>
+    </header>
+
+    <ul class="docs" role="list">
+      <li data-pop>
+        <article class="doc-card is-soon" aria-disabled="true">
+          <div class="doc-paper" aria-hidden="true"><span class="doc-paper-h">Điều khoản sử dụng</span><i></i><i></i><i></i><i></i><i></i></div>
+          <h3 class="doc-title">Điều khoản sử dụng</h3>
+          <p class="doc-meta"><span class="soon-pill">Sắp ra mắt</span></p>
+        </article>
+      </li>
+      <li data-pop>
+        <article class="doc-card is-soon" aria-disabled="true">
+          <div class="doc-paper" aria-hidden="true"><span class="doc-paper-h">Chính sách quyền riêng tư</span><i></i><i></i><i></i><i></i><i></i></div>
+          <h3 class="doc-title">Chính sách quyền riêng tư</h3>
+          <p class="doc-meta"><span class="soon-pill">Sắp ra mắt</span></p>
+        </article>
+      </li>
+      <li data-pop>
+        <article class="doc-card is-soon" aria-disabled="true">
+          <div class="doc-paper" aria-hidden="true"><span class="doc-paper-h">Quyền riêng tư cho trẻ em</span><i></i><i></i><i></i><i></i><i></i></div>
+          <h3 class="doc-title">Chính sách quyền riêng tư dành cho trẻ em</h3>
+          <p class="doc-meta"><span class="soon-pill">Sắp ra mắt</span></p>
+        </article>
+      </li>
+      <li data-pop>
+        <article class="doc-card is-soon" aria-disabled="true">
+          <div class="doc-paper" aria-hidden="true"><span class="doc-paper-h">Bảo hành và đổi trả</span><i></i><i></i><i></i><i></i><i></i></div>
+          <h3 class="doc-title">Chính sách bảo hành và đổi trả</h3>
+          <p class="doc-meta"><span class="soon-pill">Sắp ra mắt</span></p>
+        </article>
+      </li>
+      <li data-pop>
+        <article class="doc-card is-soon" aria-disabled="true">
+          <div class="doc-paper" aria-hidden="true"><span class="doc-paper-h">Đặt trước và hoàn tiền</span><i></i><i></i><i></i><i></i><i></i></div>
+          <h3 class="doc-title">Chính sách đặt trước và hoàn tiền</h3>
+          <p class="doc-meta"><span class="soon-pill">Sắp ra mắt</span></p>
+        </article>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= 6. LIÊN HỆ: phiếu gửi câu hỏi + popup cảm ơn ================= -->
+<section class="sec cta sp-contact" id="lien-he" aria-labelledby="contact-title">
+  <div class="container cta-inner">
+    <div class="cta-copy">
+      <svg class="cta-bot" aria-hidden="true"><use href="#bot-mini"/></svg>
+      <h2 class="sec-title" id="contact-title" data-split>Chưa tìm thấy <span class="hl">câu trả lời?</span></h2>
+      <p class="sec-lead">Để lại câu hỏi, tư vấn viên của Genu sẽ gọi lại cho bạn và gửi câu trả lời qua email.</p>
+      <!-- TODO: điền hotline, email hỗ trợ, giờ làm việc thật (và đổi thẻ <span> thành <a href="tel:…"> / <a href="mailto:…">) -->
+      <dl class="contact-list">
+        <div><dt><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg>Hotline</dt><dd>Đang cập nhật</dd></div>
+        <div><dt><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg>Email hỗ trợ</dt><dd>Đang cập nhật</dd></div>
+        <div><dt><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>Giờ làm việc</dt><dd>Đang cập nhật</dd></div>
+      </dl>
+      <a class="contact-more" href="ve-chung-toi.html">Về chúng tôi <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+
+    <!-- PHIẾU GỬI CÂU HỎI (xử lý ở support.js)
+         data-endpoint: URL nhận dữ liệu (POST JSON: { name, phone, email, topic, question, source: "support-question" }).
+         Để trống thì phiếu chỉ kiểm tra dữ liệu và hiện popup cảm ơn, CHƯA lưu ở đâu cả. -->
+    <div class="signup-card ask-card" data-reveal>
+      <form class="ask-form" id="ask-form" data-endpoint="" data-source="support-question" novalidate aria-labelledby="ask-title">
+        <p class="signup-title" id="ask-title">Gửi câu hỏi cho Genu</p>
+        <div class="ask-fields">
+          <div class="field is-full">
+            <label for="ask-name">Họ và tên</label>
+            <input id="ask-name" name="name" type="text" autocomplete="name" placeholder="Nguyễn Văn A" required aria-describedby="ask-name-err" />
+            <p class="field-err" id="ask-name-err" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label for="ask-phone">Số điện thoại</label>
+            <input id="ask-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="0912 345 678" required aria-describedby="ask-phone-err" />
+            <p class="field-err" id="ask-phone-err" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label for="ask-email">Email</label>
+            <input id="ask-email" name="email" type="email" autocomplete="email" placeholder="ban@email.com" required aria-describedby="ask-email-err" />
+            <p class="field-err" id="ask-email-err" aria-live="polite"></p>
+          </div>
+          <div class="field is-full">
+            <label for="ask-topic">Chủ đề</label>
+            <select id="ask-topic" name="topic">
+              <option value="Sử dụng">Sử dụng</option>
+              <option value="Kết nối">Kết nối</option>
+              <option value="Quyền riêng tư">Quyền riêng tư</option>
+              <option value="Bảo hành">Bảo hành và đổi trả</option>
+              <option value="Khác">Khác</option>
+            </select>
+          </div>
+          <div class="field is-full">
+            <label for="ask-question">Câu hỏi của bạn</label>
+            <textarea id="ask-question" name="question" rows="4" placeholder="Bạn muốn hỏi Genu điều gì?" required aria-describedby="ask-question-err"></textarea>
+            <p class="field-err" id="ask-question-err" aria-live="polite"></p>
+          </div>
+        </div>
+        <button class="btn btn-wide signup-submit ask-submit" type="submit">Gửi câu hỏi <svg class="ic" aria-hidden="true"><use href="#i-send"/></svg></button>
+        <p class="signup-note">Genu chỉ dùng thông tin này để trả lời câu hỏi của bạn, không chia sẻ cho bên thứ ba.</p>
+        <p class="signup-msg" role="alert"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- POPUP CẢM ƠN: support.js mở bằng showModal() khi gửi câu hỏi thành công; tên, số điện thoại, email điền tự động -->
+<dialog class="signup-done ask-done" aria-labelledby="ask-done-title" aria-describedby="ask-done-text">
+  <button class="signup-done-x" type="button" aria-label="Đóng" data-close><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
+  <div class="ask-done-badge">
+    <svg class="ask-done-bot" aria-hidden="true"><use href="#bot-mini"/></svg>
+    <span class="ask-done-check"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span>
+  </div>
+  <p class="signup-title" id="ask-done-title">Cảm ơn <span data-done-name>bạn</span>!</p>
+  <p class="signup-done-text" id="ask-done-text" data-done-text>Genu đã nhận câu hỏi của bạn.</p>
+  <div class="ask-done-actions">
+    <a class="btn btn-sm" href="#cau-hoi" data-close>Xem câu hỏi thường gặp</a>
+    <button class="btn btn-sm btn-ghost ask-again" type="button">Gửi câu hỏi khác</button>
+  </div>
+</dialog>
+
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="sec footer">
+  <div class="container footer-grid">
+    <div>
+      <a class="logo logo-light" href="index.html"><svg class="logo-bot" aria-hidden="true"><use href="#bot-mini"/></svg><span>Genu</span></a>
+      <p class="footer-note">Robot AI dạy học cho bé cấp 1.</p>
+    </div>
+    <nav aria-label="Sản phẩm">
+      <p class="footer-h">Sản phẩm</p>
+      <ul><li><a href="san-pham.html">Sản phẩm Genu</a></li></ul>
+    </nav>
+    <nav aria-label="Học tập">
+      <p class="footer-h">Học tập</p>
+      <ul><li><a href="hoc-cung-genu.html">Học cùng Genu</a></li><li><a href="ung-dung.html">Ứng dụng</a></li></ul>
+    </nav>
+    <nav aria-label="Công ty">
+      <p class="footer-h">Công ty</p>
+      <ul><li><a href="ve-chung-toi.html">Về chúng tôi</a></li><li><a href="ve-chung-toi.html#lien-he">Liên hệ</a></li></ul>
+    </nav>
+    <nav aria-label="Hỗ trợ">
+      <p class="footer-h">Hỗ trợ</p>
+      <ul><li><a href="ho-tro.html" aria-current="page">Hỗ trợ và pháp lý</a></li><li><a href="ho-tro.html#phap-ly">Chính sách riêng tư</a></li><li><a href="dat-truoc.html">Đặt trước &amp; tư vấn</a></li></ul>
+    </nav>
+  </div>
+  <p class="container footer-copy">© 2026 Genu. Làm bằng cả trái tim cho các bạn nhỏ.</p>
+</footer>
+
+<!-- ================= SCRIPTS ================= -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/support.js"></script>
+</body>
+</html>

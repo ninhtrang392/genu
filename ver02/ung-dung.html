@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ứng dụng Genu cho bố mẹ – Sắp ra mắt</title>
+  <meta name="description" content="Ứng dụng Genu cho bố mẹ sắp ra mắt: đặt lịch học, giao bài, xem báo cáo và cài đặt robot. Đăng ký để nhận thông báo khi ứng dụng ra mắt." />
+  <meta name="theme-color" content="#2557F0" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap&subset=vietnamese" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <!-- Dùng chung giao diện tối giản của trang chủ (màu, font, nút, header, điện thoại mẫu, phiếu đăng ký, footer) -->
+  <link rel="stylesheet" href="assets/css/home.css" />
+  <!-- Dùng lại phần mở đầu (.page-hero) và mục "Xem tiếp" của trang Học cùng Genu -->
+  <link rel="stylesheet" href="assets/css/learn.css" />
+  <link rel="stylesheet" href="assets/css/app.css" />
+  <script>
+    // Ẩn nội dung intro cho tới khi GSAP chạy; nếu GSAP không tải được thì hiện lại.
+    document.documentElement.classList.add('js');
+    setTimeout(function () { if (!window.gsap) document.documentElement.classList.remove('js'); }, 2500);
+  </script>
+</head>
+<body class="page-app">
+
+<!-- ================= SVG SPRITE ================= -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="bot-mini" viewBox="0 0 120 110">
+      <line x1="60" y1="24" x2="60" y2="10" stroke="#23305C" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="60" cy="9" r="7" fill="var(--bot, #4FB3FF)" stroke="#23305C" stroke-width="3.5"/>
+      <rect x="5" y="46" width="18" height="30" rx="9" fill="var(--bot, #4FB3FF)" stroke="#23305C" stroke-width="4.5"/>
+      <rect x="97" y="46" width="18" height="30" rx="9" fill="var(--bot, #4FB3FF)" stroke="#23305C" stroke-width="4.5"/>
+      <rect x="14" y="24" width="92" height="78" rx="39" fill="#fff" stroke="#23305C" stroke-width="5"/>
+      <rect x="26" y="38" width="68" height="50" rx="25" fill="#1F2A55"/>
+      <ellipse cx="47" cy="60" rx="6.5" ry="8.5" fill="#7CF3FF"/>
+      <ellipse cx="73" cy="60" rx="6.5" ry="8.5" fill="#7CF3FF"/>
+      <path d="M52 73 Q60 80 68 73" fill="none" stroke="#7CF3FF" stroke-width="4" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.5l2.94 5.96 6.56.95-4.75 4.63 1.12 6.54L12 17.5l-5.87 3.08 1.12-6.54L2.5 9.41l6.56-.95L12 2.5Z"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+    <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M12 20h.01"/><path d="M2 8.82a15 15 0 0 1 20 0"/><path d="M5 12.86a10 10 0 0 1 14 0"/><path d="M8.5 16.43a5 5 0 0 1 7 0"/></symbol>
+    <!-- Icon cho màn hình mẫu Báo cáo / Phần thưởng -->
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6"/></symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="i-sprout" viewBox="0 0 24 24"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+    <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.48 12.89 17 22l-5-3-5 3 1.52-9.11"/></symbol>
+    <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-2.12 6.36-6.36 2.12 2.12-6.36 6.36-2.12z"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+    <symbol id="i-bot" viewBox="0 0 24 24"><path d="M12 8V4H8"/><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M2 14h2M20 14h2M15 13v2M9 13v2"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M21 4h-7M10 4H3M21 12h-9M8 12H3M21 20h-5M12 20H3M14 2v4M8 10v4M16 18v4"/></symbol>
+    <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip-link" href="#main">Bỏ qua tới nội dung chính</a>
+
+<!-- ================= HEADER ================= -->
+<!-- Header + menu dùng chung: sửa ở assets/js/site-header.js (tự đánh dấu trang đang mở) -->
+<script src="assets/js/site-header.js"></script>
+
+<main id="main">
+
+<!-- ================= 1. MỞ ĐẦU: tag "Sắp ra mắt" + tên trang ================= -->
+<section class="hero page-hero app-hero" id="top" aria-labelledby="hero-title">
+  <!-- Breadcrumb: nằm ngay dưới thanh menu, sát mép trái nội dung -->
+  <nav class="container breadcrumb" aria-label="Đường dẫn trang">
+    <ol>
+      <li><a href="index.html">Trang chủ</a></li>
+      <li aria-current="page">Ứng dụng</li>
+    </ol>
+  </nav>
+  <div class="container hero-grid">
+    <div class="hero-copy" data-intro>
+      <p class="soon-tag"><span class="soon-dot" aria-hidden="true"><i></i></span>Sắp ra mắt</p>
+      <h1 class="hero-title" id="hero-title">Ứng dụng Genu cho bố mẹ</h1>
+      <p class="hero-lead">Con học cùng Genu, bố mẹ theo dõi trên điện thoại. Ứng dụng đang được hoàn thiện, để lại email để Genu báo ngay khi ra mắt.</p>
+      <div class="hero-actions">
+        <a class="btn" href="#thong-bao">Nhận thông báo <svg class="ic" aria-hidden="true"><use href="#i-bell"/></svg></a>
+        <a class="btn btn-ghost" href="#tinh-nang">Ứng dụng làm được gì</a>
+      </div>
+    </div>
+
+    <!-- ĐIỆN THOẠI MẪU: dùng chung khối .phone-wrap với trang chủ (hiệu ứng GSAP nằm ở main.js mục "Ứng dụng bố mẹ").
+         Khi có ảnh chụp màn hình thật, thay toàn bộ nội dung bên trong .phone bằng <img>. -->
+    <div class="phone-wrap" data-intro>
+      <div class="phone-blob" aria-hidden="true"></div>
+      <div class="phone" role="img" aria-label="Màn hình minh hoạ ứng dụng Genu cho bố mẹ: tiến độ học hôm nay, biểu đồ tuần và các bài đã hoàn thành">
+        <div class="ph-hello">
+          <span class="ph-avatar">Bi</span>
+          <div><p class="ph-small">Thứ Bảy, 28/11</p><p class="ph-strong">Chào bố mẹ của Bi!</p></div>
+        </div>
+        <div class="ph-today">
+          <svg class="ring" viewBox="0 0 100 100">
+            <circle cx="50" cy="50" r="42" fill="none" stroke="#fff" stroke-width="12"/>
+            <circle class="ring-fg" cx="50" cy="50" r="42" fill="none" stroke="#FF7EB6" stroke-width="12" stroke-linecap="round" stroke-dasharray="263.9" stroke-dashoffset="52.8" transform="rotate(-90 50 50)"/>
+            <text x="50" y="57" text-anchor="middle">80%</text>
+          </svg>
+          <div>
+            <p class="ph-small">Hôm nay bé học</p>
+            <p class="ph-big">20/25 phút</p>
+            <p class="ph-stars"><svg class="ic"><use href="#i-star"/></svg> 12 sao</p>
+          </div>
+        </div>
+        <div class="ph-week">
+          <p class="ph-strong">Tuần này</p>
+          <div class="bars">
+            <span class="bar" style="--h:55%"><i></i><b>T2</b></span>
+            <span class="bar" style="--h:80%"><i></i><b>T3</b></span>
+            <span class="bar" style="--h:40%"><i></i><b>T4</b></span>
+            <span class="bar" style="--h:95%"><i></i><b>T5</b></span>
+            <span class="bar" style="--h:70%"><i></i><b>T6</b></span>
+            <span class="bar is-today" style="--h:80%"><i></i><b>T7</b></span>
+            <span class="bar" style="--h:8%"><i></i><b>CN</b></span>
+          </div>
+        </div>
+        <div class="ph-list">
+          <p class="ph-row"><span class="ph-check" style="--c:var(--sky)"><svg class="ic"><use href="#i-check"/></svg></span> Tiếng Anh: Con vật</p>
+          <p class="ph-row"><span class="ph-check" style="--c:var(--lilac)"><svg class="ic"><use href="#i-check"/></svg></span> Truyện: Chú thỏ dũng cảm</p>
+        </div>
+      </div>
+      <!-- Thẻ thông báo: app.js lần lượt đổi nội dung (xem mảng NOTES) -->
+      <div class="notify" aria-hidden="true">
+        <span class="notify-ic"><svg class="ic"><use href="#i-bell"/></svg></span>
+        <p><b>Bé Bi vừa nhận 3 sao!</b><br/>Hoàn thành bài “Con vật”</p>
+      </div>
+      <div class="phone-badge" aria-hidden="true"><svg class="ic"><use href="#i-star"/></svg></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 2. VÌ SAO CÓ ỨNG DỤNG: so sánh TRƯỚC ĐÂY và VỚI GENU =================
+     Hai thẻ đặt cạnh nhau: trái "Trước đây" (xám, dấu X), phải "Với Genu" (xanh, dấu tích).
+     Thêm ý mới thì thêm 1 thẻ <li> vào danh sách tương ứng.
+     Hiệu ứng: thẻ trái trượt vào, thẻ phải trượt vào, các ý lần lượt hiện (app.js). -->
+<section class="sec why" id="vi-sao" aria-labelledby="why-title">
+  <div class="container">
+    <header class="sec-head" data-reveal>
+      <h2 class="sec-title" id="why-title" data-split>Vì sao có <span class="hl">ứng dụng</span></h2>
+    </header>
+
+    <div class="compare">
+      <article class="compare-card is-before">
+        <p class="compare-label">Trước đây</p>
+        <h3>Bố mẹ không biết con học gì khi vắng nhà.</h3>
+        <ul class="compare-points" role="list">
+            <li><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg><span>Hỏi con hôm nay học gì, con chỉ trả lời “con học rồi”.</span></li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg><span>Không biết con yếu phần nào để kèm thêm.</span></li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg><span>Muốn yên tâm thì phải ngồi cạnh con cả buổi.</span></li>
+        </ul>
+      </article>
+
+      <article class="compare-card is-after">
+        <p class="compare-label">Với Genu</p>
+        <h3>Mở điện thoại là biết con học gì, tiến bộ ra sao.</h3>
+        <ul class="compare-points" role="list">
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Mở ứng dụng là thấy con vừa học bài nào, làm đúng bao nhiêu.</span></li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Biết con yếu phần nào để giao thêm bài đúng chỗ.</span></li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Con tự học lúc bố mẹ bận, kết quả vẫn được ghi lại đầy đủ.</span></li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 3. ỨNG DỤNG DÙNG ĐỂ LÀM GÌ: demo 4 chức năng trên điện thoại mẫu =================
+     Bấm 1 nút chức năng (.demo-tab) → màn hình tương ứng (.demo-screen) hiện trên điện thoại
+     và phần mô tả (.demo-info-item) hiện bên cạnh. Ba khối này khớp nhau theo THỨ TỰ (0, 1, 2, 3).
+     Tự chuyển sau mỗi 6 giây cho tới khi người dùng bấm chọn (xem "DEMO" trong app.js).
+     Số liệu trong các màn hình là minh hoạ. Khi có ảnh chụp thật: thay nội dung bên trong .demo-screen bằng <img>. -->
+<section class="sec uses" id="tinh-nang" aria-labelledby="uses-title">
+  <div class="container">
+    <header class="sec-head" data-reveal>
+      <h2 class="sec-title" id="uses-title" data-split>Ứng dụng <span class="hl">dùng để làm gì</span></h2>
+      <p class="sec-lead">Bấm vào từng chức năng để xem thử trên điện thoại.</p>
+    </header>
+
+    <div class="demo" data-reveal>
+      <!-- Nút chọn chức năng -->
+      <div class="demo-tabs" role="tablist" aria-label="Chức năng của ứng dụng">
+        <button class="demo-tab is-active" type="button" role="tab" id="demo-tab-0" aria-controls="demo-screen-0" aria-selected="true"><svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg><span>Lịch học</span><i aria-hidden="true"></i></button>
+        <button class="demo-tab" type="button" role="tab" id="demo-tab-1" aria-controls="demo-screen-1" aria-selected="false" tabindex="-1"><svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg><span>Báo cáo</span><i aria-hidden="true"></i></button>
+        <button class="demo-tab" type="button" role="tab" id="demo-tab-2" aria-controls="demo-screen-2" aria-selected="false" tabindex="-1"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg><span>Phần thưởng</span><i aria-hidden="true"></i></button>
+        <button class="demo-tab" type="button" role="tab" id="demo-tab-3" aria-controls="demo-screen-3" aria-selected="false" tabindex="-1"><svg class="ic" aria-hidden="true"><use href="#i-wifi"/></svg><span>Cài đặt robot</span><i aria-hidden="true"></i></button>
+      </div>
+
+      <div class="demo-body">
+        <!-- Mô tả từng chức năng -->
+        <div class="demo-info" aria-live="polite">
+          <div class="demo-info-item is-active">
+            <h3>Lịch học</h3>
+            <p class="demo-desc">Bố mẹ xem lịch Hôm nay, Sắp tới và Đã qua để biết con có buổi học nào, rồi mở từng buổi để xem chi tiết.</p>
+          </div>
+          <div class="demo-info-item">
+            <h3>Báo cáo</h3>
+            <p class="demo-desc">Xem thời gian học, số bài hoàn thành, số ngày học và số sao con nhận được theo tuần, tháng hoặc toàn bộ thời gian. Bố mẹ cũng có thể theo dõi tiến độ từng khóa học.</p>
+          </div>
+          <div class="demo-info-item">
+            <h3>Phần thưởng</h3>
+            <p class="demo-desc">Xem số sao con tích lũy, các huy hiệu đã mở khóa và số sao cần để đạt huy hiệu tiếp theo.</p>
+          </div>
+          <div class="demo-info-item">
+            <h3>Cài đặt robot</h3>
+            <p class="demo-desc">Kết nối và quản lý thiết bị, thu âm hoặc chọn giọng đọc, điều chỉnh âm lượng, kiểm tra thiết bị và cập nhật phần mềm cho Genu.</p>
+          </div>
+          <p class="demo-hint"><span class="demo-hint-wide">Bấm vào tab bên trái để xem màn hình khác.</span><span class="demo-hint-narrow">Bấm vào các tab phía trên để xem màn hình khác.</span></p>
+        </div>
+
+        <!-- Điện thoại mẫu -->
+        <div class="demo-stage">
+          <div class="demo-blob" aria-hidden="true"></div>
+          <div class="demo-phone">
+            <!-- Màn 1: Lịch học -->
+            <div class="demo-screen is-active" id="demo-screen-0" role="tabpanel" aria-labelledby="demo-tab-0" aria-label="Màn hình minh hoạ Lịch học: tab Hôm nay, tóm tắt 3 buổi học trong ngày và danh sách từng buổi">
+              <div data-in>
+                <p class="dm-head"><span class="dm-back"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg></span><span class="dm-title">Lịch học</span></p>
+                <p class="dm-sub dm-intro">Quản lý các buổi học sắp tới của Bin.</p>
+              </div>
+              <p class="dm-tabs" data-in><span class="is-on">Hôm nay</span><span>Sắp tới</span><span>Đã qua</span></p>
+              <div class="dm-card dm-stats" data-in>
+                <p><small>Tổng số buổi hôm nay</small><b>3 buổi</b></p>
+                <p><small>Buổi gần nhất</small><b class="is-blue">19:30</b></p>
+                <p><small>Tổng thời lượng</small><b>1 giờ 15 phút</b></p>
+              </div>
+              <p class="dm-h" data-in>Hôm nay</p>
+              <div class="dm-card dm-lesson" data-in><b>Toán tư duy · Bài 13</b><span class="dm-badge">Sắp diễn ra</span><small>Thứ Hai, 21/09 · 19:30 · 30 phút</small><small class="dm-topic">Toán tư duy cơ bản</small></div>
+              <div class="dm-card dm-lesson" data-in><b>English Starter · Bài 5</b><span class="dm-badge">Sắp diễn ra</span><small>20:15 · 25 phút</small><small class="dm-topic">English Starter</small></div>
+              <div class="dm-card dm-lesson" data-in><b>Kể chuyện cùng Genu</b><span class="dm-badge is-muted">Đã lên lịch</span><small>21:00 · 20 phút</small><small class="dm-topic">Kỹ năng ngôn ngữ</small></div>
+              <p class="dm-cta" data-in>Nhắc tôi trước giờ học</p>
+            </div>
+
+            <!-- Màn 2: Báo cáo -->
+            <div class="demo-screen" id="demo-screen-1" role="tabpanel" aria-labelledby="demo-tab-1" aria-label="Màn hình minh hoạ Báo cáo học tập của Bin tuần 14–20/09: 2 giờ 35 phút, 8 bài, 5/7 ngày học, 18 sao, biểu đồ thời gian học và tiến độ khoá học">
+              <p class="dm-head" data-in><span class="dm-back"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg></span><span class="dm-title">Báo cáo học tập</span></p>
+              <p class="dm-kid" data-in>Bin <svg class="ic" aria-hidden="true"><use href="#i-chevron-down"/></svg></p>
+              <p class="dm-pills" data-in><span class="is-on">Tuần</span><span>Tháng</span><span>Tổng quan</span></p>
+              <p class="dm-range" data-in><b>14–20/09</b><svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg></p>
+              <div class="dm-kpis" data-in>
+                <p class="dm-card dm-kpi"><span class="dm-kpi-ic"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg></span><small>Thời gian học</small><b>2 giờ 35 phút</b></p>
+                <p class="dm-card dm-kpi"><span class="dm-kpi-ic is-green"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span><small>Bài hoàn thành</small><b>8 bài</b></p>
+                <p class="dm-card dm-kpi"><span class="dm-kpi-ic"><svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg></span><small>Ngày học</small><b>5/7 ngày</b></p>
+                <p class="dm-card dm-kpi"><span class="dm-kpi-ic is-amber"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg></span><small>Sao nhận được</small><b>+18 sao</b></p>
+              </div>
+              <p class="dm-h" data-in>Thời gian học</p>
+              <div class="dm-card dm-chart" data-in>
+                <div class="dm-bars">
+                  <span class="dm-bar" style="--h:75%"><em>30'</em><i></i><b>T2</b></span>
+                  <span class="dm-bar" style="--h:62%"><em>25'</em><i></i><b>T3</b></span>
+                  <span class="dm-bar is-empty"><em>—</em><i></i><b>T4</b></span>
+                  <span class="dm-bar" style="--h:100%"><em>40'</em><i></i><b>T5</b></span>
+                  <span class="dm-bar" style="--h:88%"><em>35'</em><i></i><b>T6</b></span>
+                  <span class="dm-bar" style="--h:62%"><em>25'</em><i></i><b>T7</b></span>
+                  <span class="dm-bar is-empty"><em>—</em><i></i><b>CN</b></span>
+                </div>
+                <small class="dm-chart-note">Trung bình 31 phút/ngày</small>
+              </div>
+              <p class="dm-h" data-in>Tiến độ khóa học</p>
+              <div class="dm-card dm-course" data-in>
+                <p><b>Toán tư duy cơ bản</b><small>12/30 bài · 40%</small></p>
+                <span class="dm-prog" style="--v:.4"><i></i></span>
+              </div>
+            </div>
+
+            <!-- Màn 3: Phần thưởng -->
+            <div class="demo-screen" id="demo-screen-2" role="tabpanel" aria-labelledby="demo-tab-2" aria-label="Màn hình minh hoạ Phần thưởng: Bin có 125 sao, huy hiệu tiếp theo Khám phá cần 300 sao, bộ sưu tập 4 huy hiệu">
+              <div data-in>
+                <p class="dm-head"><span class="dm-back"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg></span><span class="dm-title">Phần thưởng</span></p>
+                <p class="dm-sub dm-intro">Theo dõi sao và các huy hiệu Bin đã mở khóa.</p>
+              </div>
+              <div class="dm-card dm-wallet" data-in>
+                <b>Sao của Bin</b>
+                <p class="dm-wallet-n"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg>125</p>
+                <small>Tiếp tục học để nhận thêm sao.</small>
+              </div>
+              <div class="dm-card dm-next" data-in>
+                <b>Huy hiệu tiếp theo</b>
+                <p><span>Khám phá</span><small>125 / 300 sao</small></p>
+                <span class="dm-prog" style="--v:.42"><i></i></span>
+                <small>Còn 175 sao để mở khóa</small>
+              </div>
+              <p class="dm-h" data-in>Bộ sưu tập huy hiệu</p>
+              <div class="dm-badges" data-in>
+                <p class="dm-card dm-medal is-green"><span class="dm-medal-ic"><svg class="ic" aria-hidden="true"><use href="#i-sprout"/></svg></span><b>Chăm chỉ</b><small>20 sao</small><span class="dm-state">Đã mở khóa</span></p>
+                <p class="dm-card dm-medal is-violet"><span class="dm-medal-ic"><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg></span><b>Tập trung</b><small>50 sao</small><span class="dm-state">Đã mở khóa</span></p>
+                <p class="dm-card dm-medal is-amber"><span class="dm-medal-ic"><svg class="ic" aria-hidden="true"><use href="#i-award"/></svg></span><b>Xuất sắc</b><small>120 sao</small><span class="dm-state">Đã mở khóa</span></p>
+                <p class="dm-card dm-medal is-locked"><span class="dm-medal-ic"><svg class="ic" aria-hidden="true"><use href="#i-compass"/></svg><i><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg></i></span><b>Khám phá</b><small>300 sao</small><span class="dm-state">Chưa mở khóa</span></p>
+              </div>
+            </div>
+
+            <!-- Màn 4: Cài đặt robot -->
+            <div class="demo-screen" id="demo-screen-3" role="tabpanel" aria-labelledby="demo-tab-3" aria-label="Màn hình minh hoạ Robot và Thiết bị: Kết nối robot, Giọng đọc, Thiết lập robot">
+              <div data-in>
+                <p class="dm-head"><span class="dm-back"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg></span><span class="dm-title">Robot &amp; Thiết bị</span></p>
+                <p class="dm-sub dm-intro">Quản lý kết nối robot, giọng đọc, thiết bị và các thiết lập sử dụng.</p>
+              </div>
+              <div class="dm-card dm-menu" data-in><span class="dm-menu-ic"><svg class="ic" aria-hidden="true"><use href="#i-bot"/></svg></span><p><b>Kết nối robot</b><small>Ghép nối robot và quản lý thiết bị.</small></p><svg class="ic dm-go" aria-hidden="true"><use href="#i-chevron-right"/></svg></div>
+              <div class="dm-card dm-menu" data-in><span class="dm-menu-ic is-violet"><svg class="ic" aria-hidden="true"><use href="#i-mic"/></svg></span><p><b>Giọng đọc</b><small>Thu âm 30 giây, quản lý giọng đã lưu và chọn giọng đọc.</small></p><svg class="ic dm-go" aria-hidden="true"><use href="#i-chevron-right"/></svg></div>
+              <div class="dm-card dm-menu" data-in><span class="dm-menu-ic is-peach"><svg class="ic" aria-hidden="true"><use href="#i-sliders"/></svg></span><p><b>Thiết lập robot</b><small>Âm lượng, chế độ phản hồi và cập nhật firmware / phần mềm.</small></p><svg class="ic dm-go" aria-hidden="true"><use href="#i-chevron-right"/></svg></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p class="uses-note" data-reveal>Ứng dụng đang được phát triển. Màn hình và số liệu ở trên là minh hoạ, có thể thay đổi khi ra mắt.</p>
+  </div>
+</section>
+
+<!-- ================= 4. ĐĂNG KÝ NHẬN THÔNG BÁO KHI APP RA MẮT ================= -->
+<section class="sec cta app-notify" id="thong-bao" aria-labelledby="notify-title">
+  <div class="container cta-inner">
+    <div class="cta-copy">
+      <svg class="cta-bot" aria-hidden="true"><use href="#bot-mini"/></svg>
+      <h2 class="sec-title" id="notify-title" data-split>Nhận thông báo khi <span class="hl">ứng dụng ra mắt</span></h2>
+      <p class="sec-lead">Để lại email, Genu sẽ báo cho bố mẹ ngay khi ứng dụng có trên điện thoại.</p>
+    </div>
+
+    <!-- PHIẾU NHẬN THÔNG BÁO (dùng chung mã xử lý "Phiếu đăng ký sớm" trong main.js)
+         data-endpoint: URL nhận dữ liệu (POST JSON: { name, email, source: "app-launch" }), ví dụ Google Apps Script / Formspree / API riêng.
+         Để trống thì form chỉ kiểm tra dữ liệu và hiện lời cảm ơn, CHƯA lưu ở đâu cả. -->
+    <div class="signup-card" data-reveal>
+      <form class="signup-form" id="signup-form" data-endpoint="" data-source="app-launch" novalidate aria-labelledby="signup-title">
+        <p class="signup-title" id="signup-title">Đăng ký nhận thông báo khi ứng dụng ra mắt</p>
+        <div class="signup-fields">
+          <div class="field">
+            <label for="su-name">Họ và tên</label>
+            <input id="su-name" name="name" type="text" autocomplete="name" placeholder="Nguyễn Văn A" required aria-describedby="su-name-err" />
+            <p class="field-err" id="su-name-err" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label for="su-email">Email</label>
+            <input id="su-email" name="email" type="email" autocomplete="email" placeholder="ban@email.com" required aria-describedby="su-email-err" />
+            <p class="field-err" id="su-email-err" aria-live="polite"></p>
+          </div>
+        </div>
+        <button class="btn btn-wide signup-submit" type="submit">Báo cho tôi khi ra mắt <svg class="ic" aria-hidden="true"><use href="#i-bell"/></svg></button>
+        <p class="signup-note">Genu chỉ dùng thông tin này để báo tin về ứng dụng, không chia sẻ cho bên thứ ba.</p>
+        <p class="signup-msg" role="alert"></p>
+      </form>
+      <!-- Popup cảm ơn: main.js mở bằng showModal() khi gửi phiếu thành công -->
+      <dialog class="signup-done" aria-labelledby="signup-done-title" aria-describedby="signup-done-text">
+        <button class="signup-done-x" type="button" aria-label="Đóng" data-close><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+        <svg class="signup-done-bot" aria-hidden="true"><use href="#bot-mini"/></svg>
+        <p class="signup-title" id="signup-done-title">Cảm ơn bạn đã đăng ký!</p>
+        <p class="signup-done-text" id="signup-done-text">Genu sẽ báo cho bạn ngay khi ứng dụng ra mắt.</p>
+        <button class="btn btn-wide signup-done-ok" type="button" data-close>Đóng</button>
+      </dialog>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 5. XEM TIẾP ================= -->
+<section class="sec next" aria-labelledby="next-title">
+  <div class="container">
+    <h2 class="next-title" id="next-title" data-reveal>Xem tiếp</h2>
+    <ul class="next-list" role="list">
+      <li data-pop><a class="next-card" href="hoc-cung-genu.html"><span>Học cùng Genu</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+      <li data-pop><a class="next-card" href="san-pham.html"><span>Sản phẩm Genu</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+      <li data-pop><a class="next-card is-primary" href="dat-truoc.html"><span>Đăng ký sớm</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="sec footer">
+  <div class="container footer-grid">
+    <div>
+      <a class="logo logo-light" href="index.html"><svg class="logo-bot" aria-hidden="true"><use href="#bot-mini"/></svg><span>Genu</span></a>
+      <p class="footer-note">Robot AI dạy học cho bé cấp 1.</p>
+    </div>
+    <!-- TODO: các link href="#" chờ trang riêng (Về chúng tôi, Liên hệ, Chính sách riêng tư) -->
+    <nav aria-label="Sản phẩm">
+      <p class="footer-h">Sản phẩm</p>
+      <ul><li><a href="san-pham.html">Sản phẩm Genu</a></li></ul>
+    </nav>
+    <nav aria-label="Học tập">
+      <p class="footer-h">Học tập</p>
+      <ul><li><a href="hoc-cung-genu.html">Học cùng Genu</a></li><li><a href="ung-dung.html" aria-current="page">Ứng dụng</a></li></ul>
+    </nav>
+    <nav aria-label="Công ty">
+      <p class="footer-h">Công ty</p>
+      <ul><li><a href="ve-chung-toi.html">Về chúng tôi</a></li><li><a href="ve-chung-toi.html#lien-he">Liên hệ</a></li></ul>
+    </nav>
+    <nav aria-label="Hỗ trợ">
+      <p class="footer-h">Hỗ trợ</p>
+      <ul><li><a href="ho-tro.html">Hỗ trợ và pháp lý</a></li><li><a href="ho-tro.html#phap-ly">Chính sách riêng tư</a></li><li><a href="dat-truoc.html">Đặt trước &amp; tư vấn</a></li></ul>
+    </nav>
+  </div>
+  <p class="container footer-copy">© 2026 Genu. Làm bằng cả trái tim cho các bạn nhỏ.</p>
+</footer>
+
+<!-- ================= SCRIPTS ================= -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

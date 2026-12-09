@@ -1,0 +1,232 @@
+/* ==========================================================================
+   GENU – Trang "Ứng dụng cho bố mẹ" (ver02)
+   Nạp sau style.css + home.css + learn.css.
+   Dùng lại: .page-hero và .next (learn.css), .phone-wrap, .cta, .signup-* (style.css/home.css).
+   File này chỉ thêm: tag "Sắp ra mắt", bảng so sánh "Vì sao", demo chức năng "Dùng để làm gì", phiếu nhận thông báo.
+   Hiệu ứng GSAP riêng của trang nằm ở assets/js/app.js.
+   ========================================================================== */
+
+/* ---------- 1. Mở đầu ---------- */
+.app-hero { overflow: clip; }   /* hình nền sau điện thoại không tràn sang mục dưới */
+.app-hero .hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 480px); gap: 40px; }
+.app-hero .phone-wrap { min-height: 620px; }
+
+/* Tag "Sắp ra mắt": chấm tròn có vòng lan toả (app.js) */
+.soon-tag {
+  display: inline-flex; align-items: center; gap: 10px; margin: 0 0 18px; padding: 8px 16px 8px 12px;
+  border-radius: 999px; background: #fff; color: var(--blue);
+  font: 600 14px/1.3 var(--font-h); letter-spacing: .01em;
+  box-shadow: 0 6px 18px -10px rgba(37, 87, 240, .5);
+}
+.soon-dot { position: relative; width: 10px; height: 10px; border-radius: 50%; background: var(--blue); flex: none; }
+.soon-dot i { position: absolute; inset: 0; border-radius: 50%; background: var(--blue); opacity: .5; }
+
+/* ---------- 2. Vì sao có ứng dụng: so sánh Trước đây / Với Genu ---------- */
+.why { --bg: #fff; }
+/* Hai thẻ cạnh nhau */
+.compare { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; max-width: 1160px; margin-inline: auto; }
+.compare-card { padding: 36px 40px 38px; border-radius: 28px; }
+.compare-label { margin-bottom: 12px; font: 600 14px/1.3 var(--font-h); letter-spacing: .02em; }
+.compare-card h3 { max-width: 16em; font-size: clamp(20px, 1.8vw, 24px); line-height: 1.3; letter-spacing: -.03em; margin-bottom: 22px; text-wrap: balance; }
+.compare-points { display: grid; gap: 14px; align-content: start; }
+/* Màn rộng: hai thẻ dùng chung hàng lưới (subgrid) → nhãn và tiêu đề của hai thẻ cao bằng nhau,
+   danh sách bên dưới luôn bắt đầu ngang hàng dù tiêu đề bên nào dài hơn. */
+@supports (grid-template-rows: subgrid) {
+  @media (min-width: 900px) {
+    .compare { grid-template-rows: repeat(3, auto); row-gap: 0; }
+    .compare-card { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; align-content: start; }
+  }
+}
+.compare-points li { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 12px; align-items: start; font-size: 16px; line-height: 1.55; }
+.compare-points .ic { width: 20px; height: 20px; margin-top: 2px; stroke-width: 2.4; }
+/* Trước đây: xám, trầm */
+.compare-card.is-before { background: #fff; color: var(--ink); box-shadow: 0 2px 6px rgba(11, 18, 32, .04), 0 18px 44px -14px rgba(11, 18, 32, .16); }
+.compare-card.is-before h3 { color: var(--ink); }
+.compare-card.is-before .ic { color: #8A93A6; }
+/* Với Genu: xanh, nổi bật */
+.compare-card.is-after { background: var(--tint); box-shadow: 0 24px 48px -28px rgba(37, 87, 240, .5); }
+.compare-card.is-after .compare-label, .compare-card.is-after .ic { color: var(--blue); }
+.compare-card.is-after h3 { color: var(--ink); }
+.compare-card.is-after li { color: var(--ink); }
+
+/* ---------- 3. Ứng dụng dùng để làm gì: demo 4 chức năng trên điện thoại mẫu ---------- */
+.uses { --bg: var(--gray); overflow: clip; }
+.uses .sec-lead { margin-inline: auto; }
+.uses .sec-head { margin-bottom: 36px; }
+
+/* Bố cục 3 cột: nút chức năng | điện thoại | mô tả.
+   (.demo-body chỉ để gom nhóm trong HTML nên dùng display: contents, hai khối con của nó thành 2 cột của lưới.) */
+.demo { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 64px; align-items: center; max-width: 1160px; margin-inline: auto; }
+.demo-body { display: contents; }
+.demo-tabs { order: 1; }
+.demo-stage { order: 2; }
+.demo-info { order: 3; }
+
+/* Nút chọn chức năng: xếp dọc */
+.demo-tabs { display: grid; gap: 12px; justify-self: end; width: 100%; max-width: 280px; }
+.demo-tab {
+  position: relative; overflow: hidden; display: flex; align-items: center; gap: 12px; width: 100%; min-height: 60px; padding: 12px 20px;
+  border: 0; border-radius: 20px; background: #fff; color: var(--ink); cursor: pointer; text-align: left;
+  font: 600 16px/1.2 var(--font-h); box-shadow: 0 2px 6px rgba(11, 18, 32, .05);
+  transition: background-color .3s, color .3s, transform .25s, box-shadow .3s;
+}
+.demo-tab .ic { width: 20px; height: 20px; color: var(--blue); transition: color .3s; }
+.demo-tab:hover { transform: translateX(4px); box-shadow: 0 10px 22px -12px rgba(11, 18, 32, .35); }
+.demo-tab:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+.demo-tab.is-active { background: var(--blue); color: #fff; box-shadow: 0 12px 26px -12px rgba(37, 87, 240, .7); }
+.demo-tab.is-active .ic { color: #fff; }
+/* Vạch tiến độ tự chuyển (app.js) */
+.demo-tab i { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(255, 255, 255, .7); transform-origin: 0 50%; transform: scaleX(0); }
+
+
+/* Mô tả: chỉ hiện mục đang chọn (không có JS thì hiện cả 4) */
+.demo-info-item { display: none; }
+.demo-info-item.is-active, html:not(.js) .demo-info-item { display: block; }
+html:not(.js) .demo-info-item + .demo-info-item { margin-top: 32px; }
+.demo-info h3 { font-size: clamp(26px, 2.6vw, 36px); line-height: 1.12; letter-spacing: -.035em; margin-bottom: 14px; }
+.demo-desc { font-size: 18px; line-height: 1.65; color: var(--ink-2); max-width: 460px; }
+/* Gợi ý chung cho mọi tab; chữ đổi theo bố cục (tab bên trái / phía trên) */
+.demo-hint { margin-top: 18px; font-size: 14px; color: var(--ink-2); }
+.demo-hint-narrow { display: none; }
+
+/* Điện thoại */
+.demo-stage { position: relative; display: grid; place-items: center; width: 340px; }
+.demo-blob { position: absolute; width: 440px; height: 440px; border-radius: 50%; background: #E3EAFF; }
+/* Khung điện thoại giữ như cũ (viền đen mực + tai thỏ); NỘI DUNG màn hình vẽ theo giao diện app:
+   nền xanh rất nhạt, thẻ trắng viền mảnh. Màu nhấn = màu primary của site (--blue). */
+.demo-phone {
+  --app: var(--blue);      /* màu nhấn: nút, tab đang chọn, cột biểu đồ, thanh tiến độ */
+  --app-l: var(--tint);    /* nền nhấn nhạt (badge, ô icon) */
+  --app-bg: #F4F7FD;       /* nền màn hình */
+  --app-ink: #1C2533;      /* chữ chính */
+  --app-mute: #7B8798;     /* chữ phụ */
+  --app-line: #E3E9F3;     /* viền thẻ */
+  --app-track: #E6ECF7;    /* nền thanh tiến độ */
+  position: relative; width: 300px; height: 610px; overflow: hidden; border-radius: 46px; background: var(--app-bg);
+  box-shadow: 0 0 0 10px var(--ink), 0 40px 70px -30px rgba(11, 18, 32, .55);
+}
+.demo-phone::before { content: ""; position: absolute; z-index: 3; top: 10px; left: 50%; width: 92px; height: 24px; margin-left: -46px; border-radius: 999px; background: var(--ink); }
+.demo-screen {
+  position: absolute; inset: 0; display: flex; flex-direction: column; gap: 10px; padding: 50px 16px 18px;
+  visibility: hidden; opacity: 0; color: var(--app-ink); font-size: 12px; line-height: 1.35;
+}
+.demo-screen.is-active { visibility: visible; opacity: 1; }
+
+/* --- Thành phần chung của các màn hình app --- */
+.demo-screen small { display: block; font-size: 10.5px; color: var(--app-mute); font-weight: 400; }
+.demo-screen b { font-weight: 700; }
+.dm-head { display: flex; align-items: center; gap: 10px; }
+.dm-back { flex: none; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: #fff; box-shadow: 0 1px 4px rgba(28, 37, 51, .12); color: var(--app); }
+.dm-back .ic { width: 13px; height: 13px; stroke-width: 2.6; }
+.dm-title { font: 700 16.5px/1.2 var(--font-h); letter-spacing: -.02em; color: var(--app-ink); }
+.dm-sub { font-size: 10.5px; color: var(--app-mute); }
+.dm-intro { margin-top: 10px; }
+.dm-h { font: 700 12px/1.2 var(--font-h); margin-top: 4px; }
+.dm-card { padding: 11px 12px; border-radius: 12px; background: #fff; box-shadow: 0 0 0 1px var(--app-line), 0 4px 10px -8px rgba(28, 37, 51, .25); }
+.dm-badge { flex: none; padding: 3px 8px; border-radius: 999px; background: var(--app-l); font-size: 9.5px; font-weight: 700; color: var(--app); white-space: nowrap; }
+.dm-badge.is-muted { background: #EDF1F6; color: var(--app-ink); }
+/* Thanh tiến độ */
+.dm-prog { position: relative; display: block; height: 5px; border-radius: 5px; background: var(--app-track); overflow: hidden; }
+.dm-prog i { position: absolute; inset: 0; border-radius: inherit; background: var(--app); transform-origin: 0 50%; transform: scaleX(var(--v, .5)); }
+/* Ô icon pastel (dùng ở Báo cáo, Phần thưởng, Cài đặt) */
+.dm-kpi-ic, .dm-menu-ic, .dm-medal-ic { display: grid; place-items: center; background: var(--c-l, var(--app-l)); color: var(--c, var(--app)); }
+.is-green  { --c: #22A55B; --c-l: #E2F6EA; }
+.is-violet { --c: #8A6CF0; --c-l: #EFEAFE; }
+.is-amber  { --c: #F0A020; --c-l: #FFF3DC; }
+.is-peach  { --c: #F08A3C; --c-l: #FFEEDF; }
+
+/* Màn 1: Lịch học */
+.dm-tabs { display: grid; grid-template-columns: repeat(3, 1fr); padding: 3px; border-radius: 10px; background: #E6EEF7; text-align: center; font-size: 10.5px; font-weight: 600; color: var(--app-mute); }
+.dm-tabs span { padding: 7px 0; border-radius: 8px; }
+.dm-tabs .is-on { background: var(--app); color: #fff; box-shadow: 0 2px 6px -2px rgba(37, 87, 240, .55); }
+.dm-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.dm-stats small { font-size: 9.5px; line-height: 1.3; }
+.dm-stats b { display: block; margin-top: 5px; font: 700 12px/1.2 var(--font-h); }
+.dm-stats .is-blue { color: var(--app); }
+.dm-lesson { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 5px 8px; align-items: center; }
+.dm-lesson > b { font: 700 11.5px/1.3 var(--font-h); }
+.dm-lesson small { grid-column: 1 / -1; font-size: 10px; }
+.dm-lesson .dm-topic { margin-top: -1px; }
+.dm-cta { margin-top: auto; padding: 12px; border-radius: 12px; background: var(--app); color: #fff; text-align: center; font: 700 12px/1.2 var(--font-h); box-shadow: 0 8px 16px -10px rgba(37, 87, 240, .8); }
+
+/* Màn 2: Báo cáo */
+.dm-kid { display: inline-flex; align-items: center; gap: 3px; font: 700 13px/1 var(--font-h); color: var(--app); }
+.dm-kid .ic { width: 12px; height: 12px; stroke-width: 2.8; }
+.dm-pills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; text-align: center; font-size: 10.5px; font-weight: 500; color: var(--app-mute); }
+.dm-pills span { padding: 6px 0; border-radius: 999px; background: #fff; box-shadow: 0 0 0 1px var(--app-line); }
+.dm-pills .is-on { background: var(--app); color: #fff; font-weight: 700; box-shadow: none; }
+.dm-range { display: flex; align-items: center; justify-content: space-between; font-size: 11px; }
+.dm-range .ic { width: 14px; height: 14px; color: var(--app); stroke-width: 2; }
+.dm-kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.dm-kpi { display: grid; gap: 2px; }
+.dm-kpi-ic { width: 22px; height: 22px; margin-bottom: 7px; border-radius: 6px; }
+.dm-kpi-ic .ic { width: 13px; height: 13px; stroke-width: 2.4; }
+.dm-kpi small { font-size: 9.5px; }
+.dm-kpi b { margin-top: 3px; font: 700 12.5px/1.2 var(--font-h); }
+.dm-chart { display: grid; gap: 6px; padding-top: 14px; }
+.dm-bars { display: flex; align-items: flex-end; gap: 6px; height: 84px; padding: 0 4px; }
+.dm-bar { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 3px; height: 100%; }
+.dm-bar em { font-style: normal; font-size: 8.5px; color: var(--app-mute); }
+.dm-bar i { display: block; width: 13px; height: calc(var(--h, 0%) * .68); border-radius: 3px; background: var(--app); transform-origin: 50% 100%; }
+.dm-bar.is-empty i { height: 0; }
+.dm-bar b { font-size: 9px; font-weight: 400; color: var(--app-mute); }
+.dm-chart-note { text-align: center; font-size: 9.5px !important; }
+.dm-course { display: grid; gap: 8px; }
+.dm-course p { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.dm-course b { font: 700 11px/1.2 var(--font-h); }
+.dm-course small { font-size: 9.5px; }
+
+/* Màn 3: Phần thưởng */
+.dm-wallet > b, .dm-next > b { font: 700 11px/1.2 var(--font-h); }
+.dm-wallet-n { display: flex; align-items: center; gap: 5px; margin: 8px 0 6px; font: 700 22px/1 var(--font-h); color: #F29A12; }
+.dm-wallet-n .ic { width: 20px; height: 20px; fill: #FFCB3D; stroke: #EFA318; stroke-width: 1.4; }
+.dm-next { display: grid; gap: 7px; }
+.dm-next p { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; font-size: 11px; font-weight: 700; }
+.dm-next p small { font-weight: 400; }
+.dm-badges { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.dm-medal { display: grid; justify-items: center; align-content: start; gap: 2px; padding: 12px 8px 10px; text-align: center; }
+.dm-medal-ic { position: relative; width: 34px; height: 34px; margin-bottom: 6px; border-radius: 50%; }
+.dm-medal-ic .ic { width: 17px; height: 17px; stroke-width: 1.9; }
+.dm-medal-ic i { position: absolute; right: -4px; bottom: -3px; display: grid; place-items: center; width: 15px; height: 15px; border-radius: 50%; background: #fff; color: var(--app-mute); box-shadow: 0 0 0 1px var(--app-line); }
+.dm-medal-ic i .ic { width: 9px; height: 9px; stroke-width: 2.6; }
+.dm-medal b { font: 700 11px/1.2 var(--font-h); }
+.dm-medal small { font-size: 9.5px; }
+.dm-state { margin-top: 5px; padding: 2px 7px; border-radius: 999px; background: #E2F6EA; color: #22A55B; font-size: 8.5px; font-weight: 700; }
+.dm-medal.is-locked b { color: var(--app-mute); font-weight: 600; }
+.dm-medal.is-locked .dm-state { background: none; color: var(--app-mute); font-weight: 400; }
+
+/* Màn 4: Robot & Thiết bị */
+.dm-menu { display: flex; align-items: center; gap: 10px; padding: 12px 10px 12px 12px; }
+.dm-menu-ic { flex: none; width: 30px; height: 30px; border-radius: 8px; }
+.dm-menu-ic .ic { width: 16px; height: 16px; stroke-width: 1.9; }
+.dm-menu p { flex: 1; min-width: 0; }
+.dm-menu b { display: block; margin-bottom: 3px; font: 700 11px/1.25 var(--font-h); }
+.dm-menu small { font-size: 9.5px; line-height: 1.4; }
+.dm-go { flex: none; width: 14px; height: 14px; color: var(--app-mute); stroke-width: 2.2; }
+
+.uses-note { margin-top: 44px; font-size: 14px; color: var(--ink-2); text-align: center; }
+
+/* ---------- 4. Phiếu nhận thông báo: chỉ 2 ô, mỗi ô một dòng ---------- */
+.app-notify .signup-fields { grid-template-columns: 1fr; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 899px) {
+  .app-hero .hero-grid { grid-template-columns: 1fr; }
+  .app-hero .hero-copy { text-align: center; }
+  .app-hero .phone-wrap { min-height: 0; margin-top: 12px; }
+  /* Demo: 1 cột. Nút chức năng chia 2 cột ở trên, rồi tới mô tả, điện thoại nằm dưới cùng */
+  .demo { grid-template-columns: 1fr; gap: 28px; justify-items: center; }
+  .demo-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; justify-self: center; max-width: 420px; }
+  .demo-tab { justify-content: center; min-height: 52px; padding: 10px 12px; border-radius: 16px; font-size: 14px; }
+  .demo-tab:hover { transform: none; }
+  .demo-info { order: 2; width: 100%; max-width: 420px; min-height: 250px; }
+  .demo-stage { order: 3; width: 100%; }
+  .demo-blob { width: 360px; height: 360px; }
+  .demo-hint-wide { display: none; }
+  .demo-hint-narrow { display: inline; }
+  /* So sánh: hai thẻ xếp dọc */
+  .compare { grid-template-columns: 1fr; gap: 28px; }
+  .compare-card { padding: 26px 22px 28px; border-radius: 22px; }
+}
+@media (max-width: 560px) {
+}

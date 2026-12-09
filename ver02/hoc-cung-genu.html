@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Học cùng Genu – Con học gì và một buổi học diễn ra thế nào</title>
+  <meta name="description" content="Genu dạy con những gì, và một buổi học diễn ra thế nào." />
+  <meta name="theme-color" content="#2557F0" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap&subset=vietnamese" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <!-- Dùng chung giao diện tối giản của trang chủ (màu, font, nút, header, hero, mục AI, footer) -->
+  <link rel="stylesheet" href="assets/css/home.css" />
+  <link rel="stylesheet" href="assets/css/learn.css" />
+  <script>
+    // Ẩn nội dung intro cho tới khi GSAP chạy; nếu GSAP không tải được thì hiện lại.
+    document.documentElement.classList.add('js');
+    setTimeout(function () { if (!window.gsap) document.documentElement.classList.remove('js'); }, 2500);
+  </script>
+</head>
+<body class="page-learn">
+
+<!-- ================= SVG SPRITE (dùng chung với trang chủ + trang Sản phẩm) ================= -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="bot-mini" viewBox="0 0 120 110">
+      <line x1="60" y1="24" x2="60" y2="10" stroke="#23305C" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="60" cy="9" r="7" fill="var(--bot, #4FB3FF)" stroke="#23305C" stroke-width="3.5"/>
+      <rect x="5" y="46" width="18" height="30" rx="9" fill="var(--bot, #4FB3FF)" stroke="#23305C" stroke-width="4.5"/>
+      <rect x="97" y="46" width="18" height="30" rx="9" fill="var(--bot, #4FB3FF)" stroke="#23305C" stroke-width="4.5"/>
+      <rect x="14" y="24" width="92" height="78" rx="39" fill="#fff" stroke="#23305C" stroke-width="5"/>
+      <rect x="26" y="38" width="68" height="50" rx="25" fill="#1F2A55"/>
+      <ellipse cx="47" cy="60" rx="6.5" ry="8.5" fill="#7CF3FF"/>
+      <ellipse cx="73" cy="60" rx="6.5" ry="8.5" fill="#7CF3FF"/>
+      <path d="M52 73 Q60 80 68 73" fill="none" stroke="#7CF3FF" stroke-width="4" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-languages" viewBox="0 0 24 24"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+    <symbol id="i-shapes" viewBox="0 0 24 24"><path d="M8.3 10a.7.7 0 0 1-.626-1.079L11.4 3a.7.7 0 0 1 1.198-.043L16.3 8.9a.7.7 0 0 1-.572 1.1Z"/><rect x="3" y="14" width="7" height="7" rx="1"/><circle cx="17.5" cy="17.5" r="3.5"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></symbol>
+    <symbol id="i-video" viewBox="0 0 24 24"><path d="m16 13 5.22 3.48a.5.5 0 0 0 .78-.42V7.87a.5.5 0 0 0-.75-.43L16 10.5"/><rect x="2" y="6" width="14" height="12" rx="2"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.5l2.94 5.96 6.56.95-4.75 4.63 1.12 6.54L12 17.5l-5.87 3.08 1.12-6.54L2.5 9.41l6.56-.95L12 2.5Z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2Z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7Z"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/></symbol>
+    <symbol id="i-smile" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><path d="M9 9h.01M15 9h.01"/></symbol>
+    <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M9.94 14.5A2 2 0 0 0 8.5 13.06l-6.13-1.58a.5.5 0 0 1 0-.96L8.5 8.94A2 2 0 0 0 9.94 7.5l1.58-6.13a.5.5 0 0 1 .96 0L14.06 7.5A2 2 0 0 0 15.5 8.94l6.13 1.58a.5.5 0 0 1 0 .96L15.5 13.06a2 2 0 0 0-1.44 1.44l-1.58 6.13a.5.5 0 0 1-.96 0Z"/><path d="M20 3v4M22 5h-4"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1Z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5Z"/></symbol>
+    <symbol id="i-hand" viewBox="0 0 24 24"><path d="M18 11V6a2 2 0 0 0-4 0v0"/><path d="M14 10V4a2 2 0 0 0-4 0v2"/><path d="M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M11 18h2"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></symbol>
+    <symbol id="i-message" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
+  <!-- Icon riêng trang Sản phẩm -->
+    <symbol id="i-atom" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1"/><path d="M20.2 20.2c2.04-2.03.02-7.36-4.5-11.9-4.54-4.52-9.87-6.54-11.9-4.5-2.04 2.03-.02 7.36 4.5 11.9 4.54 4.52 9.87 6.54 11.9 4.5Z"/><path d="M15.7 15.7c4.52-4.54 6.54-9.87 4.5-11.9-2.03-2.04-7.36-.02-11.9 4.5-4.52 4.54-6.54 9.87-4.5 11.9 2.03 2.04 7.36.02 11.9-4.5Z"/></symbol>
+    <symbol id="i-flask" viewBox="0 0 24 24"><path d="M10 2v7.31"/><path d="M14 9.3V1.99"/><path d="M8.5 2h7"/><path d="M14 9.3a6.5 6.5 0 1 1-4 0"/><path d="M5.52 16h12.96"/></symbol>
+    <symbol id="i-rocket" viewBox="0 0 24 24"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+    <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2"/></symbol>
+    <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M12 20h.01"/><path d="M2 8.82a15 15 0 0 1 20 0"/><path d="M5 12.86a10 10 0 0 1 14 0"/><path d="M8.5 16.43a5 5 0 0 1 7 0"/></symbol>
+    <symbol id="i-palette" viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.93 0 1.65-.75 1.65-1.69 0-.44-.18-.84-.44-1.13-.29-.29-.44-.65-.44-1.13a1.64 1.64 0 0 1 1.67-1.67h2c3.05 0 5.56-2.5 5.56-5.55C21.97 6.01 17.46 2 12 2z"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip-link" href="#main">Bỏ qua tới nội dung chính</a>
+
+<!-- ================= HEADER ================= -->
+<!-- Header + menu dùng chung: sửa ở assets/js/site-header.js (tự đánh dấu trang đang mở) -->
+<script src="assets/js/site-header.js"></script>
+
+<main id="main">
+
+<!-- ================= 1. CON HỌC GÌ CÙNG GENU (mục đầu trang: có breadcrumb, tiêu đề là h1) ================= -->
+<section class="sec subjects is-first" id="mon-hoc" aria-labelledby="subjects-title">
+  <!-- Breadcrumb: nằm ngay dưới thanh menu, sát mép trái nội dung -->
+  <nav class="container breadcrumb" aria-label="Đường dẫn trang">
+    <ol>
+      <li><a href="index.html">Trang chủ</a></li>
+      <li aria-current="page">Học cùng Genu</li>
+    </ol>
+  </nav>
+  <div class="container">
+    <header class="sec-head" data-reveal>
+      <h1 class="sec-title" id="subjects-title" data-split>Con học gì <span class="hl">cùng Genu</span></h1>
+    </header>
+    <ul class="subject-list" role="list">
+      <li class="subject" data-intro>
+        <span class="subject-ic"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg></span>
+        <h3>Tiếng Việt</h3>
+        <p>Luyện đọc, kể chuyện, chính tả và tập đặt câu.</p>
+      </li>
+      <li class="subject" data-intro>
+        <span class="subject-ic is-ink"><svg class="ic" aria-hidden="true"><use href="#i-shapes"/></svg></span>
+        <h3>Toán</h3>
+        <p>Cộng trừ nhân chia, đố vui và bài tập theo lớp.</p>
+      </li>
+      <li class="subject" data-intro>
+        <span class="subject-ic"><svg class="ic" aria-hidden="true"><use href="#i-languages"/></svg></span>
+        <h3>Tiếng Anh</h3>
+        <p>Từ vựng, phát âm và hội thoại ngắn mỗi ngày.</p>
+      </li>
+      <li class="subject" data-intro>
+        <span class="subject-ic is-ink"><svg class="ic" aria-hidden="true"><use href="#i-heart"/></svg></span>
+        <h3>Kỹ năng sống</h3>
+        <p>Chào hỏi, giữ an toàn và thói quen tốt hằng ngày.</p>
+      </li>
+    </ul>
+    <p class="subjects-note" data-reveal>Danh sách môn học chính thức đang cập nhật.</p>
+  </div>
+</section>
+
+<!-- ================= 2. MỘT BUỔI HỌC DIỄN RA THẾ NÀO ================= -->
+<section class="sec session" id="buoi-hoc" aria-labelledby="session-title">
+  <div class="container">
+    <header class="sec-head" data-reveal>
+      <h2 class="sec-title" id="session-title" data-split>Một buổi học <span class="hl">diễn ra thế nào</span></h2>
+    </header>
+
+    <!-- ẢNH MINH HOẠ 5 BƯỚC: muốn đổi ảnh thì thay đường dẫn src bên dưới (khung giữ tỉ lệ 5:2 của ảnh hiện tại) -->
+    <figure class="session-figure" data-reveal>
+      <div class="session-media">
+        <img src="Emages/N%C4%83m%20b%C6%B0%E1%BB%9Bc%20h%E1%BB%8Dc%20t%E1%BA%ADp%20c%C3%B9ng%20robot.png" alt="Năm bước của một buổi học: bố mẹ đặt lịch trên điện thoại, Genu mở bài, con trò chuyện với Genu, Genu khen thưởng, bố mẹ xem kết quả trên ứng dụng" loading="lazy" />
+      </div>
+      <figcaption>Minh hoạ các bước của một buổi học, từ lúc bắt đầu đến khi Genu gửi kết quả cho bố mẹ.</figcaption>
+    </figure>
+
+    <ol class="steps" role="list">
+      <li class="step" data-reveal>
+        <span class="step-num" aria-hidden="true">1</span>
+        <div class="step-body">
+          <h3>Bước 1: Bắt đầu buổi học, chọn một trong hai cách</h3>
+          <div class="ways">
+            <div class="way">
+              <span class="way-ic"><svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg></span>
+              <p class="way-kicker">Cách 1</p>
+              <h4>Bố mẹ đặt lịch cho con</h4>
+              <p>Bố mẹ chọn giờ học và giao bài trên ứng dụng. Đến giờ, Genu chủ động gọi con vào học.</p>
+            </div>
+            <div class="way">
+              <span class="way-ic is-ink"><svg class="ic" aria-hidden="true"><use href="#i-mic"/></svg></span>
+              <p class="way-kicker">Cách 2</p>
+              <h4>Con tự gọi Genu</h4>
+              <p>Con gọi Genu bất cứ lúc nào muốn học. Genu chọn bài theo những gì con đã học hôm trước.</p>
+            </div>
+          </div>
+        </div>
+      </li>
+      <li class="step" data-reveal>
+        <span class="step-num" aria-hidden="true">2</span>
+        <div class="step-body">
+          <h3>Genu chào và chọn bài</h3>
+          <p>Genu chào con, nhắc lại bài hôm trước rồi giới thiệu bài hôm nay. Bài đó do bố mẹ giao, hoặc Genu tự chọn theo tiến độ của con.</p>
+        </div>
+      </li>
+      <li class="step" data-reveal>
+        <span class="step-num" aria-hidden="true">3</span>
+        <div class="step-body">
+          <h3>Học và trò chuyện</h3>
+          <p>Genu hỏi, con trả lời bằng lời. Genu nhận xét ngay và nhắc lại nếu con chưa rõ.</p>
+        </div>
+      </li>
+      <li class="step" data-reveal>
+        <span class="step-num" aria-hidden="true">4</span>
+        <div class="step-body">
+          <h3>Khen và nghỉ</h3>
+          <p>Genu khen khi con làm tốt, rồi nhắc con nghỉ mắt và uống nước.</p>
+        </div>
+      </li>
+      <li class="step" data-reveal>
+        <span class="step-num" aria-hidden="true">5</span>
+        <div class="step-body">
+          <h3>Báo cáo cho bố mẹ</h3>
+          <p>Kết quả buổi học hiện trong ứng dụng: con học bài gì, làm đúng bao nhiêu.</p>
+        </div>
+      </li>
+    </ol>
+
+    <p class="session-note" data-reveal><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg> Bố mẹ có thể đặt lịch cho con, hoặc để con học tự do. Cách nào Genu cũng ghi lại kết quả.</p>
+  </div>
+</section>
+
+<!-- ================= 3. XEM TIẾP ================= -->
+<section class="sec next" aria-labelledby="next-title">
+  <div class="container">
+    <h2 class="next-title" id="next-title" data-reveal>Xem tiếp</h2>
+    <ul class="next-list" role="list">
+      <li data-pop><a class="next-card" href="ung-dung.html"><span>Ứng dụng cho bố mẹ</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+      <li data-pop><a class="next-card" href="san-pham.html#cong-nghe"><span>Genu hoạt động thế nào</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+      <li data-pop><a class="next-card is-primary" href="dat-truoc.html"><span>Đăng ký sớm</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="sec footer">
+  <div class="container footer-grid">
+    <div>
+      <a class="logo logo-light" href="index.html"><svg class="logo-bot" aria-hidden="true"><use href="#bot-mini"/></svg><span>Genu</span></a>
+      <p class="footer-note">Robot AI dạy học cho bé cấp 1.</p>
+    </div>
+    <!-- TODO: các link href="#" chờ trang riêng (Về chúng tôi, Liên hệ, Chính sách riêng tư) -->
+    <nav aria-label="Sản phẩm">
+      <p class="footer-h">Sản phẩm</p>
+      <ul><li><a href="san-pham.html">Sản phẩm Genu</a></li></ul>
+    </nav>
+    <nav aria-label="Học tập">
+      <p class="footer-h">Học tập</p>
+      <ul><li><a href="hoc-cung-genu.html" aria-current="page">Học cùng Genu</a></li><li><a href="ung-dung.html">Ứng dụng</a></li></ul>
+    </nav>
+    <nav aria-label="Công ty">
+      <p class="footer-h">Công ty</p>
+      <ul><li><a href="ve-chung-toi.html">Về chúng tôi</a></li><li><a href="ve-chung-toi.html#lien-he">Liên hệ</a></li></ul>
+    </nav>
+    <nav aria-label="Hỗ trợ">
+      <p class="footer-h">Hỗ trợ</p>
+      <ul><li><a href="ho-tro.html">Hỗ trợ và pháp lý</a></li><li><a href="ho-tro.html#phap-ly">Chính sách riêng tư</a></li><li><a href="dat-truoc.html">Đặt trước &amp; tư vấn</a></li></ul>
+    </nav>
+  </div>
+  <p class="container footer-copy">© 2026 Genu. Làm bằng cả trái tim cho các bạn nhỏ.</p>
+</footer>
+
+<!-- ================= SCRIPTS ================= -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>
