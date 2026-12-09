@@ -1,0 +1,955 @@
+{
+ "product": "Genu",
+ "revision": "RB010-rev2",
+ "source_step": "C:\\Users\\ADM\\Documents\\01.Job\\JOWO005-Bizgeni\\01. Genu\\01.HardwareCad\\RB010\\RB010_rev2.STEP",
+ "generated": "2026-11-21 18:47",
+ "status_note_vi": "rev2 đang làm DFM; hình dáng ngoài không đổi so với rev1. Không dùng làm hồ sơ gia công.",
+ "coordinates": {
+  "step_stl": "Toạ độ CAD gốc, mm, +Z lên, mặt trước robot hướng −Y, đối xứng qua mặt X = 15.",
+  "glb": "mét, +Y lên, mặt trước hướng +Z, gốc ở tâm đáy đế.",
+  "cad_to_glb": "glb = 0.001 * (x−15, z−zmin, −(y+10)),  zmin = -227.577"
+ },
+ "joints": {
+  "head": {
+   "label_vi": "Xoay đầu (pan)",
+   "driven_by": "GEN-NK-01",
+   "pivot_cad_mm": [
+    15.0,
+    -10.0,
+    -81.498
+   ],
+   "axis_cad": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "range_deg": [
+    -90,
+    90
+   ],
+   "geom_limit_deg": [
+    -180,
+    180
+   ],
+   "first_contact_vi": "không chạm thân trong cả vòng (tay ở 0° và ±90°)",
+   "pivot_glb_m": [
+    0.0,
+    0.146079,
+    -0.0
+   ],
+   "axis_glb": [
+    0.0,
+    1.0,
+    -0.0
+   ],
+   "glb_node": "joint_head",
+   "moving_parts": [
+    "GEN-HD-01",
+    "GEN-HD-02",
+    "GEN-HD-03",
+    "GEN-HD-04",
+    "GEN-HD-05",
+    "GEN-HD-06-L",
+    "GEN-HD-06-R",
+    "GEN-NK-02"
+   ]
+  },
+  "arm_L": {
+   "label_vi": "Tay trái (−X)",
+   "driven_by": "GEN-AR-01-L",
+   "pivot_cad_mm": [
+    -39.38,
+    -9.939,
+    -106.476
+   ],
+   "axis_cad": [
+    -0.8192,
+    0.0,
+    0.5736
+   ],
+   "range_deg": [
+    -90,
+    90
+   ],
+   "geom_limit_deg": [
+    -110,
+    105
+   ],
+   "first_contact_vi": "+110°: ốp tay chạm vỏ đầu trước GEN-HD-04; −115°: chạm vỏ đầu sau GEN-HD-05 (đầu ở 0°)",
+   "pivot_glb_m": [
+    -0.05438,
+    0.121101,
+    -6.1e-05
+   ],
+   "axis_glb": [
+    -0.81916,
+    0.57357,
+    -0.0
+   ],
+   "glb_node": "joint_arm_L",
+   "moving_parts": [
+    "GEN-AR-02-L",
+    "GEN-AR-03-L"
+   ]
+  },
+  "arm_R": {
+   "label_vi": "Tay phải (+X)",
+   "driven_by": "GEN-AR-01-R",
+   "pivot_cad_mm": [
+    69.38,
+    -9.939,
+    -106.476
+   ],
+   "axis_cad": [
+    -0.8192,
+    0.0,
+    -0.5736
+   ],
+   "range_deg": [
+    -90,
+    90
+   ],
+   "geom_limit_deg": [
+    -110,
+    105
+   ],
+   "first_contact_vi": "+110°: ốp tay chạm vỏ đầu trước GEN-HD-04; −115°: chạm vỏ đầu sau GEN-HD-05 (đầu ở 0°)",
+   "pivot_glb_m": [
+    0.05438,
+    0.121101,
+    -6.1e-05
+   ],
+   "axis_glb": [
+    -0.81916,
+    -0.57357,
+    -0.0
+   ],
+   "glb_node": "joint_arm_R",
+   "moving_parts": [
+    "GEN-AR-02-R",
+    "GEN-AR-03-R"
+   ]
+  }
+ },
+ "materials_preview": {
+  "shell": {
+   "rgb": [
+    0.95,
+    0.94,
+    0.91
+   ],
+   "metallic": 0.0,
+   "roughness": 0.55
+  },
+  "frame": {
+   "rgb": [
+    0.62,
+    0.64,
+    0.67
+   ],
+   "metallic": 0.0,
+   "roughness": 0.6
+  },
+  "face": {
+   "rgb": [
+    0.12,
+    0.12,
+    0.14
+   ],
+   "metallic": 0.0,
+   "roughness": 0.4
+  },
+  "lcd": {
+   "rgb": [
+    0.02,
+    0.02,
+    0.03
+   ],
+   "metallic": 0.0,
+   "roughness": 0.08
+  },
+  "servo": {
+   "rgb": [
+    0.15,
+    0.35,
+    0.75
+   ],
+   "metallic": 0.0,
+   "roughness": 0.5
+  },
+  "pcb": {
+   "rgb": [
+    0.05,
+    0.35,
+    0.18
+   ],
+   "metallic": 0.0,
+   "roughness": 0.6
+  },
+  "metal": {
+   "rgb": [
+    0.75,
+    0.76,
+    0.78
+   ],
+   "metallic": 1.0,
+   "roughness": 0.3
+  },
+  "accent": {
+   "rgb": [
+    1.0,
+    0.55,
+    0.15
+   ],
+   "metallic": 0.0,
+   "roughness": 0.5
+  },
+  "speaker": {
+   "rgb": [
+    0.2,
+    0.2,
+    0.22
+   ],
+   "metallic": 0.0,
+   "roughness": 0.7
+  }
+ },
+ "parts": [
+  {
+   "code": "GEN-AR-01-L",
+   "file_stem": "GEN-AR-01-L_servo-sg90-arm",
+   "name_vi": "Servo SG90 – tay trái (−X)",
+   "name_en": "servo sg90 arm",
+   "assembly_group_vi": "TAY / ARM",
+   "type_vi": "Mua ngoài",
+   "motion_group": "body",
+   "material_preview": "servo",
+   "volume_cm3": 7.04574,
+   "size_mm": [
+    31.26,
+    12.4,
+    33.7
+   ],
+   "stl_triangles": 41022,
+   "stl_open_edges": 7,
+   "glb_triangles": 26608,
+   "files": {
+    "step": "step/GEN-AR-01-L_servo-sg90-arm.step",
+    "stl": "stl/GEN-AR-01-L_servo-sg90-arm.stl"
+   }
+  },
+  {
+   "code": "GEN-AR-01-R",
+   "file_stem": "GEN-AR-01-R_servo-sg90-arm",
+   "name_vi": "Servo SG90 – tay phải (+X)",
+   "name_en": "servo sg90 arm",
+   "assembly_group_vi": "TAY / ARM",
+   "type_vi": "Mua ngoài",
+   "motion_group": "body",
+   "material_preview": "servo",
+   "volume_cm3": 7.04577,
+   "size_mm": [
+    31.26,
+    12.4,
+    33.7
+   ],
+   "stl_triangles": 41040,
+   "stl_open_edges": 7,
+   "glb_triangles": 26618,
+   "files": {
+    "step": "step/GEN-AR-01-R_servo-sg90-arm.step",
+    "stl": "stl/GEN-AR-01-R_servo-sg90-arm.stl"
+   }
+  },
+  {
+   "code": "GEN-AR-02-L",
+   "file_stem": "GEN-AR-02-L_arm-core",
+   "name_vi": "Khung tay (lõi) – trái",
+   "name_en": "arm core",
+   "assembly_group_vi": "TAY / ARM",
+   "type_vi": "Chi tiết nhựa (in 3D / ép nhựa)",
+   "motion_group": "arm_L",
+   "material_preview": "frame",
+   "volume_cm3": 5.43331,
+   "size_mm": [
+    35.35,
+    33.84,
+    63.67
+   ],
+   "stl_triangles": 21746,
+   "stl_open_edges": 0,
+   "glb_triangles": 9738,
+   "files": {
+    "step": "step/GEN-AR-02-L_arm-core.step",
+    "stl": "stl/GEN-AR-02-L_arm-core.stl"
+   }
+  },
+  {
+   "code": "GEN-AR-02-R",
+   "file_stem": "GEN-AR-02-R_arm-core",
+   "name_vi": "Khung tay (lõi) – phải",
+   "name_en": "arm core",
+   "assembly_group_vi": "TAY / ARM",
+   "type_vi": "Chi tiết nhựa (in 3D / ép nhựa)",
+   "motion_group": "arm_R",
+   "material_preview": "frame",
+   "volume_cm3": 5.43396,
+   "size_mm": [
+    35.35,
+    33.84,
+    63.67
+   ],
+   "stl_triangles": 21716,
+   "stl_open_edges": 0,
+   "glb_triangles": 9752,
+   "files": {
+    "step": "step/GEN-AR-02-R_arm-core.step",
+    "stl": "stl/GEN-AR-02-R_arm-core.stl"
+   }
+  },
+  {
+   "code": "GEN-AR-03-L",
+   "file_stem": "GEN-AR-03-L_arm-cover",
+   "name_vi": "Vỏ tay (ốp ngoài) – trái",
+   "name_en": "arm cover",
+   "assembly_group_vi": "TAY / ARM",
+   "type_vi": "Chi tiết nhựa (in 3D / ép nhựa)",
+   "motion_group": "arm_L",
+   "material_preview": "shell",
+   "volume_cm3": 4.74381,
+   "size_mm": [
+    36.65,
+    33.84,
+    63.63
+   ],
+   "stl_triangles": 20366,
+   "stl_open_edges": 0,
+   "glb_triangles": 7954,
+   "files": {
+    "step": "step/GEN-AR-03-L_arm-cover.step",
+    "stl": "stl/GEN-AR-03-L_arm-cover.stl"
+   }
+  },
+  {
+   "code": "GEN-AR-03-R",
+   "file_stem": "GEN-AR-03-R_arm-cover",
+   "name_vi": "Vỏ tay (ốp ngoài) – phải",
+   "name_en": "arm cover",
+   "assembly_group_vi": "TAY / ARM",
+   "type_vi": "Chi tiết nhựa (in 3D / ép nhựa)",
+   "motion_group": "arm_R",
+   "material_preview": "shell",
+   "volume_cm3": 4.74405,
+   "size_mm": [
+    36.65,
+    33.84,
+    63.63
+   ],
+   "stl_triangles": 20424,
+   "stl_open_edges": 0,
+   "glb_triangles": 8030,
+   "files": {
+    "step": "step/GEN-AR-03-R_arm-cover.step",
+    "stl": "stl/GEN-AR-03-R_arm-cover.stl"
+   }
+  },
+  {
+   "code": "GEN-BD-01",
+   "file_stem": "GEN-BD-01_body-shell-front",
+   "name_vi": "Vỏ thân – nửa trước",
+   "name_en": "body shell front",
+   "assembly_group_vi": "THAN / BODY",
+   "type_vi": "Chi tiết nhựa (in 3D / ép nhựa)",
+   "motion_group": "body",
+   "material_preview": "shell",
+   "volume_cm3": 45.50167,
+   "size_mm": [
+    120.06,
+    60.21,
+    115.4
+   ],
+   "stl_triangles": 61210,
+   "stl_open_edges": 4,
+   "glb_triangles": 27520,
+   "files": {
+    "step": "step/GEN-BD-01_body-shell-front.step",
+    "stl": "stl/GEN-BD-01_body-shell-front.stl"
+   }
+  },
+  {
+   "code": "GEN-BD-02",
+   "file_stem": "GEN-BD-02_body-shell-rear",
+   "name_vi": "Vỏ thân – nửa sau",
+   "name_en": "body shell rear",
+   "assembly_group_vi": "THAN / BODY",
+   "type_vi": "Chi tiết nhựa (in 3D / ép nhựa)",
+   "motion_group": "body",
+   "material_preview": "shell",
+   "volume_cm3": 52.81551,
+   "size_mm": [
+    120.06,
+    62.08,
+    115.4
+   ],
+   "stl_triangles": 65660,
+   "stl_open_edges": 0,
+   "glb_triangles": 25292,
+   "files": {
+    "step": "step/GEN-BD-02_body-shell-rear.step",
+    "stl": "stl/GEN-BD-02_body-shell-rear.stl"
+   }
+  },
+  {
+   "code": "GEN-BD-03",
+   "file_stem": "GEN-BD-03_chest-plate",
+   "name_vi": "Tấm ngực (mặt trước thân)",
+   "name_en": "chest plate",
+   "assembly_group_vi": "THAN / BODY",
+   "type_vi": "Chi tiết nhựa (in 3D / ép nhựa)",
+   "motion_group": "body",
+   "material_preview": "shell",
+   "volume_cm3": 5.20534,
+   "size_mm": [
+    59.36,
+    2.6,
+    56.39
+   ],
+   "stl_triangles": 1340,
+   "stl_open_edges": 0,
+   "glb_triangles": 908,
+   "files": {
+    "step": "step/GEN-BD-03_chest-plate.step",
+    "stl": "stl/GEN-BD-03_chest-plate.stl"
+   }
+  },
+  {
+   "code": "GEN-BD-04",
+   "file_stem": "GEN-BD-04_inner-frame-front",
+   "name_vi": "Khung trong thân – nửa trước",
+   "name_en": "inner frame front",
+   "assembly_group_vi": "THAN / BODY",
+   "type_vi": "Chi tiết nhựa (in 3D / ép nhựa)",
+   "motion_group": "body",
+   "material_preview": "frame",
+   "volume_cm3": 22.26683,
+   "size_mm": [
+    105.62,
+    13.0,
+    123.84
+   ],
+   "stl_triangles": 27320,
+   "stl_open_edges": 4,
+   "glb_triangles": 15022,
+   "files": {
+    "step": "step/GEN-BD-04_inner-frame-front.step",
+    "stl": "stl/GEN-BD-04_inner-frame-front.stl"
+   }
+  },
+  {
+   "code": "GEN-BD-05",
+   "file_stem": "GEN-BD-05_inner-frame-rear",
+   "name_vi": "Khung trong thân – nửa sau",
+   "name_en": "inner frame rear",
+   "assembly_group_vi": "THAN / BODY",
+   "type_vi": "Chi tiết nhựa (in 3D / ép nhựa)",
+   "motion_group": "body",
+   "material_preview": "frame",
+   "volume_cm3": 25.43259,
+   "size_mm": [
+    108.74,
+    27.56,
+    123.84
+   ],
+   "stl_triangles": 32116,
+   "stl_open_edges": 24,
+   "glb_triangles": 18294,
+   "files": {
+    "step": "step/GEN-BD-05_inner-frame-rear.step",
+    "stl": "stl/GEN-BD-05_inner-frame-rear.stl"
+   }
+  },
+  {
+   "code": "GEN-BS-01",
+   "file_stem": "GEN-BS-01_base-top-cover",
+   "name_vi": "Nắp đế – mặt trên",
+   "name_en": "base top cover",
+   "assembly_group_vi": "DE / BASE",
+   "type_vi": "Chi tiết nhựa (in 3D / ép nhựa)",
+   "motion_group": "base",
+   "material_preview": "shell",
+   "volume_cm3": 45.75991,
+   "size_mm": [
+    150.0,
+    150.0,
+    14.0
+   ],
+   "stl_triangles": 25022,
+   "stl_open_edges": 0,
+   "glb_triangles": 11668,
+   "files": {
+    "step": "step/GEN-BS-01_base-top-cover.step",
+    "stl": "stl/GEN-BS-01_base-top-cover.stl"
+   }
+  },
+  {
+   "code": "GEN-BS-02",
+   "file_stem": "GEN-BS-02_base-bottom-shell",
+   "name_vi": "Vỏ đế – mặt dưới",
+   "name_en": "base bottom shell",
+   "assembly_group_vi": "DE / BASE",
+   "type_vi": "Chi tiết nhựa (in 3D / ép nhựa)",
+   "motion_group": "base",
+   "material_preview": "shell",
+   "volume_cm3": 51.34858,
+   "size_mm": [
+    150.0,
+    150.0,
+    17.8
+   ],
+   "stl_triangles": 49940,
+   "stl_open_edges": 0,
+   "glb_triangles": 24656,
+   "files": {
+    "step": "step/GEN-BS-02_base-bottom-shell.step",
+    "stl": "stl/GEN-BS-02_base-bottom-shell.stl"
+   }
+  },
+  {
+   "code": "GEN-BS-03",
+   "file_stem": "GEN-BS-03_button-bar",
+   "name_vi": "Thanh nút bấm mặt trước đế",
+   "name_en": "button bar",
+   "assembly_group_vi": "DE / BASE",
+   "type_vi": "Chi tiết nhựa (in 3D / ép nhựa)",
+   "motion_group": "base",
+   "material_preview": "accent",
+   "volume_cm3": 0.90475,
+   "size_mm": [
+    45.2,
+    7.93,
+    6.58
+   ],
+   "stl_triangles": 4118,
+   "stl_open_edges": 0,
+   "glb_triangles": 1948,
+   "files": {
+    "step": "step/GEN-BS-03_button-bar.step",
+    "stl": "stl/GEN-BS-03_button-bar.stl"
+   }
+  },
+  {
+   "code": "GEN-BS-04",
+   "file_stem": "GEN-BS-04_tact-switch-6x6",
+   "name_vi": "Nút nhấn tact switch 6 x 6 THT",
+   "name_en": "tact switch 6x6",
+   "assembly_group_vi": "DE / BASE",
+   "type_vi": "Mua ngoài",
+   "motion_group": "base",
+   "material_preview": "metal",
+   "volume_cm3": 0.15355,
+   "size_mm": [
+    7.15,
+    6.9,
+    8.6
+   ],
+   "stl_triangles": 3220,
+   "stl_open_edges": 2,
+   "glb_triangles": 2180,
+   "files": {
+    "step": "step/GEN-BS-04_tact-switch-6x6.step",
+    "stl": "stl/GEN-BS-04_tact-switch-6x6.stl"
+   }
+  },
+  {
+   "code": "GEN-BS-05",
+   "file_stem": "GEN-BS-05_mainboard-pcb",
+   "name_vi": "Bo mạch chính (PCB)",
+   "name_en": "mainboard pcb",
+   "assembly_group_vi": "DE / BASE",
+   "type_vi": "Bo mạch",
+   "motion_group": "base",
+   "material_preview": "pcb",
+   "volume_cm3": 8.25816,
+   "size_mm": [
+    57.52,
+    103.6,
+    1.6
+   ],
+   "stl_triangles": 904,
+   "stl_open_edges": 0,
+   "glb_triangles": 604,
+   "files": {
+    "step": "step/GEN-BS-05_mainboard-pcb.step",
+    "stl": "stl/GEN-BS-05_mainboard-pcb.stl"
+   }
+  },
+  {
+   "code": "GEN-BS-06",
+   "file_stem": "GEN-BS-06_speaker",
+   "name_vi": "Loa (khối 50 x 27,4 x 9)",
+   "name_en": "speaker",
+   "assembly_group_vi": "DE / BASE",
+   "type_vi": "Mua ngoài",
+   "motion_group": "base",
+   "material_preview": "speaker",
+   "volume_cm3": 9.25805,
+   "size_mm": [
+    50.0,
+    27.4,
+    9.0
+   ],
+   "stl_triangles": 3244,
+   "stl_open_edges": 0,
+   "glb_triangles": 1792,
+   "files": {
+    "step": "step/GEN-BS-06_speaker.step",
+    "stl": "stl/GEN-BS-06_speaker.stl"
+   }
+  },
+  {
+   "code": "GEN-BS-07",
+   "file_stem": "GEN-BS-07_wire-guide",
+   "name_vi": "Nẹp luồn dây 4 lỗ",
+   "name_en": "wire guide",
+   "assembly_group_vi": "DE / BASE",
+   "type_vi": "Chi tiết nhựa (in 3D / ép nhựa)",
+   "motion_group": "base",
+   "material_preview": "frame",
+   "volume_cm3": 0.11746,
+   "size_mm": [
+    4.57,
+    13.2,
+    2.5
+   ],
+   "stl_triangles": 1308,
+   "stl_open_edges": 0,
+   "glb_triangles": 876,
+   "files": {
+    "step": "step/GEN-BS-07_wire-guide.step",
+    "stl": "stl/GEN-BS-07_wire-guide.stl"
+   }
+  },
+  {
+   "code": "GEN-BS-08-1",
+   "file_stem": "GEN-BS-08-1_disc-magnet-d6x1",
+   "name_vi": "Đĩa O6 x 1 (nam châm/đệm) #1",
+   "name_en": "disc magnet d6x1",
+   "assembly_group_vi": "DE / BASE",
+   "type_vi": "Mua ngoài",
+   "motion_group": "base",
+   "material_preview": "metal",
+   "volume_cm3": 0.02823,
+   "size_mm": [
+    6.0,
+    6.0,
+    1.0
+   ],
+   "stl_triangles": 252,
+   "stl_open_edges": 0,
+   "glb_triangles": 164,
+   "files": {
+    "step": "step/GEN-BS-08-1_disc-magnet-d6x1.step",
+    "stl": "stl/GEN-BS-08-1_disc-magnet-d6x1.stl"
+   }
+  },
+  {
+   "code": "GEN-BS-08-2",
+   "file_stem": "GEN-BS-08-2_disc-magnet-d6x1",
+   "name_vi": "Đĩa O6 x 1 (nam châm/đệm) #2",
+   "name_en": "disc magnet d6x1",
+   "assembly_group_vi": "DE / BASE",
+   "type_vi": "Mua ngoài",
+   "motion_group": "base",
+   "material_preview": "metal",
+   "volume_cm3": 0.02823,
+   "size_mm": [
+    6.0,
+    6.0,
+    1.0
+   ],
+   "stl_triangles": 252,
+   "stl_open_edges": 0,
+   "glb_triangles": 164,
+   "files": {
+    "step": "step/GEN-BS-08-2_disc-magnet-d6x1.step",
+    "stl": "stl/GEN-BS-08-2_disc-magnet-d6x1.stl"
+   }
+  },
+  {
+   "code": "GEN-BS-08-3",
+   "file_stem": "GEN-BS-08-3_disc-magnet-d6x1",
+   "name_vi": "Đĩa O6 x 1 (nam châm/đệm) #3",
+   "name_en": "disc magnet d6x1",
+   "assembly_group_vi": "DE / BASE",
+   "type_vi": "Mua ngoài",
+   "motion_group": "base",
+   "material_preview": "metal",
+   "volume_cm3": 0.02823,
+   "size_mm": [
+    6.0,
+    6.0,
+    1.0
+   ],
+   "stl_triangles": 252,
+   "stl_open_edges": 0,
+   "glb_triangles": 164,
+   "files": {
+    "step": "step/GEN-BS-08-3_disc-magnet-d6x1.step",
+    "stl": "stl/GEN-BS-08-3_disc-magnet-d6x1.stl"
+   }
+  },
+  {
+   "code": "GEN-BS-08-4",
+   "file_stem": "GEN-BS-08-4_disc-magnet-d6x1",
+   "name_vi": "Đĩa O6 x 1 (nam châm/đệm) #4",
+   "name_en": "disc magnet d6x1",
+   "assembly_group_vi": "DE / BASE",
+   "type_vi": "Mua ngoài",
+   "motion_group": "base",
+   "material_preview": "metal",
+   "volume_cm3": 0.02823,
+   "size_mm": [
+    6.0,
+    6.0,
+    1.0
+   ],
+   "stl_triangles": 252,
+   "stl_open_edges": 0,
+   "glb_triangles": 164,
+   "files": {
+    "step": "step/GEN-BS-08-4_disc-magnet-d6x1.step",
+    "stl": "stl/GEN-BS-08-4_disc-magnet-d6x1.stl"
+   }
+  },
+  {
+   "code": "GEN-HD-01",
+   "file_stem": "GEN-HD-01_face-ring",
+   "name_vi": "Vành viền mặt trước",
+   "name_en": "face ring",
+   "assembly_group_vi": "DAU / HEAD",
+   "type_vi": "Chi tiết nhựa (in 3D / ép nhựa)",
+   "motion_group": "head",
+   "material_preview": "face",
+   "volume_cm3": 14.37521,
+   "size_mm": [
+    106.34,
+    8.21,
+    81.55
+   ],
+   "stl_triangles": 4914,
+   "stl_open_edges": 0,
+   "glb_triangles": 2604,
+   "files": {
+    "step": "step/GEN-HD-01_face-ring.step",
+    "stl": "stl/GEN-HD-01_face-ring.stl"
+   }
+  },
+  {
+   "code": "GEN-HD-02",
+   "file_stem": "GEN-HD-02_display-bezel",
+   "name_vi": "Viền/khung màn hình",
+   "name_en": "display bezel",
+   "assembly_group_vi": "DAU / HEAD",
+   "type_vi": "Chi tiết nhựa (in 3D / ép nhựa)",
+   "motion_group": "head",
+   "material_preview": "face",
+   "volume_cm3": 9.87108,
+   "size_mm": [
+    106.9,
+    11.1,
+    81.1
+   ],
+   "stl_triangles": 6244,
+   "stl_open_edges": 0,
+   "glb_triangles": 4022,
+   "files": {
+    "step": "step/GEN-HD-02_display-bezel.step",
+    "stl": "stl/GEN-HD-02_display-bezel.stl"
+   }
+  },
+  {
+   "code": "GEN-HD-03",
+   "file_stem": "GEN-HD-03_lcd-module",
+   "name_vi": "Màn hình LCD (module)",
+   "name_en": "lcd module",
+   "assembly_group_vi": "DAU / HEAD",
+   "type_vi": "Mua ngoài",
+   "motion_group": "head",
+   "material_preview": "lcd",
+   "volume_cm3": 20.05458,
+   "size_mm": [
+    99.5,
+    4.3,
+    54.5
+   ],
+   "stl_triangles": 1856,
+   "stl_open_edges": 0,
+   "glb_triangles": 1248,
+   "files": {
+    "step": "step/GEN-HD-03_lcd-module.step",
+    "stl": "stl/GEN-HD-03_lcd-module.stl"
+   }
+  },
+  {
+   "code": "GEN-HD-04",
+   "file_stem": "GEN-HD-04_head-housing-front",
+   "name_vi": "Vỏ đầu – nửa trước",
+   "name_en": "head housing front",
+   "assembly_group_vi": "DAU / HEAD",
+   "type_vi": "Chi tiết nhựa (in 3D / ép nhựa)",
+   "motion_group": "head",
+   "material_preview": "shell",
+   "volume_cm3": 37.09884,
+   "size_mm": [
+    116.0,
+    46.14,
+    89.98
+   ],
+   "stl_triangles": 28271,
+   "stl_open_edges": 39,
+   "glb_triangles": 15979,
+   "files": {
+    "step": "step/GEN-HD-04_head-housing-front.step",
+    "stl": "stl/GEN-HD-04_head-housing-front.stl"
+   }
+  },
+  {
+   "code": "GEN-HD-05",
+   "file_stem": "GEN-HD-05_head-housing-rear",
+   "name_vi": "Vỏ đầu – nửa sau",
+   "name_en": "head housing rear",
+   "assembly_group_vi": "DAU / HEAD",
+   "type_vi": "Chi tiết nhựa (in 3D / ép nhựa)",
+   "motion_group": "head",
+   "material_preview": "shell",
+   "volume_cm3": 58.32272,
+   "size_mm": [
+    115.42,
+    55.38,
+    88.87
+   ],
+   "stl_triangles": 47538,
+   "stl_open_edges": 0,
+   "glb_triangles": 19804,
+   "files": {
+    "step": "step/GEN-HD-05_head-housing-rear.step",
+    "stl": "stl/GEN-HD-05_head-housing-rear.stl"
+   }
+  },
+  {
+   "code": "GEN-HD-06-L",
+   "file_stem": "GEN-HD-06-L_ear-fin",
+   "name_vi": "Tai – trái (−X)",
+   "name_en": "ear fin",
+   "assembly_group_vi": "DAU / HEAD",
+   "type_vi": "Chi tiết nhựa (in 3D / ép nhựa)",
+   "motion_group": "head",
+   "material_preview": "accent",
+   "volume_cm3": 2.92247,
+   "size_mm": [
+    10.04,
+    33.34,
+    58.54
+   ],
+   "stl_triangles": 2056,
+   "stl_open_edges": 0,
+   "glb_triangles": 1212,
+   "files": {
+    "step": "step/GEN-HD-06-L_ear-fin.step",
+    "stl": "stl/GEN-HD-06-L_ear-fin.stl"
+   }
+  },
+  {
+   "code": "GEN-HD-06-R",
+   "file_stem": "GEN-HD-06-R_ear-fin",
+   "name_vi": "Tai – phải (+X)",
+   "name_en": "ear fin",
+   "assembly_group_vi": "DAU / HEAD",
+   "type_vi": "Chi tiết nhựa (in 3D / ép nhựa)",
+   "motion_group": "head",
+   "material_preview": "accent",
+   "volume_cm3": 2.92279,
+   "size_mm": [
+    10.04,
+    33.34,
+    58.54
+   ],
+   "stl_triangles": 2116,
+   "stl_open_edges": 0,
+   "glb_triangles": 1252,
+   "files": {
+    "step": "step/GEN-HD-06-R_ear-fin.step",
+    "stl": "stl/GEN-HD-06-R_ear-fin.stl"
+   }
+  },
+  {
+   "code": "GEN-NK-01",
+   "file_stem": "GEN-NK-01_servo-sg90-pan",
+   "name_vi": "Servo SG90 – xoay đầu (pan)",
+   "name_en": "servo sg90 pan",
+   "assembly_group_vi": "CO / NECK",
+   "type_vi": "Mua ngoài",
+   "motion_group": "body",
+   "material_preview": "servo",
+   "volume_cm3": 7.04577,
+   "size_mm": [
+    12.4,
+    32.1,
+    29.95
+   ],
+   "stl_triangles": 41062,
+   "stl_open_edges": 4,
+   "glb_triangles": 26648,
+   "files": {
+    "step": "step/GEN-NK-01_servo-sg90-pan.step",
+    "stl": "stl/GEN-NK-01_servo-sg90-pan.stl"
+   }
+  },
+  {
+   "code": "GEN-NK-02",
+   "file_stem": "GEN-NK-02_pan-yoke",
+   "name_vi": "Càng đỡ đầu (yoke) trên servo pan",
+   "name_en": "pan yoke",
+   "assembly_group_vi": "CO / NECK",
+   "type_vi": "Chi tiết nhựa (in 3D / ép nhựa)",
+   "motion_group": "head",
+   "material_preview": "frame",
+   "volume_cm3": 13.83175,
+   "size_mm": [
+    51.0,
+    32.4,
+    23.5
+   ],
+   "stl_triangles": 5412,
+   "stl_open_edges": 3,
+   "glb_triangles": 3970,
+   "files": {
+    "step": "step/GEN-NK-02_pan-yoke.step",
+    "stl": "stl/GEN-NK-02_pan-yoke.stl"
+   }
+  },
+  {
+   "code": "GEN-NK-03",
+   "file_stem": "GEN-NK-03_neck-bushing",
+   "name_vi": "Bạc/vòng đỡ trục cổ",
+   "name_en": "neck bushing",
+   "assembly_group_vi": "CO / NECK",
+   "type_vi": "Mua ngoài",
+   "motion_group": "body",
+   "material_preview": "metal",
+   "volume_cm3": 1.51886,
+   "size_mm": [
+    26.0,
+    26.0,
+    5.0
+   ],
+   "stl_triangles": 592,
+   "stl_open_edges": 0,
+   "glb_triangles": 376,
+   "files": {
+    "step": "step/GEN-NK-03_neck-bushing.step",
+    "stl": "stl/GEN-NK-03_neck-bushing.stl"
+   }
+  }
+ ]
+}

@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Genu RB010 rev2</title>
+<style>
+  :root { --bg:#f4f3ef; --panel:#ffffffd9; --ink:#1c1c1e; --muted:#6b6b70; --accent:#ff8c26; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#141416; --panel:#1f1f22d9; --ink:#f2f2f2; --muted:#a0a0a6; } }
+  html, body { margin:0; height:100%; background:var(--bg); color:var(--ink); font:14px/1.4 system-ui, sans-serif; }
+  #c { position:fixed; inset:0; }
+  #ui { position:fixed; left:16px; top:16px; width:280px; max-width:calc(100vw - 32px); background:var(--panel);
+        backdrop-filter:blur(8px); border-radius:12px; padding:14px 16px; box-shadow:0 4px 24px #0002; }
+  h1 { font-size:16px; margin:0 0 2px; } .sub { color:var(--muted); font-size:12px; margin-bottom:10px; }
+  label { display:flex; justify-content:space-between; font-size:13px; margin-top:8px; }
+  input[type=range] { width:100%; accent-color:var(--accent); }
+  .row { display:flex; gap:8px; margin-top:12px; flex-wrap:wrap; }
+  button { flex:1; border:0; border-radius:8px; padding:7px 10px; background:var(--accent); color:#fff; font-weight:600; cursor:pointer; }
+  button.ghost { background:transparent; color:var(--ink); outline:1px solid var(--muted); }
+  #tip { position:fixed; pointer-events:none; background:var(--panel); padding:4px 8px; border-radius:6px; font-size:12px; display:none; }
+  #msg { position:fixed; inset:0; display:flex; align-items:center; justify-content:center; color:var(--muted); text-align:center; padding:16px; }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="msg">Đang tải mô hình GLB…<br>Nếu mở trực tiếp bằng file:// thì trình duyệt chặn; chạy một web server tĩnh tại thư mục này.</div>
+<div id="ui">
+  <h1>Genu · RB010 rev2</h1>
+  <div class="sub">Xem trước cho đội SW. Kéo để xoay, cuộn để zoom, rê chuột lên chi tiết để xem tên.</div>
+  <div id="joints"></div>
+  <label><span>Tách rời (explode)</span><span id="ex_v">0</span></label>
+  <input id="ex" type="range" min="0" max="1" step="0.01" value="0">
+  <div class="row">
+    <button id="demo">Demo vẫy tay</button>
+    <button id="reset" class="ghost">Về 0</button>
+  </div>
+</div>
+<div id="tip"></div>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const canvas = document.getElementById('c');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+const scene = new THREE.Scene();
+scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+const camera = new THREE.PerspectiveCamera(30, 1, 0.005, 10);
+camera.position.set(0.35, 0.22, 0.55);
+const controls = new OrbitControls(camera, canvas);
+controls.target.set(0, 0.11, 0); controls.enableDamping = true;
+const key = new THREE.DirectionalLight(0xffffff, 1.2); key.position.set(1, 2, 1.5); scene.add(key);
+
+function resize() { const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
+addEventListener('resize', resize); resize();
+
+const joints = {};       // name -> { node, axis, min, max, value }
+const meshes = [];       // for explode + picking
+const state = { demo: false, t0: 0 };
+window.genu = { scene, camera, controls, joints, setJoint: (n, d) => setJoint(n, d) };   // để gỡ lỗi trong console
+
+// mặc định bản nén cho web; ?glb=glb/GENU_RB010-rev2.glb để xem bản đầy đủ
+const GLB = new URLSearchParams(location.search).get('glb') || 'glb/GENU_RB010-rev2_web.glb';
+new GLTFLoader().load(GLB, (gltf) => {
+  document.getElementById('msg').remove();
+  const root = gltf.scene; scene.add(root);
+  const center = new THREE.Vector3(0, 0.11, 0);
+  root.traverse((o) => {
+    const ex = o.userData || {};
+    if (ex.joint) {
+      const [lo, hi] = ex.range_deg || [-90, 90];
+      joints[ex.joint] = { node: o, axis: new THREE.Vector3(...ex.axis).normalize(), min: lo, max: hi, value: 0, label: ex.label_vi };
+    }
+    if (o.isMesh) {
+      o.updateWorldMatrix(true, false);
+      const c = new THREE.Box3().setFromObject(o).getCenter(new THREE.Vector3());
+      o.userData.home = o.position.clone();
+      o.userData.dir = c.sub(center).multiplyScalar(0.9);   // hướng tách = từ tâm robot ra
+      meshes.push(o);
+    }
+  });
+  const box = document.getElementById('joints');
+  for (const [name, j] of Object.entries(joints)) {
+    box.insertAdjacentHTML('beforeend',
+      `<label><span>${j.label} <small style="color:var(--muted)">(${j.min}°…${j.max}°)</small></span><span id="${name}_v">0°</span></label>
+       <input id="${name}" type="range" min="${j.min}" max="${j.max}" step="1" value="0">`);
+    document.getElementById(name).addEventListener('input', (e) => { state.demo = false; setJoint(name, +e.target.value); });
+  }
+}, undefined, (err) => { document.getElementById('msg').innerHTML += '<br><b>Lỗi tải:</b> ' + err.message; });
+
+function setJoint(name, deg) {
+  const j = joints[name]; if (!j) return;
+  j.value = THREE.MathUtils.clamp(deg, j.min, j.max);
+  j.node.quaternion.setFromAxisAngle(j.axis, THREE.MathUtils.degToRad(j.value));   // trục nằm trong hệ toạ độ node cha
+  const s = document.getElementById(name), v = document.getElementById(name + '_v');
+  if (s) s.value = j.value; if (v) v.textContent = Math.round(j.value) + '°';
+}
+
+document.getElementById('ex').addEventListener('input', (e) => {
+  const k = +e.target.value; document.getElementById('ex_v').textContent = k.toFixed(2);
+  for (const m of meshes) {
+    // dir tính trong hệ thế giới, đổi về hệ cha của mesh
+    const inv = new THREE.Matrix4().copy(m.parent.matrixWorld).invert();
+    const d = m.userData.dir.clone().transformDirection(inv).multiplyScalar(m.userData.dir.length() * k);
+    m.position.copy(m.userData.home).add(d);
+  }
+});
+document.getElementById('demo').onclick = () => { state.demo = true; state.t0 = performance.now(); };
+document.getElementById('reset').onclick = () => { state.demo = false; for (const n in joints) setJoint(n, 0); };
+
+// tên chi tiết khi rê chuột
+const ray = new THREE.Raycaster(), mouse = new THREE.Vector2(), tip = document.getElementById('tip');
+canvas.addEventListener('pointermove', (e) => {
+  mouse.set(e.clientX / innerWidth * 2 - 1, -e.clientY / innerHeight * 2 + 1); ray.setFromCamera(mouse, camera);
+  const hit = ray.intersectObjects(meshes, false)[0];
+  if (hit) { const u = hit.object.userData; tip.style.display = 'block'; tip.style.left = e.clientX + 12 + 'px'; tip.style.top = e.clientY + 12 + 'px';
+             tip.textContent = `${hit.object.name} · ${u.name_vi || ''}`; } else tip.style.display = 'none';
+});
+
+renderer.setAnimationLoop(() => {
+  if (state.demo) {
+    const t = (performance.now() - state.t0) / 1000, w = (n, a) => { const j = joints[n]; if (j) setJoint(n, a * (a > 0 ? j.max : -j.min)); };
+    w('head', 0.6 * Math.sin(t * 0.9));
+    w('arm_R', 0.5 + 0.5 * Math.sin(t * 4));       // vẫy tay phải
+    w('arm_L', 0.25 * Math.sin(t * 1.3));
+  }
+  controls.update(); renderer.render(scene, camera);
+});
+</script>
+</body>
+</html>
