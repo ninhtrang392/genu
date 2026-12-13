@@ -29,44 +29,35 @@
 .hero.sp-hero { display: block; min-height: 0; padding: 172px 0 96px; }
 .sp-hero-head {
   display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 32px 64px; align-items: end;
-  margin-bottom: 64px;
+  margin-bottom: 104px; /* khoảng cách tiêu đề → dải 4 thẻ ảnh */
 }
 /* Tiêu đề trang: giữ nguyên kiểu .hero-title chung của web; ở đây chỉ bỏ lề */
 .sp-hero .hero-title { margin: 0; }
 .sp-hero-side { padding-bottom: 10px; }
-/* Nút ở mở đầu: luôn căn trái (style.css căn giữa .hero-actions trên màn hình nhỏ) */
-.sp-hero .hero-actions { justify-content: flex-start; }
-.sp-hero .hero-lead { margin: 0 0 22px; max-width: 400px; font-size: 18px; line-height: 1.55; color: var(--ink-2); }
+.sp-hero .hero-lead { margin: 0; max-width: 400px; font-size: 18px; line-height: 1.55; color: var(--ink-2); }
 
 .reel { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; margin: 0; padding: 0; list-style: none; }
 .reel-card { display: block; color: var(--ink); text-decoration: none; border-radius: 28px; }
 .reel-card:focus-visible { outline: 3px solid var(--blue); outline-offset: 6px; }
 .reel-media {
-  position: relative; display: block; overflow: hidden; aspect-ratio: 4 / 5; border-radius: 28px;
+  position: relative; display: block; overflow: hidden; aspect-ratio: 16 / 10; border-radius: 28px;
   background:
     radial-gradient(circle at 50% 38%, rgba(255, 255, 255, .75), transparent 58%),
     var(--tone, #DCE6FF);
   isolation: isolate;
 }
-/* .reel-art nhận hiệu ứng nghiêng theo chuột (GSAP), ảnh bên trong nhận hiệu ứng phóng khi hover (CSS) */
-.reel-art { position: absolute; inset: 6% 0 -4%; display: block; }
+/* Khung thẻ cùng tỉ lệ 16:10 với ảnh → ảnh hiện trọn, không bị cắt. Rê chuột thì ảnh phóng nhẹ (CSS) */
+.reel-art { position: absolute; inset: 0; display: block; }
 .reel-art img {
-  width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%;
+  width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%;
   transition: transform .8s cubic-bezier(.2, .8, .2, 1);
 }
-.reel-card:hover .reel-art img { transform: scale(1.07) translateY(-2%); }
+.reel-card:hover .reel-art img { transform: scale(1.04); }
 .reel-tag {
   position: absolute; top: 16px; left: 16px; z-index: 2; padding: 7px 12px; border-radius: 999px;
   background: rgba(255, 255, 255, .9); font: 600 13px/1.2 var(--font-h); color: var(--ink);
   backdrop-filter: blur(6px);
 }
-.reel-go {
-  position: absolute; right: 16px; bottom: 16px; z-index: 2; display: grid; place-items: center;
-  width: 48px; height: 48px; border-radius: 50%; background: var(--ink); color: #fff;
-  transform: rotate(-45deg); transition: transform .35s cubic-bezier(.34, 1.56, .64, 1), background-color .2s;
-}
-.reel-go .ic { width: 20px; height: 20px; }
-.reel-card:hover .reel-go { transform: rotate(0); background: var(--blue); }
 .reel-meta { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-top: 16px; }
 .reel-title { font: 700 19px/1.3 var(--font-h); letter-spacing: -.02em; }
 .reel-num { font: 600 13px/1 var(--font-h); color: var(--ink-2); font-variant-numeric: tabular-nums; }
@@ -234,7 +225,7 @@
 @media (max-width: 899px) {
   .sp-sec { padding: 88px 0; }
   .hero.sp-hero { padding: 136px 0 72px; }
-  .sp-hero-head { grid-template-columns: 1fr; margin-bottom: 40px; }
+  .sp-hero-head { grid-template-columns: 1fr; margin-bottom: 64px; }
   .sp-head-row { flex-direction: column; align-items: flex-start; }
   /* Dải thẻ chủ đề: vuốt ngang trên màn hình nhỏ */
   .reel {
@@ -262,5 +253,5 @@
 
 @media (prefers-reduced-motion: reduce) {
   .bento-tile.is-pending .bento-v::before { animation: none; }
-  .reel-art img, .doc-paper, .reel-go { transition: none; }
+  .reel-art img, .doc-paper { transition: none; }
 }

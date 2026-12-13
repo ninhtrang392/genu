@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap&subset=vietnamese" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/style.css?v=20261213f" />
   <!-- Giao diện tối giản riêng cho trang chủ (ghi đè biến màu, font và bố cục hero của style.css) -->
   <link rel="stylesheet" href="assets/css/home.css" />
   <script>
@@ -68,7 +68,7 @@
 
 <!-- ================= HEADER ================= -->
 <!-- Header + menu dùng chung: sửa ở assets/js/site-header.js (tự đánh dấu trang đang mở) -->
-<script src="assets/js/site-header.js"></script>
+<script src="assets/js/site-header.js?v=20261213f"></script>
 
 <main id="main">
 
@@ -331,13 +331,11 @@
     </div>
 
     <div class="ai-copy">
-      <!-- ẢNH MINH HOẠ: khi có ảnh, thêm thẻ <img> vào trong .ai-media (ảnh tự phủ kín khung, tỉ lệ 16:10), ví dụ:
-           <img src="assets/img/ai-nghe.jpg" alt="Bé nói chuyện với Genu" loading="lazy" />
-           Ô "Ảnh minh hoạ" phía dưới sẽ bị ảnh che, có thể xoá đi hoặc để nguyên. -->
+      <!-- Ảnh minh hoạ 4 thẻ (16:10, tự phủ kín khung .ai-media): Emages/sản phẩm/ -->
       <ul class="ai-feats" role="list">
         <li class="ai-feat" data-pop style="--c:var(--sky)">
           <div class="ai-media">
-            <span class="ai-media-ph" aria-hidden="true"><svg class="ic"><use href="#i-mic"/></svg><span>Ảnh minh hoạ</span></span>
+            <img src="Emages/s%E1%BA%A3n%20ph%E1%BA%A9m/Genu_langnghe.webp" alt="Genu nghiêng đầu lắng nghe, sóng âm toả ra hai bên" width="1586" height="992" loading="lazy" />
           </div>
           <span class="ai-icon"><svg class="ic" aria-hidden="true"><use href="#i-mic"/></svg></span>
           <h3>Nghe</h3>
@@ -345,7 +343,7 @@
         </li>
         <li class="ai-feat" data-pop style="--c:var(--sun)">
           <div class="ai-media">
-            <span class="ai-media-ph" aria-hidden="true"><svg class="ic"><use href="#i-bulb"/></svg><span>Ảnh minh hoạ</span></span>
+            <img src="Emages/s%E1%BA%A3n%20ph%E1%BA%A9m/Genu_hieu_suynghi.webp" alt="Genu đang suy nghĩ, bên cạnh là bánh răng và bóng đèn ý tưởng" width="1585" height="992" loading="lazy" />
           </div>
           <span class="ai-icon"><svg class="ic" aria-hidden="true"><use href="#i-bulb"/></svg></span>
           <h3>Hiểu</h3>
@@ -353,7 +351,7 @@
         </li>
         <li class="ai-feat" data-pop style="--c:var(--pink)">
           <div class="ai-media">
-            <span class="ai-media-ph" aria-hidden="true"><svg class="ic"><use href="#i-message"/></svg><span>Ảnh minh hoạ</span></span>
+            <img src="Emages/s%E1%BA%A3n%20ph%E1%BA%A9m/Genu_noichuyen_traloi.webp" alt="Genu đang trả lời, bên cạnh là bong bóng lời thoại" width="1585" height="992" loading="lazy" />
           </div>
           <span class="ai-icon"><svg class="ic" aria-hidden="true"><use href="#i-message"/></svg></span>
           <h3>Nói</h3>
@@ -361,7 +359,7 @@
         </li>
         <li class="ai-feat" data-pop style="--c:var(--mint)">
           <div class="ai-media">
-            <span class="ai-media-ph" aria-hidden="true"><svg class="ic"><use href="#i-hand"/></svg><span>Ảnh minh hoạ</span></span>
+            <img src="Emages/s%E1%BA%A3n%20ph%E1%BA%A9m/Genu_cudong.webp" alt="Genu mắt cười, vẫy hai tay vui vẻ" width="1585" height="992" loading="lazy" />
           </div>
           <span class="ai-icon"><svg class="ic" aria-hidden="true"><use href="#i-hand"/></svg></span>
           <h3>Cử động</h3>
@@ -562,7 +560,7 @@
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
 <script src="assets/js/main.js"></script>
-<script src="assets/js/genu-model.js"></script>
+<script src="assets/js/genu-model.js?v=20261213b"></script>
 <script src="assets/js/genu-3d.js"></script>
 <script src="assets/js/hero-3d.js"></script>
 

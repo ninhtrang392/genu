@@ -16,6 +16,7 @@
    - Trang chủ: logo trỏ về #top (cuộn lên đầu trang); trang khác: logo về index.html.
    - Hành vi: mở/đóng menu trên màn hình hẹp (nút ☰, bấm link, phím Esc, bấm ra ngoài)
      và đổ bóng header khi cuộn (.is-scrolled).
+   - Thêm nút "Lên đầu trang" (.back-top) ở góc phải dưới, hiện khi cuộn xuống.
    - Cần các symbol #bot-mini và #i-menu trong SVG sprite của trang; thiếu thì script tự thêm.
    ========================================================================== */
 (function () {
@@ -117,6 +118,29 @@
     }
   }
 
+  /* Nút "Lên đầu trang": góc phải dưới, hiện khi đã cuộn xuống quá BACK_TOP_AFTER px, bấm thì cuộn về đầu trang.
+     Gắn vào cuối <body> khi trang đọc xong (để nằm cuối thứ tự phím Tab). Kiểu dáng: .back-top trong style.css */
+  var BACK_TOP_AFTER = 600;
+  function backToTop() {
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'back-top';
+    btn.setAttribute('aria-label', 'Lên đầu trang');
+    btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19V5M5 12l7-7 7 7"/></svg>';
+    document.body.appendChild(btn);
+
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    btn.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+      // Đưa focus về đầu trang (logo) để người dùng bàn phím tiếp tục từ trên cùng
+      var logo = document.querySelector('.site-header .logo');
+      if (logo) logo.focus({ preventScroll: true });
+    });
+    var onScroll = function () { btn.classList.toggle('is-visible', window.scrollY > BACK_TOP_AFTER); };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
+
   /* Dùng lại được ở nơi khác (vd. ui-kit.html): GenuHeader.html({...}), GenuHeader.bind(el) */
   window.GenuHeader = { MENU: MENU, CTA: CTA, html: html, bind: bind };
 
@@ -131,4 +155,7 @@
   var header = me.previousElementSibling;
   if (me.hasAttribute('data-static')) header.setAttribute('data-static', '');
   bind(header);
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', backToTop);
+  else backToTop();
 })();

@@ -71,25 +71,33 @@
       tex.needsUpdate = true;
     }
     draw(1);
-    return { tex, draw };
+    return { tex, draw, canvas: cv, ctx: fx };
   }
 
   /**
    * Tạo một Genu mới.
-   * @returns Promise<{ object, colorMat, joints, setJoint(name, deg), setEyes(open 0..1) }>
+   * @param opts.colors  (tuỳ chọn) màu riêng cho từng chi tiết theo mã GEN, vd. { 'GEN-HD-06-L': '#FF7A1A' };
+   *                     chi tiết trong COLOR_PARTS mà không có ở đây thì dùng màu hex chung, còn lại giữ màu gốc.
+   * @returns Promise<{ object, colorMat, joints, setJoint(name, deg), setEyes(open 0..1), face }>
    *   object: Group gốc (đơn vị mét, đáy đế ở y = 0) — scale/đặt vị trí Group này tuỳ ý.
+   *   face: { canvas 512×288, ctx, tex } — tự vẽ lên màn hình rồi đặt tex.needsUpdate = true.
    */
-  function create(THREE, GLTFLoader, hex) {
+  function create(THREE, GLTFLoader, hex, opts = {}) {
     return load(GLTFLoader).then((gltf) => {
       const model = gltf.scene.clone(true);
-      const colorMat = new THREE.MeshPhysicalMaterial({
-        color: hex || '#4FB3FF', roughness: 0.38, metalness: 0, clearcoat: 0.7, clearcoatRoughness: 0.3,
+      const makeMat = (c) => new THREE.MeshPhysicalMaterial({
+        color: c, roughness: 0.38, metalness: 0, clearcoat: 0.7, clearcoatRoughness: 0.3,
       });
+      const colorMat = makeMat(hex || '#4FB3FF');
+      const partMats = {};
+      const partColors = opts.colors || {};
       model.traverse((o) => {
         if (!o.isMesh) return;
         o.castShadow = true;
         o.receiveShadow = true;
-        if (COLOR_PARTS.includes(o.name)) o.material = colorMat;
+        const c = partColors[o.name];
+        if (c) o.material = partMats[c] = partMats[c] || makeMat(c);
+        else if (COLOR_PARTS.includes(o.name)) o.material = colorMat;
       });
 
       const object = new THREE.Group();
@@ -126,7 +134,7 @@
         joints.head.node.attach(plane);
       }
 
-      return { object, colorMat, joints, setJoint, setEyes: face.draw };
+      return { object, colorMat, joints, setJoint, setEyes: face.draw, face: { canvas: face.canvas, ctx: face.ctx, tex: face.tex } };
     });
   }
 

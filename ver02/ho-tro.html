@@ -9,10 +9,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap&subset=vietnamese" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/style.css?v=20261213f" />
   <!-- Dùng chung giao diện tối giản của trang chủ (màu, font, nút, header, FAQ, phiếu, footer) -->
   <link rel="stylesheet" href="assets/css/home.css" />
-  <link rel="stylesheet" href="assets/css/support.css" />
+  <link rel="stylesheet" href="assets/css/support.css?v=20261213j" />
   <script>
     // Ẩn nội dung intro cho tới khi GSAP chạy; nếu GSAP không tải được thì hiện lại.
     document.documentElement.classList.add('js');
@@ -55,13 +55,13 @@
 
 <!-- ================= HEADER ================= -->
 <!-- Header + menu dùng chung: sửa ở assets/js/site-header.js (tự đánh dấu trang đang mở) -->
-<script src="assets/js/site-header.js"></script>
+<script src="assets/js/site-header.js?v=20261213f"></script>
 
 <main id="main">
 
 <!-- ================= 1. MỞ ĐẦU + DẢI CHỦ ĐỀ (kiểu "Showreel" của GSAP Showcase) =================
      Tiêu đề lớn bên trái, lời dẫn bên phải; bên dưới là 4 thẻ chủ đề lớn, bấm vào để tới mục tương ứng.
-     ẢNH: tạm dùng ảnh robot Genu. Khi có ảnh thật, chỉ cần đổi src/alt của <img> trong .reel-art. -->
+     ẢNH: Emages/Hỗ trợ và pháp lý/ (16:10, khung thẻ cũng 16:10 nên hiện trọn ảnh). Đổi ảnh: sửa src/alt của <img> trong .reel-art. -->
 <section class="hero sp-hero" id="top" aria-labelledby="hero-title">
   <nav class="container breadcrumb" aria-label="Đường dẫn trang">
     <ol>
@@ -75,7 +75,6 @@
       <h1 class="hero-title" id="hero-title" data-intro>Hỗ trợ <span class="hl">và pháp lý</span></h1>
       <div class="sp-hero-side" data-intro>
         <p class="hero-lead">Câu hỏi thường gặp, bảo hành, an toàn cho trẻ và cách liên hệ với chúng tôi.</p>
-        <div class="hero-actions"><a class="btn" href="#lien-he">Gửi câu hỏi cho Genu <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
       </div>
     </div>
 
@@ -83,9 +82,8 @@
       <li>
         <a class="reel-card" href="#cau-hoi" style="--tone:#DCE6FF">
           <span class="reel-media">
-            <span class="reel-art"><img src="assets/img/genu-xanh.png" alt="" width="1280" height="1344" /></span>
+            <span class="reel-art"><img src="Emages/H%E1%BB%97%20tr%E1%BB%A3%20v%C3%A0%20ph%C3%A1p%20l%C3%BD/Cauhoithuonggap_image.webp" alt="" width="1586" height="992" /></span>
             <span class="reel-tag">Hỏi đáp</span>
-            <span class="reel-go" aria-hidden="true"><svg class="ic"><use href="#i-arrow"/></svg></span>
           </span>
           <span class="reel-meta"><span class="reel-title">Câu hỏi thường gặp</span><span class="reel-num">01</span></span>
           <span class="reel-sub">6 câu hỏi bố mẹ hay hỏi</span>
@@ -94,9 +92,8 @@
       <li>
         <a class="reel-card" href="#an-toan" style="--tone:#E9EFFF">
           <span class="reel-media">
-            <span class="reel-art"><img src="assets/img/genu-hong.png" alt="" width="1260" height="1322" /></span>
+            <span class="reel-art"><img src="Emages/H%E1%BB%97%20tr%E1%BB%A3%20v%C3%A0%20ph%C3%A1p%20l%C3%BD/Antoanvaquyenriengtu_image.webp" alt="" width="1585" height="992" /></span>
             <span class="reel-tag">Quyền riêng tư</span>
-            <span class="reel-go" aria-hidden="true"><svg class="ic"><use href="#i-arrow"/></svg></span>
           </span>
           <span class="reel-meta"><span class="reel-title">An toàn và quyền riêng tư</span><span class="reel-num">02</span></span>
           <span class="reel-sub">3 điều Genu cam kết</span>
@@ -105,9 +102,8 @@
       <li>
         <a class="reel-card" href="#bao-hanh" style="--tone:#CFDDFF">
           <span class="reel-media">
-            <span class="reel-art"><img src="assets/img/genu-xanh.png" alt="" width="1280" height="1344" /></span>
+            <span class="reel-art"><img src="Emages/H%E1%BB%97%20tr%E1%BB%A3%20v%C3%A0%20ph%C3%A1p%20l%C3%BD/Baohanhvadoitra_image.webp" alt="" width="1586" height="992" /></span>
             <span class="reel-tag">Bảo hành</span>
-            <span class="reel-go" aria-hidden="true"><svg class="ic"><use href="#i-arrow"/></svg></span>
           </span>
           <span class="reel-meta"><span class="reel-title">Bảo hành và đổi trả</span><span class="reel-num">03</span></span>
           <span class="reel-sub">Thời gian, phạm vi, nơi sửa</span>
@@ -116,9 +112,8 @@
       <li>
         <a class="reel-card" href="#lien-he" style="--tone:#F1F4FA">
           <span class="reel-media">
-            <span class="reel-art"><img src="assets/img/genu-hong.png" alt="" width="1260" height="1322" /></span>
+            <span class="reel-art"><img src="Emages/H%E1%BB%97%20tr%E1%BB%A3%20v%C3%A0%20ph%C3%A1p%20l%C3%BD/Lienhevahotro_image.webp" alt="" width="1585" height="992" /></span>
             <span class="reel-tag">Liên hệ</span>
-            <span class="reel-go" aria-hidden="true"><svg class="ic"><use href="#i-arrow"/></svg></span>
           </span>
           <span class="reel-meta"><span class="reel-title">Liên hệ hỗ trợ</span><span class="reel-num">04</span></span>
           <span class="reel-sub">Để lại câu hỏi, Genu gọi lại</span>
@@ -400,6 +395,6 @@
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
 <script src="assets/js/main.js"></script>
-<script src="assets/js/support.js"></script>
+<script src="assets/js/support.js?v=20261213i"></script>
 </body>
 </html>

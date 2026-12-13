@@ -898,3 +898,22 @@ button { font: inherit; color: inherit; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+/* ---------- Nút "Lên đầu trang" (site-header.js tự thêm vào mọi trang) ----------
+   Góc phải dưới; ẩn ở đầu trang, trượt lên khi đã cuộn xuống (.is-visible). */
+.back-top {
+  position: fixed; right: 24px; bottom: 24px; z-index: 55;
+  display: grid; place-items: center; width: 52px; height: 52px; padding: 0;
+  border: 0; border-radius: 50%; cursor: pointer;
+  background: var(--ink); color: #fff;
+  box-shadow: 0 14px 30px -12px rgba(10, 33, 96, .55);
+  opacity: 0; visibility: hidden; transform: translateY(16px) scale(.85);
+  transition: opacity .3s, visibility .3s, transform .35s var(--spring), background-color .2s;
+}
+.back-top.is-visible { opacity: 1; visibility: visible; transform: none; }
+.back-top:hover { background: var(--blue); transform: translateY(-3px); }
+.back-top:active { transform: translateY(0) scale(.94); }
+.back-top:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
+.back-top svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+@media (max-width: 560px) { .back-top { right: 16px; bottom: 16px; width: 46px; height: 46px; } }
+@media (prefers-reduced-motion: reduce) { .back-top { transition: opacity .2s, visibility .2s; transform: none; } }

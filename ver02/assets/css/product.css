@@ -1,7 +1,7 @@
 /* ==========================================================================
    GENU – Trang Sản phẩm (ver02)
    Dùng chung style.css (biến màu, nút, header, hero, mục AI, footer).
-   File này chỉ thêm phần riêng: hero facts, "Genu đang nghĩ gì", Giai đoạn 2, Thông số.
+   File này chỉ thêm phần riêng: hero facts, "Làm quen với người bạn Genu", Giai đoạn 2, Thông số.
    ========================================================================== */
 
 /* ---------- 1. HERO ---------- */
@@ -16,7 +16,7 @@
 .hero-facts .ic { width: 18px; height: 18px; color: var(--blue); }
 @media (max-width: 899px) { .hero-facts { justify-content: center; } }
 
-/* ---------- 2. GENU ĐANG NGHĨ GÌ ---------- */
+/* ---------- 2. LÀM QUEN VỚI NGƯỜI BẠN GENU ---------- */
 .think { --bg: var(--cream); }
 .think-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 72px; align-items: center; }
 .think-stage { display: flex; flex-direction: column; align-items: center; gap: 28px; }
@@ -45,20 +45,26 @@
 }
 .think-face { display: block; width: 100%; height: 100%; overflow: visible; }
 
-/* Bộ phận gương mặt: CSS quyết định bộ phận nào hiện theo trạng thái; GSAP chỉ thêm chuyển động */
-.tf-waves, .tf-happy, .tf-mouth, .tf-o, .tf-dots, .tf-hearts { opacity: 0; transition: opacity .25s; }
+/* Bộ phận gương mặt: CSS quyết định bộ phận nào hiện theo tính năng; GSAP chỉ thêm chuyển động */
+.tf-alarm, .tf-notes, .tf-weather, .tf-happy, .tf-o, .tf-worry, .tf-hearts, .tf-confetti { opacity: 0; transition: opacity .25s; }
 .tf-eye, .tf-smile { transition: opacity .25s; }
-.think-face[data-state="listen"] .tf-waves { opacity: 1; }
-.think-face[data-state="think"] .tf-o,
-.think-face[data-state="think"] .tf-dots { opacity: 1; }
-.think-face[data-state="think"] .tf-smile { opacity: 0; }
+/* Nhắc lịch: chuông rung, mắt mở to, miệng tròn "ồ" */
+.think-face[data-state="remind"] .tf-alarm,
+.think-face[data-state="remind"] .tf-o { opacity: 1; }
+.think-face[data-state="remind"] .tf-smile { opacity: 0; }
+/* Chúc mừng: mắt cười, tim và pháo giấy */
+.think-face[data-state="cheer"] .tf-happy,
+.think-face[data-state="cheer"] .tf-hearts,
+.think-face[data-state="cheer"] .tf-confetti { opacity: 1; }
+.think-face[data-state="cheer"] .tf-eye { opacity: 0; }
+/* Bật nhạc: nốt nhạc bay, lắc lư theo nhạc */
+.think-face[data-state="music"] .tf-notes { opacity: 1; }
+/* Cảnh báo thời tiết: mây mưa có sấm, mắt nhìn lên, miệng lo lắng */
+.think-face[data-state="weather"] .tf-weather,
+.think-face[data-state="weather"] .tf-worry { opacity: 1; }
+.think-face[data-state="weather"] .tf-smile { opacity: 0; }
 /* Tư thế tĩnh khi không có chuyển động (giảm chuyển động / không tải được GSAP) */
-.think-face.is-static[data-state="think"] .tf-eyes { transform: translate(12px, -14px); }
-.think-face[data-state="talk"] .tf-mouth { opacity: 1; }
-.think-face[data-state="talk"] .tf-smile { opacity: 0; }
-.think-face[data-state="happy"] .tf-happy,
-.think-face[data-state="happy"] .tf-hearts { opacity: 1; }
-.think-face[data-state="happy"] .tf-eye { opacity: 0; }
+.think-face.is-static[data-state="weather"] .tf-eyes { transform: translate(12px, -12px); }
 
 .think-label {
   display: inline-flex; align-items: center; gap: 10px;
@@ -226,7 +232,7 @@
 /* ---------- 1. Hero ---------- */
 .hero-facts li { background: #fff; border: 0; box-shadow: none; font-weight: 500; font-size: 14px; }
 
-/* ---------- 2. Genu đang nghĩ gì ---------- */
+/* ---------- 2. Làm quen với người bạn Genu ---------- */
 .think { --bg: #fff; }
 .think-device::after { background: var(--bot, #4FB3FF); box-shadow: 0 0 0 5px #fff, 0 0 24px rgba(79, 179, 255, .6); }
 .think-label { border: 0; box-shadow: var(--sh); font: 600 16px/1.2 var(--font-h); }
@@ -239,6 +245,61 @@
 .think-state[style*="--mint"].is-active .think-ic { background: var(--c); color: #fff; }
 .think-text b { font: 700 18px/1.3 var(--font-h); letter-spacing: -.02em; }
 .think-text small { font-size: 15px; }
+
+/* Sân khấu: nền chấm bi + vệt sóng trắng, tông màu đổi theo tính năng.
+   Genu 3D (canvas) đứng bên trái, đồ vật bay (SVG) bên phải. */
+.think-stage { position: relative; width: 100%; gap: 0; }
+/* Nhãn trạng thái: chip ở góc trên trái khung (không chiếm chỗ bên dưới) → danh sách thẻ căn giữa đúng theo khung */
+.think-stage .think-label { position: absolute; z-index: 3; top: 18px; left: 18px; padding: 8px 16px; font-size: 15px; }
+.think-scene {
+  --scene: #CFE3FF;
+  position: relative; width: 100%; aspect-ratio: 5 / 4; overflow: hidden;
+  border-radius: 32px; isolation: isolate;
+  background-color: var(--scene);
+  background-image:
+    radial-gradient(circle at 30% 30%, rgba(255, 255, 255, .55), rgba(255, 255, 255, 0) 55%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 500 400' preserveAspectRatio='none'%3E%3Cpath d='M0 120 C120 90 180 200 300 230 S470 260 500 230' fill='none' stroke='white' stroke-opacity='.55' stroke-width='2'/%3E%3Cpath d='M0 330 C140 300 260 360 360 330 S470 270 500 290' fill='none' stroke='white' stroke-opacity='.45' stroke-width='2'/%3E%3C/svg%3E"),
+    radial-gradient(rgba(37, 87, 240, .14) 1.6px, transparent 2px);
+  background-size: 100% 100%, 100% 100%, 22px 22px;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .6), 0 24px 48px -26px rgba(37, 87, 240, .35);
+  transition: background-color .6s ease;
+}
+.think-scene[data-state="remind"] { --scene: #CFE3FF; }
+.think-scene[data-state="cheer"] { --scene: #FFDDEB; }
+.think-scene[data-state="music"] { --scene: #E2DCFF; }
+.think-scene[data-state="weather"] { --scene: #FFEFC7; }
+
+.think-canvas { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity .5s; }
+.think-scene.is-3d .think-canvas { opacity: 1; }
+
+/* Đầu Genu SVG: chỉ hiện khi không tải được Genu 3D (think-3d.js thêm .is-fallback).
+   Trong lúc đang tải thì ẩn đi và hiện vòng tải, để không thấy bản cũ nháy lên mỗi lần tải lại trang. */
+.think-scene .think-device { position: absolute; z-index: 1; left: 5%; top: 50%; width: 50%; max-width: none; transform: translateY(-50%); display: none; }
+.think-scene.is-fallback .think-device { display: block; }
+.think-scene::after {
+  content: ""; position: absolute; z-index: 1; left: 30%; top: 50%; width: 44px; height: 44px; margin: -22px 0 0 -22px;
+  border-radius: 50%; border: 4px solid rgba(37, 87, 240, .18); border-top-color: var(--blue, #2557F0);
+  animation: thinkSpin .9s linear infinite;
+}
+.think-scene.is-3d::after, .think-scene.is-fallback::after { display: none; }
+@keyframes thinkSpin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .think-scene::after { animation-duration: 2.4s; } }
+.think-scene .think-ear { width: 7%; height: 32%; margin-top: -16%; }
+.think-scene .think-ear.left { left: -4%; } .think-scene .think-ear.right { right: -4%; }
+.think-scene .think-screen { border-width: 12px; border-radius: 40px; }
+.think-scene.is-3d .think-device { display: none; }
+
+.think-props { position: absolute; z-index: 2; right: 4%; top: 15%; width: 37%; height: auto; overflow: visible; pointer-events: none; }
+.tp-set { opacity: 0; visibility: hidden; transition: opacity .3s, visibility .3s; }
+.think.is-autoplay .tp-set { transition: none; } /* GSAP lo phần hiện/ẩn */
+.think-scene[data-state="remind"] .tp-remind,
+.think-scene[data-state="cheer"] .tp-cheer,
+.think-scene[data-state="music"] .tp-music,
+.think-scene[data-state="weather"] .tp-weather { opacity: 1; visibility: visible; }
+@media (max-width: 899px) {
+  .think-scene { border-radius: 24px; }
+  .think-scene .think-screen { border-width: 8px; border-radius: 26px; }
+}
 
 /* ---------- 3. Genu hoạt động như thế nào: dùng mục .ai của home.css ---------- */
 

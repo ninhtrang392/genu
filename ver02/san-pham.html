@@ -9,10 +9,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap&subset=vietnamese" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/style.css?v=20261213f" />
   <!-- Dùng chung giao diện tối giản của trang chủ (màu, font, nút, header, hero, mục AI, footer) -->
   <link rel="stylesheet" href="assets/css/home.css" />
-  <link rel="stylesheet" href="assets/css/product.css" />
+  <link rel="stylesheet" href="assets/css/product.css?v=20261213d" />
   <script>
     // Ẩn nội dung intro cho tới khi GSAP chạy; nếu GSAP không tải được thì hiện lại.
     document.documentElement.classList.add('js');
@@ -68,6 +68,7 @@
     <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
     <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2"/></symbol>
     <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M12 20h.01"/><path d="M2 8.82a15 15 0 0 1 20 0"/><path d="M5 12.86a10 10 0 0 1 14 0"/><path d="M8.5 16.43a5 5 0 0 1 7 0"/></symbol>
+    <symbol id="i-cloud-rain" viewBox="0 0 24 24"><path d="M4 14.9A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.24"/><path d="M16 14v6M8 14v6M12 16v6"/></symbol>
     <symbol id="i-palette" viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.93 0 1.65-.75 1.65-1.69 0-.44-.18-.84-.44-1.13-.29-.29-.44-.65-.44-1.13a1.64 1.64 0 0 1 1.67-1.67h2c3.05 0 5.56-2.5 5.56-5.55C21.97 6.01 17.46 2 12 2z"/></symbol>
   </defs>
 </svg>
@@ -76,7 +77,7 @@
 
 <!-- ================= HEADER ================= -->
 <!-- Header + menu dùng chung: sửa ở assets/js/site-header.js (tự đánh dấu trang đang mở) -->
-<script src="assets/js/site-header.js"></script>
+<script src="assets/js/site-header.js?v=20261213f"></script>
 
 <main id="main">
 
@@ -163,29 +164,58 @@
   </div>
 </section>
 
-<!-- ================= 2. GENU ĐANG NGHĨ GÌ ================= -->
-<!-- Gương mặt Genu (SVG) đổi biểu cảm theo 4 trạng thái. Tự chuyển trạng thái mỗi 4,2 giây (product.js),
-     dừng khi rê chuột/focus hoặc khi section khuất màn hình; bấm vào thẻ để xem trạng thái đó. -->
-<section class="sec think" id="genu-nghi-gi" aria-labelledby="think-title">
+<!-- ================= 2. LÀM QUEN VỚI NGƯỜI BẠN GENU ================= -->
+<!-- Gương mặt Genu (SVG) đổi biểu cảm theo 4 tính năng: Nhắc lịch, Chúc mừng, Bật nhạc, Cảnh báo thời tiết.
+     Tự chuyển mỗi 4,2 giây (product.js), dừng khi rê chuột/focus hoặc khi section khuất màn hình; bấm vào thẻ để xem tính năng đó. -->
+<section class="sec think" id="lam-quen-genu" aria-labelledby="think-title">
   <div class="container">
     <header class="sec-head" data-reveal>
-      <h2 class="sec-title" id="think-title" data-split>Genu <span class="hl">đang nghĩ gì?</span></h2>
-      <p class="sec-lead">Nhìn gương mặt Genu là con biết bạn mình đang làm gì: chăm chú lắng nghe, suy nghĩ, trả lời hay đang vui cùng con.</p>
+      <h2 class="sec-title" id="think-title" data-split>Làm quen với <span class="hl">người bạn Genu</span></h2>
+      <p class="sec-lead">Không chỉ trò chuyện, Genu còn ở bên con mỗi ngày: nhắc lịch, chúc mừng, bật nhạc và dặn dò khi thời tiết thay đổi.</p>
     </header>
 
     <div class="think-grid">
       <div class="think-stage" data-reveal>
+        <!-- Sân khấu: Genu 3D (think-3d.js) + đồ vật bay theo tính năng (product.js).
+             Khi chưa/không tải được 3D, hiện đầu Genu vẽ bằng SVG (.think-device) thay thế. -->
+        <div class="think-scene" data-state="remind">
+        <canvas class="think-canvas" aria-hidden="true"></canvas>
         <div class="think-device">
           <span class="think-ear left" aria-hidden="true"></span>
           <span class="think-ear right" aria-hidden="true"></span>
           <div class="think-screen">
-            <svg class="think-face" data-state="listen" viewBox="0 0 400 240" role="img" aria-labelledby="think-face-label">
+            <svg class="think-face" data-state="remind" viewBox="0 0 400 240" role="img" aria-labelledby="think-face-label">
               <title id="think-face-label">Gương mặt Genu</title>
-              <g class="tf-waves" fill="none" stroke="#7CF3FF" stroke-width="7" stroke-linecap="round">
-                <path class="tf-wave" d="M64 92 Q48 120 64 148"/>
-                <path class="tf-wave" d="M42 72 Q16 120 42 168"/>
-                <path class="tf-wave" d="M336 92 Q352 120 336 148"/>
-                <path class="tf-wave" d="M358 72 Q384 120 358 168"/>
+              <!-- Nhắc lịch: chuông báo -->
+              <g class="tf-alarm">
+                <g fill="none" stroke="#FFD25A" stroke-width="6" stroke-linecap="round">
+                  <path class="tf-ring" d="M290 32 Q282 50 290 68"/>
+                  <path class="tf-ring" d="M370 32 Q378 50 370 68"/>
+                </g>
+                <g class="tf-bell" fill="#FFD25A">
+                  <circle cx="330" cy="20" r="5"/>
+                  <path d="M330 24 C318 24 310 33 310 46 V60 L303 69 H357 L350 60 V46 C350 33 342 24 330 24 Z"/>
+                  <circle cx="330" cy="76" r="7"/>
+                </g>
+              </g>
+              <!-- Bật nhạc: nốt nhạc -->
+              <g class="tf-notes">
+                <g class="tf-note" fill="#FFD25A"><path d="M70 98 V58 L98 52 V92" fill="none" stroke="#FFD25A" stroke-width="6" stroke-linejoin="round"/><ellipse cx="62" cy="98" rx="10" ry="8"/><ellipse cx="90" cy="92" rx="10" ry="8"/></g>
+                <g class="tf-note" fill="#FF7EB6"><path d="M331 104 V62 Q348 68 346 88" fill="none" stroke="#FF7EB6" stroke-width="6" stroke-linecap="round"/><ellipse cx="322" cy="104" rx="10" ry="8"/></g>
+                <g class="tf-note" fill="#7CF3FF"><path d="M116 40 V10 Q130 16 128 32" fill="none" stroke="#7CF3FF" stroke-width="5" stroke-linecap="round"/><ellipse cx="108" cy="40" rx="9" ry="7"/></g>
+              </g>
+              <!-- Cảnh báo thời tiết: mây, sấm, mưa -->
+              <g class="tf-weather">
+                <g class="tf-cloud" fill="#E6F0FF">
+                  <circle cx="316" cy="52" r="14"/><circle cx="338" cy="40" r="20"/><circle cx="360" cy="54" r="12"/>
+                  <rect x="302" y="52" width="70" height="16" rx="8"/>
+                </g>
+                <polygon class="tf-bolt" points="341,72 331,90 339,90 334,106 350,84 342,84 348,72" fill="#FFD25A"/>
+                <g fill="none" stroke="#7CF3FF" stroke-width="6" stroke-linecap="round">
+                  <path class="tf-drop" d="M316 80 l-3 10"/>
+                  <path class="tf-drop" d="M362 80 l-3 10"/>
+                  <path class="tf-drop" d="M324 98 l-3 10"/>
+                </g>
               </g>
               <g class="tf-eyes">
                 <g class="tf-eye"><ellipse cx="146" cy="108" rx="26" ry="34" fill="#7CF3FF"/><circle cx="155" cy="94" r="8" fill="#fff"/></g>
@@ -198,41 +228,190 @@
               <ellipse class="tf-cheek" cx="104" cy="158" rx="20" ry="11" fill="#FF7EB6" opacity=".8"/>
               <ellipse class="tf-cheek" cx="296" cy="158" rx="20" ry="11" fill="#FF7EB6" opacity=".8"/>
               <path class="tf-smile" d="M176 170 Q200 190 224 170" fill="none" stroke="#7CF3FF" stroke-width="9" stroke-linecap="round"/>
-              <ellipse class="tf-mouth" cx="200" cy="176" rx="22" ry="14" fill="#7CF3FF"/>
-              <circle class="tf-o" cx="212" cy="176" r="9" fill="none" stroke="#7CF3FF" stroke-width="6"/>
-              <g class="tf-dots" fill="#fff">
-                <circle cx="300" cy="44" r="7"/><circle cx="324" cy="44" r="7"/><circle cx="348" cy="44" r="7"/>
-              </g>
+              <circle class="tf-o" cx="200" cy="176" r="10" fill="none" stroke="#7CF3FF" stroke-width="6"/>
+              <path class="tf-worry" d="M174 180 Q187 170 200 180 Q213 190 226 180" fill="none" stroke="#7CF3FF" stroke-width="8" stroke-linecap="round"/>
+              <!-- Chúc mừng: tim và pháo giấy -->
               <g class="tf-hearts" fill="#FF7EB6">
                 <path class="tf-heart" d="M60 70 C50 62 46 55 49 50 C52 45 58 46 60 51 C62 46 68 45 71 50 C74 55 70 62 60 70Z"/>
                 <path class="tf-heart" d="M344 60 C336 54 333 48 335 44 C338 40 343 41 344 45 C346 41 351 40 353 44 C356 48 352 54 344 60Z"/>
                 <path class="tf-heart" d="M330 190 C322 184 319 178 321 174 C324 170 329 171 330 175 C332 171 337 170 339 174 C342 178 338 184 330 190Z"/>
               </g>
+              <g class="tf-confetti">
+                <rect class="tf-bit" x="92" y="34" width="10" height="16" rx="3" fill="#FFD25A"/>
+                <circle class="tf-bit" cx="132" cy="26" r="6" fill="#7CF3FF"/>
+                <rect class="tf-bit" x="192" y="20" width="16" height="10" rx="3" fill="#FF7EB6"/>
+                <circle class="tf-bit" cx="270" cy="28" r="6" fill="#FFD25A"/>
+                <rect class="tf-bit" x="300" y="72" width="10" height="16" rx="3" fill="#8BF5B5"/>
+                <circle class="tf-bit" cx="40" cy="120" r="6" fill="#FF7EB6"/>
+                <rect class="tf-bit" x="356" y="108" width="16" height="10" rx="3" fill="#7CF3FF"/>
+                <circle class="tf-bit" cx="372" cy="150" r="5" fill="#FFD25A"/>
+                <rect class="tf-bit" x="30" y="178" width="10" height="14" rx="3" fill="#8BF5B5"/>
+              </g>
             </svg>
           </div>
         </div>
-        <p class="think-label" aria-live="polite"><span class="think-label-dot" aria-hidden="true"></span><span class="think-label-text">Đang nghe…</span></p>
+
+        <!-- Đồ vật bay bên cạnh Genu, mỗi nhóm ứng với một tính năng -->
+        <svg class="think-props" viewBox="0 0 400 480" aria-hidden="true">
+          <defs>
+            <filter id="tp-shadow" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#1B3A8A" flood-opacity=".22"/></filter>
+            <linearGradient id="tp-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6E9BFF"/><stop offset="1" stop-color="#3D6BEA"/></linearGradient>
+            <linearGradient id="tp-paper" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E4E9FA"/></linearGradient>
+            <linearGradient id="tp-yellow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFDD6E"/><stop offset="1" stop-color="#FFB21E"/></linearGradient>
+            <linearGradient id="tp-pink" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF9DC9"/><stop offset="1" stop-color="#FF5C9E"/></linearGradient>
+            <linearGradient id="tp-purple" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#93A6FF"/><stop offset="1" stop-color="#5560E6"/></linearGradient>
+            <linearGradient id="tp-cloud" gradientUnits="userSpaceOnUse" x1="0" y1="150" x2="0" y2="290"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#DCE5F7"/></linearGradient>
+            <radialGradient id="tp-sun" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#FFEC9A"/><stop offset="1" stop-color="#FFB21E"/></radialGradient>
+          </defs>
+
+          <!-- Nhắc lịch: tia sáng, tờ lịch, đồng hồ báo thức -->
+          <g class="tp-set tp-remind">
+            <g class="tp-sparks" fill="none" stroke="#FFC93C" stroke-width="14" stroke-linecap="round">
+              <path d="M118 34 L128 78"/><path d="M58 64 L92 96"/><path d="M36 128 L80 130"/>
+            </g>
+            <g class="tp-cal" filter="url(#tp-shadow)">
+              <g transform="rotate(-6 220 240)">
+                <rect x="100" y="130" width="240" height="210" rx="30" fill="url(#tp-paper)"/>
+                <path d="M100 160 a30 30 0 0 1 30 -30 h180 a30 30 0 0 1 30 30 v26 h-240 Z" fill="url(#tp-blue)"/>
+                <rect x="158" y="104" width="22" height="52" rx="11" fill="#EEF2FB" stroke="#B4C1E8" stroke-width="5"/>
+                <rect x="260" y="104" width="22" height="52" rx="11" fill="#EEF2FB" stroke="#B4C1E8" stroke-width="5"/>
+                <g fill="#C9D2FB">
+                  <rect x="122" y="210" width="40" height="30" rx="8"/><rect x="174" y="210" width="40" height="30" rx="8"/><rect x="226" y="210" width="40" height="30" rx="8"/><rect x="278" y="210" width="40" height="30" rx="8"/>
+                  <rect x="122" y="252" width="40" height="30" rx="8"/><rect x="174" y="252" width="40" height="30" rx="8"/><rect x="278" y="252" width="40" height="30" rx="8"/>
+                  <rect x="122" y="294" width="40" height="30" rx="8"/><rect x="174" y="294" width="40" height="30" rx="8"/><rect x="226" y="294" width="40" height="30" rx="8"/>
+                </g>
+                <g class="tp-check">
+                  <rect x="226" y="252" width="40" height="30" rx="8" fill="url(#tp-yellow)"/>
+                  <path d="M236 267 l8 7 l13 -14" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                </g>
+              </g>
+            </g>
+            <g class="tp-clock" filter="url(#tp-shadow)">
+              <circle cx="258" cy="318" r="24" fill="url(#tp-yellow)"/>
+              <circle cx="350" cy="318" r="24" fill="url(#tp-yellow)"/>
+              <path d="M266 420 l-14 18 M342 420 l14 18" stroke="#3D6BEA" stroke-width="10" stroke-linecap="round"/>
+              <circle cx="304" cy="372" r="60" fill="url(#tp-blue)"/>
+              <circle cx="304" cy="372" r="46" fill="#fff"/>
+              <g fill="#B4C1E8"><circle cx="304" cy="334" r="3.5"/><circle cx="342" cy="372" r="3.5"/><circle cx="304" cy="410" r="3.5"/><circle cx="266" cy="372" r="3.5"/></g>
+              <path class="tp-hour" d="M304 372 V346" stroke="#FF9F1C" stroke-width="8" stroke-linecap="round"/>
+              <path class="tp-min" d="M304 372 L328 384" stroke="#FF9F1C" stroke-width="7" stroke-linecap="round"/>
+              <circle cx="304" cy="372" r="7" fill="#FF9F1C"/>
+            </g>
+          </g>
+
+          <!-- Chúc mừng: hộp quà bật nắp, ngôi sao, pháo giấy -->
+          <g class="tp-set tp-cheer">
+            <g class="tp-sparks" fill="none" stroke="#FFC93C" stroke-width="14" stroke-linecap="round">
+              <path d="M118 194 L128 238"/><path d="M58 224 L92 256"/><path d="M36 288 L80 290"/>
+            </g>
+            <g class="tp-bits">
+              <rect class="tp-bit" x="150" y="60" width="14" height="22" rx="4" fill="#FF7EB6"/>
+              <circle class="tp-bit" cx="250" cy="50" r="9" fill="#7CF3FF"/>
+              <rect class="tp-bit" x="300" y="96" width="22" height="14" rx="4" fill="#FFC93C"/>
+              <circle class="tp-bit" cx="96" cy="150" r="8" fill="#8BF5C8"/>
+              <rect class="tp-bit" x="350" y="200" width="14" height="22" rx="4" fill="#8FA2FF"/>
+              <circle class="tp-bit" cx="206" cy="120" r="7" fill="#FFC93C"/>
+              <rect class="tp-bit" x="356" y="290" width="20" height="13" rx="4" fill="#FF7EB6"/>
+              <circle class="tp-bit" cx="370" cy="130" r="8" fill="#FF7EB6"/>
+            </g>
+            <g fill="url(#tp-yellow)" stroke="#FFC23C" stroke-width="6" stroke-linejoin="round">
+              <polygon class="tp-star" points="122,86 128.5,103.1 146.7,104 132.5,115.4 137.3,133 122,123 106.7,133 111.5,115.4 97.3,104 115.5,103.1"/>
+              <polygon class="tp-star" points="318,124 324.5,141.1 342.7,142 328.5,153.4 333.3,171 318,161 302.7,171 307.5,153.4 293.3,142 311.5,141.1"/>
+            </g>
+            <g class="tp-gift" filter="url(#tp-shadow)">
+              <g class="tp-gift-box">
+                <rect x="130" y="270" width="180" height="150" rx="18" fill="url(#tp-pink)"/>
+                <rect x="207" y="270" width="26" height="150" fill="url(#tp-yellow)"/>
+                <rect x="130" y="270" width="180" height="14" fill="#E0458A" opacity=".35"/>
+              </g>
+              <g class="tp-gift-lid">
+                <path d="M220 230 C196 192 156 198 166 222 C172 236 204 234 220 230Z" fill="url(#tp-yellow)"/>
+                <path d="M220 230 C244 192 284 198 274 222 C268 236 236 234 220 230Z" fill="url(#tp-yellow)"/>
+                <rect x="116" y="228" width="208" height="48" rx="14" fill="#FF6FA8"/>
+                <rect x="207" y="228" width="26" height="48" fill="url(#tp-yellow)"/>
+                <circle cx="220" cy="226" r="11" fill="#FFB21E"/>
+              </g>
+            </g>
+          </g>
+
+          <!-- Bật nhạc: nốt nhạc lớn lắc lư, nốt nhỏ bay lên, sóng âm -->
+          <g class="tp-set tp-music">
+            <g fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round">
+              <path class="tp-wave" d="M60 300 Q42 330 60 360"/>
+              <path class="tp-wave" d="M36 282 Q6 330 36 378"/>
+            </g>
+            <g class="tp-bignote" filter="url(#tp-shadow)">
+              <!-- Cỡ nốt nhạc lớn: đổi số scale (thu/phóng quanh tâm nốt 223,252). Nhóm ngoài để GSAP tạo chuyển động -->
+              <g transform="translate(223 252) scale(.75) translate(-223 -252)">
+              <path d="M178 152 L326 120 V162 L178 194 Z" fill="url(#tp-purple)"/>
+              <rect x="170" y="160" width="16" height="190" rx="8" fill="url(#tp-purple)"/>
+              <rect x="310" y="128" width="16" height="190" rx="8" fill="url(#tp-purple)"/>
+              <ellipse cx="146" cy="352" rx="42" ry="32" transform="rotate(-20 146 352)" fill="url(#tp-purple)"/>
+              <ellipse cx="286" cy="320" rx="42" ry="32" transform="rotate(-20 286 320)" fill="url(#tp-purple)"/>
+              <ellipse cx="132" cy="340" rx="13" ry="7" transform="rotate(-20 132 340)" fill="#fff" opacity=".45"/>
+              <ellipse cx="272" cy="308" rx="13" ry="7" transform="rotate(-20 272 308)" fill="#fff" opacity=".45"/>
+              </g>
+            </g>
+            <g class="tp-note"><path d="M92 176 V122 Q112 128 110 150" fill="none" stroke="#FF7EB6" stroke-width="8" stroke-linecap="round"/><ellipse cx="80" cy="178" rx="15" ry="11" fill="#FF7EB6"/></g>
+            <g class="tp-note"><path d="M252 86 V40 Q270 46 268 66" fill="none" stroke="#FFC23C" stroke-width="8" stroke-linecap="round"/><ellipse cx="240" cy="88" rx="15" ry="11" fill="#FFC23C"/></g>
+            <g class="tp-note"><path d="M372 256 V206 Q390 212 388 232" fill="none" stroke="#3FD69B" stroke-width="8" stroke-linecap="round"/><ellipse cx="360" cy="258" rx="15" ry="11" fill="#3FD69B"/></g>
+          </g>
+
+          <!-- Cảnh báo thời tiết: biển báo, mặt trời sau mây, mưa rơi, chiếc ô -->
+          <g class="tp-set tp-weather">
+            <g class="tp-warn">
+              <path d="M70 58 L102 114 H38 Z" fill="url(#tp-yellow)" stroke="#FFC23C" stroke-width="10" stroke-linejoin="round"/>
+              <path d="M70 78 V96" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
+              <circle cx="70" cy="106" r="4" fill="#fff"/>
+            </g>
+            <g class="tp-sun">
+              <g class="tp-rays" stroke="#FFC93C" stroke-width="10" stroke-linecap="round">
+                <path d="M334 140 H354"/><path d="M315.3 185.3 L329.4 199.4"/><path d="M270 204 V224"/><path d="M224.7 185.3 L210.6 199.4"/>
+                <path d="M206 140 H186"/><path d="M224.7 94.7 L210.6 80.6"/><path d="M270 76 V56"/><path d="M315.3 94.7 L329.4 80.6"/>
+              </g>
+              <circle cx="270" cy="140" r="50" fill="url(#tp-sun)"/>
+            </g>
+            <g class="tp-cloud" fill="url(#tp-cloud)" filter="url(#tp-shadow)">
+              <circle cx="132" cy="238" r="40"/><circle cx="188" cy="204" r="56"/><circle cx="252" cy="230" r="44"/>
+              <rect x="96" y="230" width="196" height="54" rx="27"/>
+            </g>
+            <g fill="#5AA9FF">
+              <path class="tp-drop" d="M136 302 C143 313 147 319 147 324 A11 11 0 0 1 125 324 C125 319 129 313 136 302Z"/>
+              <path class="tp-drop" d="M190 324 C197 335 201 341 201 346 A11 11 0 0 1 179 346 C179 341 183 335 190 324Z"/>
+              <path class="tp-drop" d="M244 300 C251 311 255 317 255 322 A11 11 0 0 1 233 322 C233 317 237 311 244 300Z"/>
+              <path class="tp-drop" d="M160 370 C167 381 171 387 171 392 A11 11 0 0 1 149 392 C149 387 153 381 160 370Z"/>
+              <path class="tp-drop" d="M214 378 C221 389 225 395 225 400 A11 11 0 0 1 203 400 C203 395 207 389 214 378Z"/>
+            </g>
+            <g class="tp-umbrella" filter="url(#tp-shadow)">
+              <path d="M316 360 V420 q0 14 -14 14 q-12 0 -12 -12" fill="none" stroke="#5560E6" stroke-width="8" stroke-linecap="round"/>
+              <path d="M250 360 Q316 290 382 360 Q366 350 349 360 Q332 350 316 360 Q300 350 283 360 Q266 350 250 360Z" fill="url(#tp-pink)"/>
+              <circle cx="316" cy="318" r="6" fill="#5560E6"/>
+            </g>
+          </g>
+        </svg>
+        </div>
+        <p class="think-label" aria-live="polite"><span class="think-label-dot" aria-hidden="true"></span><span class="think-label-text">Đến giờ rồi nè!</span></p>
       </div>
 
-      <div class="think-states" role="tablist" aria-label="Trạng thái của Genu">
-        <button class="think-state is-active" type="button" role="tab" aria-selected="true" data-state="listen" data-label="Đang nghe…" style="--c:var(--sky)" data-pop>
-          <span class="think-ic"><svg class="ic" aria-hidden="true"><use href="#i-mic"/></svg></span>
-          <span class="think-text"><b>Đang nghe</b><small>Genu quay sang, chăm chú nghe con nói.</small></span>
+      <div class="think-states" role="tablist" aria-label="Tính năng của Genu">
+        <button class="think-state is-active" type="button" role="tab" aria-selected="true" data-state="remind" data-label="Đến giờ rồi nè!" style="--c:var(--sky)" data-pop>
+          <span class="think-ic"><svg class="ic" aria-hidden="true"><use href="#i-bell"/></svg></span>
+          <span class="think-text"><b>Nhắc lịch</b><small>Giờ uống sữa, giờ học bài hay giờ đi ngủ, Genu nhắc con đúng lúc.</small></span>
           <i class="think-progress" aria-hidden="true"></i>
         </button>
-        <button class="think-state" type="button" role="tab" aria-selected="false" data-state="think" data-label="Đang nghĩ…" style="--c:var(--sun)" data-pop>
+        <button class="think-state" type="button" role="tab" aria-selected="false" data-state="cheer" data-label="Chúc mừng con!" style="--c:var(--pink)" data-pop>
           <span class="think-ic"><svg class="ic" aria-hidden="true"><use href="#i-sparkles"/></svg></span>
-          <span class="think-text"><b>Đang nghĩ</b><small>Chờ Genu một chút nhé, Genu đang nghĩ.</small></span>
+          <span class="think-text"><b>Chúc mừng</b><small>Sinh nhật, ngày lễ hay khi con làm tốt, Genu luôn chúc mừng con.</small></span>
           <i class="think-progress" aria-hidden="true"></i>
         </button>
-        <button class="think-state" type="button" role="tab" aria-selected="false" data-state="talk" data-label="Đang nói…" style="--c:var(--pink)" data-pop>
-          <span class="think-ic"><svg class="ic" aria-hidden="true"><use href="#i-message"/></svg></span>
-          <span class="think-text"><b>Đang nói</b><small>Genu giải thích từng bước, rõ và chậm.</small></span>
+        <button class="think-state" type="button" role="tab" aria-selected="false" data-state="music" data-label="Cùng nghe nhạc nhé!" style="--c:var(--mint)" data-pop>
+          <span class="think-ic"><svg class="ic" aria-hidden="true"><use href="#i-music"/></svg></span>
+          <span class="think-text"><b>Bật nhạc</b><small>Con muốn nghe gì, Genu bật ngay: nhạc thiếu nhi, nhạc ru ngủ…</small></span>
           <i class="think-progress" aria-hidden="true"></i>
         </button>
-        <button class="think-state" type="button" role="tab" aria-selected="false" data-state="happy" data-label="Đang vui!" style="--c:var(--mint)" data-pop>
-          <span class="think-ic"><svg class="ic" aria-hidden="true"><use href="#i-smile"/></svg></span>
-          <span class="think-text"><b>Đang vui</b><small>Con làm đúng rồi, Genu mừng cùng con!</small></span>
+        <button class="think-state" type="button" role="tab" aria-selected="false" data-state="weather" data-label="Trời sắp mưa đó!" style="--c:var(--sun)" data-pop>
+          <span class="think-ic"><svg class="ic" aria-hidden="true"><use href="#i-cloud-rain"/></svg></span>
+          <span class="think-text"><b>Cảnh báo thời tiết</b><small>Trời sắp mưa hay nắng gắt, Genu dặn con mang ô, mặc thêm áo.</small></span>
           <i class="think-progress" aria-hidden="true"></i>
         </button>
       </div>
@@ -271,13 +450,11 @@
     </div>
 
     <div class="ai-copy">
-      <!-- ẢNH MINH HOẠ: khi có ảnh, thêm thẻ <img> vào trong .ai-media (ảnh tự phủ kín khung, tỉ lệ 16:10), ví dụ:
-           <img src="assets/img/ai-nghe.jpg" alt="Bé nói chuyện với Genu" loading="lazy" />
-           Ô "Ảnh minh hoạ" phía dưới sẽ bị ảnh che, có thể xoá đi hoặc để nguyên. -->
+      <!-- Ảnh minh hoạ 4 thẻ (16:10, tự phủ kín khung .ai-media): Emages/sản phẩm/ -->
       <ul class="ai-feats" role="list">
         <li class="ai-feat" data-pop style="--c:var(--sky)">
           <div class="ai-media">
-            <span class="ai-media-ph" aria-hidden="true"><svg class="ic"><use href="#i-mic"/></svg><span>Ảnh minh hoạ</span></span>
+            <img src="Emages/s%E1%BA%A3n%20ph%E1%BA%A9m/Genu_langnghe.webp" alt="Genu nghiêng đầu lắng nghe, sóng âm toả ra hai bên" width="1586" height="992" loading="lazy" />
           </div>
           <span class="ai-icon"><svg class="ic" aria-hidden="true"><use href="#i-mic"/></svg></span>
           <h3>Nghe</h3>
@@ -285,7 +462,7 @@
         </li>
         <li class="ai-feat" data-pop style="--c:var(--sun)">
           <div class="ai-media">
-            <span class="ai-media-ph" aria-hidden="true"><svg class="ic"><use href="#i-bulb"/></svg><span>Ảnh minh hoạ</span></span>
+            <img src="Emages/s%E1%BA%A3n%20ph%E1%BA%A9m/Genu_hieu_suynghi.webp" alt="Genu đang suy nghĩ, bên cạnh là bánh răng và bóng đèn ý tưởng" width="1585" height="992" loading="lazy" />
           </div>
           <span class="ai-icon"><svg class="ic" aria-hidden="true"><use href="#i-bulb"/></svg></span>
           <h3>Hiểu</h3>
@@ -293,7 +470,7 @@
         </li>
         <li class="ai-feat" data-pop style="--c:var(--pink)">
           <div class="ai-media">
-            <span class="ai-media-ph" aria-hidden="true"><svg class="ic"><use href="#i-message"/></svg><span>Ảnh minh hoạ</span></span>
+            <img src="Emages/s%E1%BA%A3n%20ph%E1%BA%A9m/Genu_noichuyen_traloi.webp" alt="Genu đang trả lời, bên cạnh là bong bóng lời thoại" width="1585" height="992" loading="lazy" />
           </div>
           <span class="ai-icon"><svg class="ic" aria-hidden="true"><use href="#i-message"/></svg></span>
           <h3>Nói</h3>
@@ -301,7 +478,7 @@
         </li>
         <li class="ai-feat" data-pop style="--c:var(--mint)">
           <div class="ai-media">
-            <span class="ai-media-ph" aria-hidden="true"><svg class="ic"><use href="#i-hand"/></svg><span>Ảnh minh hoạ</span></span>
+            <img src="Emages/s%E1%BA%A3n%20ph%E1%BA%A9m/Genu_cudong.webp" alt="Genu mắt cười, vẫy hai tay vui vẻ" width="1585" height="992" loading="lazy" />
           </div>
           <span class="ai-icon"><svg class="ic" aria-hidden="true"><use href="#i-hand"/></svg></span>
           <h3>Cử động</h3>
@@ -367,9 +544,9 @@
       <span class="stem-float s2" aria-hidden="true"><svg class="ic"><use href="#i-atom"/></svg></span>
       <span class="stem-float s3" aria-hidden="true"><svg class="ic"><use href="#i-flask"/></svg></span>
       <span class="stem-float s4" aria-hidden="true"><svg class="ic"><use href="#i-rocket"/></svg></span>
-      <!-- ẢNH MINH HOẠ: thêm <img src="assets/img/giai-doan-2.jpg" alt="Bé tự lắp mạch điện cùng Genu" loading="lazy" /> vào trong .phase-media -->
+      <!-- Ảnh minh hoạ (4:3, tự phủ kín khung .phase-media): Emages/sản phẩm/Genu_hocSTEMcungbe.webp -->
       <div class="phase-media">
-        <span class="phase-media-ph" aria-hidden="true"><svg class="ic"><use href="#i-cpu"/></svg><span>Ảnh minh hoạ</span></span>
+        <img src="Emages/s%E1%BA%A3n%20ph%E1%BA%A9m/Genu_hocSTEMcungbe.webp" alt="Bé lắp ráp cánh tay robot, Genu ngồi bên cạnh cùng học STEM" width="1448" height="1086" loading="lazy" />
       </div>
     </div>
   </div>
@@ -410,9 +587,10 @@
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
 <script src="assets/js/main.js"></script>
-<script src="assets/js/product.js"></script>
-<script src="assets/js/genu-model.js"></script>
+<script src="assets/js/product.js?v=20261213d"></script>
+<script src="assets/js/genu-model.js?v=20261213d"></script>
 <script src="assets/js/hero-3d.js"></script>
+<script src="assets/js/think-3d.js?v=20261213d"></script>
 
 <script type="importmap">
   { "imports": {
@@ -420,11 +598,12 @@
     "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
   } }
 </script>
-<!-- hero-3d.js là script thường, module này chỉ nạp Three.js (+ GLTFLoader) rồi truyền vào -->
+<!-- hero-3d.js, think-3d.js là script thường, module này chỉ nạp Three.js (+ GLTFLoader) rồi truyền vào -->
 <script type="module">
   import * as THREE from 'three';
   import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
   window.initHero3D && window.initHero3D(THREE, GLTFLoader);
+  window.initThink3D && window.initThink3D(THREE, GLTFLoader);
 </script>
 </body>
 </html>

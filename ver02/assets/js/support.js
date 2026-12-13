@@ -130,7 +130,7 @@
   if (!anim || !window.ScrollTrigger) return;
 
   /* ======================================================================
-     MỞ ĐẦU: thẻ chủ đề lộ dần từ dưới lên (kiểu showreel), ảnh thu nhỏ về đúng cỡ
+     MỞ ĐẦU: thẻ chủ đề lộ dần từ dưới lên (kiểu showreel), ảnh thu nhỏ về đúng cỡ rồi xoá transform để ảnh hiện trọn
      ====================================================================== */
   const reelCards = $$('.reel-card');
   if (reelCards.length) {
@@ -139,26 +139,11 @@
       .fromTo(media,
         { clipPath: 'inset(100% 0% 0% 0% round 28px)' },
         { clipPath: 'inset(0% 0% 0% 0% round 28px)', duration: 1.3, stagger: 0.1, clearProps: 'clipPath' })
-      .from(reelCards.map((c) => $('.reel-art img', c)), { scale: 1.35, yPercent: 12, duration: 1.6, stagger: 0.1 }, 0)
-      .from(reelCards.map((c) => $$('.reel-tag, .reel-go', c)).flat(), { scale: 0, autoAlpha: 0, duration: 0.6, stagger: 0.05, ease: 'back.out(2.2)', clearProps: 'transform' }, 0.6)
+      .from(reelCards.map((c) => $('.reel-art img', c)), { scale: 1.15, duration: 1.6, stagger: 0.1, clearProps: 'transform' }, 0)
+      .from(reelCards.map((c) => $$('.reel-tag', c)).flat(), { scale: 0, autoAlpha: 0, duration: 0.6, stagger: 0.05, ease: 'back.out(2.2)', clearProps: 'transform' }, 0.6)
       .from(reelCards.map((c) => $$('.reel-meta, .reel-sub', c)).flat(), { y: 16, autoAlpha: 0, duration: 0.7, stagger: 0.05, ease: 'power3.out' }, 0.45);
 
-    // Ảnh trong thẻ nghiêng nhẹ theo con trỏ
-    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-      reelCards.forEach((card) => {
-        const art = $('.reel-art', card);
-        const qx = gsap.quickTo(art, 'x', { duration: 0.6, ease: 'power3' });
-        const qy = gsap.quickTo(art, 'y', { duration: 0.6, ease: 'power3' });
-        const qr = gsap.quickTo(art, 'rotation', { duration: 0.6, ease: 'power3' });
-        card.addEventListener('pointermove', (e) => {
-          const r = card.getBoundingClientRect();
-          const nx = (e.clientX - r.left) / r.width - 0.5;
-          const ny = (e.clientY - r.top) / r.height - 0.5;
-          qx(nx * 22); qy(ny * 14); qr(nx * 5);
-        });
-        card.addEventListener('pointerleave', () => { qx(0); qy(0); qr(0); });
-      });
-    }
+    // (Đã bỏ hiệu ứng nghiêng ảnh theo con trỏ: nó buộc phải phóng to ảnh, làm ảnh bị cắt mép)
   }
 
   /* ======================================================================
