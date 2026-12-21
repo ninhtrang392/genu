@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="assets/css/style.css?v=20261213f" />
   <!-- Dùng chung giao diện tối giản của trang chủ (màu, font, nút, header, FAQ, phiếu, footer) -->
   <link rel="stylesheet" href="assets/css/home.css" />
-  <link rel="stylesheet" href="assets/css/support.css?v=20261221a" />
+  <link rel="stylesheet" href="assets/css/support.css?v=20261221b" />
   <script>
     // Ẩn nội dung intro cho tới khi GSAP chạy; nếu GSAP không tải được thì hiện lại.
     document.documentElement.classList.add('js');
@@ -317,8 +317,8 @@
 </section>
 
 <!-- ================= 5. TÀI LIỆU PHÁP LÝ (lưới thẻ kiểu gallery) =================
-     TODO: khi có bản duyệt, đổi <article class="doc-card is-soon"> thành <a class="doc-card" href="…pdf">,
-     bỏ thẻ "Sắp ra mắt" và aria-disabled. -->
+     Mỗi thẻ mở trang riêng của tài liệu (dieu-khoan-su-dung.html, chinh-sach-quyen-rieng-tu.html, …; giao diện ở legal.css).
+     TODO: khi tài liệu có bản chính thức, bỏ thẻ "Sắp ra mắt" ở đây và trên trang tài liệu đó. -->
 <section class="sec sp-sec sp-legal" id="phap-ly" aria-labelledby="legal-title">
   <div class="container">
     <header class="sp-head" data-reveal>
@@ -330,39 +330,39 @@
 
     <ul class="docs" role="list">
       <li data-pop>
-        <article class="doc-card is-soon" aria-disabled="true">
+        <a class="doc-card" href="dieu-khoan-su-dung.html">
           <div class="doc-paper" aria-hidden="true"><span class="doc-paper-h">Điều khoản sử dụng</span><i></i><i></i><i></i><i></i><i></i></div>
           <h3 class="doc-title">Điều khoản sử dụng</h3>
           <p class="doc-meta"><span class="soon-pill">Sắp ra mắt</span></p>
-        </article>
+        </a>
       </li>
       <li data-pop>
-        <article class="doc-card is-soon" aria-disabled="true">
+        <a class="doc-card" href="chinh-sach-quyen-rieng-tu.html">
           <div class="doc-paper" aria-hidden="true"><span class="doc-paper-h">Chính sách quyền riêng tư</span><i></i><i></i><i></i><i></i><i></i></div>
           <h3 class="doc-title">Chính sách quyền riêng tư</h3>
           <p class="doc-meta"><span class="soon-pill">Sắp ra mắt</span></p>
-        </article>
+        </a>
       </li>
       <li data-pop>
-        <article class="doc-card is-soon" aria-disabled="true">
+        <a class="doc-card" href="quyen-rieng-tu-tre-em.html">
           <div class="doc-paper" aria-hidden="true"><span class="doc-paper-h">Quyền riêng tư cho trẻ em</span><i></i><i></i><i></i><i></i><i></i></div>
           <h3 class="doc-title">Chính sách quyền riêng tư dành cho trẻ em</h3>
           <p class="doc-meta"><span class="soon-pill">Sắp ra mắt</span></p>
-        </article>
+        </a>
       </li>
       <li data-pop>
-        <article class="doc-card is-soon" aria-disabled="true">
+        <a class="doc-card" href="bao-hanh-doi-tra.html">
           <div class="doc-paper" aria-hidden="true"><span class="doc-paper-h">Bảo hành và đổi trả</span><i></i><i></i><i></i><i></i><i></i></div>
           <h3 class="doc-title">Chính sách bảo hành và đổi trả</h3>
           <p class="doc-meta"><span class="soon-pill">Sắp ra mắt</span></p>
-        </article>
+        </a>
       </li>
       <li data-pop>
-        <article class="doc-card is-soon" aria-disabled="true">
+        <a class="doc-card" href="dat-truoc-hoan-tien.html">
           <div class="doc-paper" aria-hidden="true"><span class="doc-paper-h">Đặt trước và hoàn tiền</span><i></i><i></i><i></i><i></i><i></i></div>
           <h3 class="doc-title">Chính sách đặt trước và hoàn tiền</h3>
           <p class="doc-meta"><span class="soon-pill">Sắp ra mắt</span></p>
-        </article>
+        </a>
       </li>
     </ul>
   </div>
@@ -468,7 +468,7 @@
     </nav>
     <nav aria-label="Hỗ trợ">
       <p class="footer-h">Hỗ trợ</p>
-      <ul><li><a href="ho-tro.html" aria-current="page">Hỗ trợ và pháp lý</a></li><li><a href="ho-tro.html#phap-ly">Chính sách riêng tư</a></li><li><a href="dat-truoc.html">Đặt trước &amp; tư vấn</a></li></ul>
+      <ul><li><a href="ho-tro.html" aria-current="page">Hỗ trợ và pháp lý</a></li><li><a href="chinh-sach-quyen-rieng-tu.html">Chính sách riêng tư</a></li><li><a href="dat-truoc.html">Đặt trước &amp; tư vấn</a></li></ul>
     </nav>
   </div>
   <p class="container footer-copy">© 2026 Genu. Làm bằng cả trái tim cho các bạn nhỏ.</p>

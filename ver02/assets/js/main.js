@@ -267,17 +267,32 @@
      HERO
      ====================================================================== */
   function heroIntro() {
-    const split = SplitText.create('.hero-title', { type: 'words,chars', charsClass: 'char', aria: 'auto' });
+    /* Tiêu đề thường: từng chữ bay lên, xoay, nảy.
+       Tiêu đề có data-intro-soft (vd. trang tài liệu pháp lý): từng từ hiện mờ dần, trượt nhẹ lên. */
+    const bouncy = $$('.hero-title:not([data-intro-soft])');
+    const softTitles = $$('.hero-title[data-intro-soft]');
+    const chars = bouncy.length ? SplitText.create(bouncy, { type: 'words,chars', charsClass: 'char', aria: 'auto' }).chars : [];
+    const softWords = softTitles.length ? SplitText.create(softTitles, { type: 'words', aria: 'auto' }).words : [];
+    const softRest = $$('[data-intro-soft]:not(.hero-title)');
     gsap.set('[data-intro]', { autoAlpha: 1 });
 
     const tl = gsap.timeline({ defaults: { ease: 'back.out(1.8)' } });
     tl.from('.site-header .nav', { y: -110, duration: 0.8, ease: 'back.out(1.4)', clearProps: 'transform' })
-      .from('.hero-badge', { scale: 0, rotate: -12, duration: 0.55 }, 0.25)
-      .from(split.chars, {
+      .from('.hero-badge', { scale: 0, rotate: -12, duration: 0.55 }, 0.25);
+    if (chars.length) {
+      tl.from(chars, {
         y: 70, scale: 0.3, autoAlpha: 0,
         rotate: () => gsap.utils.random(-30, 30),
         duration: 0.7, stagger: 0.028,
-      }, 0.35)
+      }, 0.35);
+    }
+    if (softWords.length) {
+      tl.from(softWords, { y: 14, autoAlpha: 0, duration: 0.9, stagger: 0.06, ease: 'power2.out' }, 0.35);
+    }
+    if (softRest.length) {
+      tl.from(softRest, { y: 10, autoAlpha: 0, duration: 0.7, stagger: 0.1, ease: 'power2.out' }, '-=0.5');
+    }
+    tl
       .from('.hero-lead', { y: 24, autoAlpha: 0, duration: 0.6, ease: 'power2.out' }, '-=0.45')
       .from('.hero-actions > *', { y: 24, scale: 0.8, autoAlpha: 0, stagger: 0.1, duration: 0.55, clearProps: 'transform' }, '-=0.35')
       .from('.hero-colors', { y: 20, autoAlpha: 0, duration: 0.5 }, 1.3)

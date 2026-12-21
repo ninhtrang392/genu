@@ -1,0 +1,56 @@
+/* ==========================================================================
+   GENU – Trang tài liệu pháp lý (ver02)
+   Dùng cho: dieu-khoan-su-dung.html, chinh-sach-quyen-rieng-tu.html, quyen-rieng-tu-tre-em.html,
+             bao-hanh-doi-tra.html, dat-truoc-hoan-tien.html
+   Nạp sau style.css + home.css + support.css (dùng lại .soon-pill).
+   Bố cục: tiêu đề → 2 cột (nội dung tài liệu | danh sách tài liệu khác).
+   ========================================================================== */
+
+/* ---------- Mở đầu ---------- */
+/* Tiêu đề cỡ vừa như các trang chính sách thường thấy (khoảng 22–32px), nằm trên 1 dòng ở màn hình rộng;
+   màn hình hẹp thì tự xuống dòng */
+.hero.lg-hero { display: block; min-height: 0; padding: 156px 0 40px; }
+.lg-hero .hero-title { max-width: none; margin: 0; font-size: clamp(22px, 2.2vw, 32px); font-weight: 700; line-height: 1.25; letter-spacing: -.02em; text-wrap: wrap; }
+.lg-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin: 14px 0 0; font-size: 14px; color: var(--ink-2); }
+
+/* ---------- Thân trang ---------- */
+.sec.lg-body { --bg: var(--tint); padding: 56px 0 120px; }
+.lg-grid { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 40px; align-items: start; }
+
+/* Nội dung tài liệu (văn bản dài) */
+/* align-self: stretch → ô nội dung luôn cao ít nhất bằng cột phải (cột phải vẫn sticky khi nội dung dài hơn) */
+.lg-doc { align-self: stretch; padding: 48px 56px; border-radius: 28px; background: #fff; }
+.lg-doc h2 { margin: 40px 0 12px; font: 700 22px/1.3 var(--font-h); letter-spacing: -.015em; }
+.lg-doc h2:first-child { margin-top: 0; }
+.lg-doc h3 { margin: 28px 0 8px; font: 600 18px/1.35 var(--font-h); }
+.lg-doc p, .lg-doc li { font-size: 16px; line-height: 1.7; color: var(--ink-2); }
+.lg-doc p { margin: 0 0 14px; }
+.lg-doc ul, .lg-doc ol { margin: 0 0 14px; padding-left: 22px; }
+.lg-doc a { color: var(--blue); }
+
+/* Cột phải: tài liệu khác */
+.lg-side { position: sticky; top: 112px; padding: 24px; border-radius: 24px; background: #fff; }
+.lg-side-h { margin: 0 0 12px; font: 700 15px/1.3 var(--font-h); }
+.lg-list { display: flex; flex-direction: column; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.lg-list a {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border-radius: 12px;
+  color: var(--ink); font: 500 15px/1.4 var(--font-h); text-decoration: none; transition: background .2s, color .2s;
+}
+.lg-list a .ic { width: 16px; height: 16px; flex: none; opacity: 0; transform: translateX(-4px); transition: opacity .2s, transform .2s; }
+.lg-list a:hover { background: var(--gray); }
+.lg-list a:hover .ic { opacity: 1; transform: none; }
+.lg-list a[aria-current="page"] { background: var(--tint); color: var(--blue); font-weight: 600; }
+.lg-back { display: inline-flex; align-items: center; gap: 8px; margin-top: 16px; padding: 0 12px; color: var(--ink-2); font: 500 14px/1.4 var(--font-h); text-decoration: none; }
+.lg-back .ic { width: 16px; height: 16px; transform: rotate(180deg); }
+.lg-back:hover { color: var(--blue); }
+
+@media (max-width: 899px) {
+  .hero.lg-hero { padding: 136px 0 32px; }
+  .sec.lg-body { padding: 40px 0 88px; }
+  .lg-grid { grid-template-columns: 1fr; gap: 24px; }
+  .lg-doc { padding: 32px 24px; border-radius: 22px; }
+  .lg-side { position: static; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lg-list a, .lg-list a .ic { transition: none; }
+}
