@@ -67,11 +67,59 @@
    2. CÂU HỎI THƯỜNG GẶP
    ========================================================================== */
 .sp-faq { --bg: #fff; }
-.sp-faq-list { position: relative; gap: 12px; }
-.sp-faq .faq-item { border-radius: 20px; box-shadow: none; }
-.sp-faq .faq-q { min-height: 68px; padding: 14px 16px 14px 24px; font-size: 17px; }
-.sp-faq .faq-a-inner { padding: 0 24px 22px; max-width: 760px; font-size: 16px; line-height: 1.6; }
-.sp-faq .faq-a-inner a { color: var(--blue); font-weight: 600; }
+
+/* Nhóm câu hỏi: khung lớn, bấm tiêu đề để mở/đóng (support.js) */
+.fq-groups { display: flex; flex-direction: column; gap: 16px; max-width: 1000px; margin: 0 auto; }
+.fq-group {
+  background: #fff; border: 1px solid var(--line); border-radius: 20px;
+  transition: box-shadow .3s;
+}
+.fq-group.is-open { box-shadow: 0 12px 32px -18px rgba(11, 18, 32, .22); }
+.fq-group-h { margin: 0; font-size: inherit; }
+.fq-group-q {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  width: 100%; min-height: 72px; padding: 14px 18px 14px 24px;
+  background: none; border: 0; border-radius: 20px; cursor: pointer; text-align: left;
+  font: 600 18px/1.35 var(--font-h); letter-spacing: -.01em; color: var(--ink);
+  transition: color .25s;
+}
+.fq-group-q:hover, .fq-group.is-open .fq-group-q { color: var(--blue); }
+.fq-group-q:focus-visible { outline-offset: -6px; }
+.fq-chev {
+  display: grid; place-items: center; width: 36px; height: 36px; flex: none; border-radius: 50%;
+  background: var(--tint); color: var(--blue);
+  transition: background-color .25s, transform .4s cubic-bezier(.2, .8, .2, 1);
+}
+.fq-chev .ic { width: 18px; height: 18px; stroke-width: 2.4; }
+.fq-group-q:hover .fq-chev { background: #DCE6FF; }
+.fq-group.is-open .fq-chev { background: #DCE6FF; transform: rotate(180deg); }
+.fq-panel { overflow: hidden; }
+.js .fq-group:not(.is-open) .fq-panel { height: 0; }
+.fq-list { display: flex; flex-direction: column; gap: 10px; padding: 0 16px 16px; }
+
+/* Từng câu hỏi trong nhóm: thẻ nhỏ, dấu + / − bên phải */
+.qa { border: 1px solid var(--line); border-radius: 14px; background: #fff; }
+.qa-h { margin: 0; font-size: inherit; }
+.qa-q {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  width: 100%; min-height: 56px; padding: 14px 18px 14px 20px;
+  background: none; border: 0; border-radius: 14px; cursor: pointer; text-align: left;
+  font: 500 16px/1.45 var(--font-h); color: var(--ink);
+}
+.qa-q:hover { color: var(--blue); }
+.qa-q:focus-visible { outline-offset: -4px; }
+.qa-ic { position: relative; width: 14px; height: 14px; flex: none; color: var(--blue); }
+.qa-ic::before, .qa-ic::after {
+  content: ""; position: absolute; left: 50%; top: 50%; width: 12px; height: 2px; margin: -1px 0 0 -6px;
+  border-radius: 2px; background: currentColor; transition: transform .3s cubic-bezier(.2, .8, .2, 1);
+}
+.qa-ic::after { transform: rotate(90deg); }
+.qa.is-open .qa-ic::after { transform: rotate(90deg) scaleX(0); }
+.qa-a { overflow: hidden; }
+.js .qa:not(.is-open) .qa-a { height: 0; }
+.qa-a-inner { padding: 0 20px 16px; max-width: 820px; font-size: 14.5px; line-height: 1.6; color: var(--ink-2); }
+.qa-a-inner p { margin: 0; }
+.qa-a-inner a { color: var(--blue); font-weight: 600; }
 
 /* ==========================================================================
    3. AN TOÀN VÀ QUYỀN RIÊNG TƯ: ba dòng cam kết chữ lớn
@@ -248,6 +296,10 @@
   .pledge-ic { width: 32px; height: 32px; padding: 8px; }
   .pledge-text { font-size: 16px; }
   .ask-fields { grid-template-columns: 1fr; gap: 6px; }
+  .fq-group-q { min-height: 64px; padding: 12px 14px 12px 18px; font-size: 16.5px; }
+  .fq-list { padding: 0 10px 10px; gap: 8px; }
+  .qa-q { padding: 12px 14px 12px 16px; font-size: 15px; }
+  .qa-a-inner { padding: 0 16px 14px; font-size: 14px; }
   .sp-pending { flex-direction: column; }
 }
 

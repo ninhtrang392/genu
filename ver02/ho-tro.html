@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="assets/css/style.css?v=20261213f" />
   <!-- Dùng chung giao diện tối giản của trang chủ (màu, font, nút, header, FAQ, phiếu, footer) -->
   <link rel="stylesheet" href="assets/css/home.css" />
-  <link rel="stylesheet" href="assets/css/support.css?v=20261213j" />
+  <link rel="stylesheet" href="assets/css/support.css?v=20261221a" />
   <script>
     // Ẩn nội dung intro cho tới khi GSAP chạy; nếu GSAP không tải được thì hiện lại.
     document.documentElement.classList.add('js');
@@ -38,6 +38,7 @@
     <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
     <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
     <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
     <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
     <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1Z"/><path d="m9 12 2 2 4-4"/></symbol>
@@ -86,7 +87,7 @@
             <span class="reel-tag">Hỏi đáp</span>
           </span>
           <span class="reel-meta"><span class="reel-title">Câu hỏi thường gặp</span><span class="reel-num">01</span></span>
-          <span class="reel-sub">6 câu hỏi bố mẹ hay hỏi</span>
+          <span class="reel-sub">4 nhóm, 19 câu hỏi bố mẹ hay hỏi</span>
         </a>
       </li>
       <li>
@@ -123,8 +124,11 @@
   </div>
 </section>
 
-<!-- ================= 2. CÂU HỎI THƯỜNG GẶP =================
-     Thêm câu hỏi: chép 1 khối .faq-item, đổi id "faq-…" (ở cả aria-controls và id của .faq-a). -->
+<!-- ================= 2. CÂU HỎI THƯỜNG GẶP (chia theo nhóm) =================
+     Mỗi nhóm là một khối .fq-group: bấm tiêu đề nhóm để mở/đóng. Nhóm mở sẵn khi tải trang: thêm class "is-open",
+     aria-expanded="true" và bỏ thuộc tính inert ở .fq-panel. Bên trong, mỗi câu hỏi là một .qa: mặc định chỉ hiện câu hỏi, bấm vào mới mở câu trả lời.
+     Thêm câu hỏi: chép 1 khối .qa trong nhóm, đổi id "qa-…" (ở cả aria-controls và id của .qa-a).
+     Thêm nhóm: chép 1 khối .fq-group, đổi các id "fq-…". Tương tác nằm ở support.js. -->
 <section class="sec sp-sec sp-faq" id="cau-hoi" aria-labelledby="faq-title">
   <div class="container">
     <header class="sp-head is-center" data-reveal>
@@ -133,30 +137,110 @@
       </div>
     </header>
 
-    <div class="faq-list sp-faq-list" data-reveal>
-      <div class="faq-item is-open">
-        <h3><button class="faq-q" type="button" aria-expanded="true" aria-controls="faq-1">Genu dành cho bé mấy tuổi?<span class="faq-icon"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></span></button></h3>
-        <div class="faq-a" id="faq-1" role="region"><div class="faq-a-inner"><p>Giai đoạn 1 dành cho bé tiểu học, khoảng 6 đến 11 tuổi. Giai đoạn 2 thêm phần trợ lý cá nhân và học STEM cho bé lớn hơn.</p></div></div>
+    <div class="fq-groups" data-reveal>
+      <div class="fq-group is-open" id="fq-kham-pha">
+        <h3 class="fq-group-h"><button class="fq-group-q" type="button" id="fq-kham-pha-btn" aria-expanded="true" aria-controls="fq-kham-pha-list">Tìm hiểu về Genu<span class="fq-chev"><svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg></span></button></h3>
+        <div class="fq-panel" id="fq-kham-pha-list" role="region" aria-labelledby="fq-kham-pha-btn">
+          <div class="fq-list">
+            <div class="qa">
+              <h4 class="qa-h"><button class="qa-q" type="button" aria-expanded="false" aria-controls="qa-1">Genu phù hợp với trẻ ở độ tuổi nào?<span class="qa-ic" aria-hidden="true"></span></button></h4>
+              <div class="qa-a" id="qa-1" role="region" inert><div class="qa-a-inner"><p>Giai đoạn 1 dành cho bé tiểu học, khoảng 6 đến 11 tuổi. Giai đoạn 2 thêm phần trợ lý cá nhân và học STEM cho bé lớn hơn.</p></div></div>
+            </div>
+            <div class="qa">
+              <h4 class="qa-h"><button class="qa-q" type="button" aria-expanded="false" aria-controls="qa-2">Genu có thể hỗ trợ con học những môn nào?<span class="qa-ic" aria-hidden="true"></span></button></h4>
+              <div class="qa-a" id="qa-2" role="region" inert><div class="qa-a-inner"><!-- TODO: thay bằng câu trả lời thật --><p>Nội dung đang được cập nhật.</p></div></div>
+            </div>
+            <div class="qa">
+              <h4 class="qa-h"><button class="qa-q" type="button" aria-expanded="false" aria-controls="qa-3">Genu hướng dẫn con học như thế nào?<span class="qa-ic" aria-hidden="true"></span></button></h4>
+              <div class="qa-a" id="qa-3" role="region" inert><div class="qa-a-inner"><!-- TODO: thay bằng câu trả lời thật --><p>Nội dung đang được cập nhật.</p></div></div>
+            </div>
+            <div class="qa">
+              <h4 class="qa-h"><button class="qa-q" type="button" aria-expanded="false" aria-controls="qa-4">Con có thể tự học cùng Genu mà không cần bố mẹ ngồi bên cạnh không?<span class="qa-ic" aria-hidden="true"></span></button></h4>
+              <div class="qa-a" id="qa-4" role="region" inert><div class="qa-a-inner"><!-- TODO: thay bằng câu trả lời thật --><p>Nội dung đang được cập nhật.</p></div></div>
+            </div>
+            <div class="qa">
+              <h4 class="qa-h"><button class="qa-q" type="button" aria-expanded="false" aria-controls="qa-5">Con có cần điện thoại hay máy tính để học cùng Genu không?<span class="qa-ic" aria-hidden="true"></span></button></h4>
+              <div class="qa-a" id="qa-5" role="region" inert><div class="qa-a-inner"><p>Không. Con học bằng giọng nói trực tiếp với Genu. Ứng dụng chỉ dành cho bố mẹ.</p></div></div>
+            </div>
+            <div class="qa">
+              <h4 class="qa-h"><button class="qa-q" type="button" aria-expanded="false" aria-controls="qa-6">Bố mẹ có thể theo dõi và quản lý việc học của con không?<span class="qa-ic" aria-hidden="true"></span></button></h4>
+              <div class="qa-a" id="qa-6" role="region" inert><div class="qa-a-inner"><!-- TODO: thay bằng câu trả lời thật --><p>Nội dung đang được cập nhật.</p></div></div>
+            </div>
+            <div class="qa">
+              <h4 class="qa-h"><button class="qa-q" type="button" aria-expanded="false" aria-controls="qa-7">Gia đình có nhiều con có thể sử dụng chung một robot Genu không?<span class="qa-ic" aria-hidden="true"></span></button></h4>
+              <div class="qa-a" id="qa-7" role="region" inert><div class="qa-a-inner"><!-- TODO: thay bằng câu trả lời thật --><p>Nội dung đang được cập nhật.</p></div></div>
+            </div>
+            <div class="qa">
+              <h4 class="qa-h"><button class="qa-q" type="button" aria-expanded="false" aria-controls="qa-8">Genu có cần kết nối internet không?<span class="qa-ic" aria-hidden="true"></span></button></h4>
+              <div class="qa-a" id="qa-8" role="region" inert><div class="qa-a-inner"><!-- TODO: thay bằng câu trả lời thật --><p>Nội dung đang được cập nhật.</p></div></div>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="faq-item">
-        <h3><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-2">Con có cần điện thoại hay máy tính để học không?<span class="faq-icon"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></span></button></h3>
-        <div class="faq-a" id="faq-2" role="region"><div class="faq-a-inner"><!-- TODO: thay bằng câu trả lời thật --><p>Câu trả lời đang được cập nhật.</p></div></div>
+      <div class="fq-group" id="fq-an-toan-su-dung">
+        <h3 class="fq-group-h"><button class="fq-group-q" type="button" id="fq-an-toan-su-dung-btn" aria-expanded="false" aria-controls="fq-an-toan-su-dung-list">An toàn sử dụng<span class="fq-chev"><svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg></span></button></h3>
+        <div class="fq-panel" id="fq-an-toan-su-dung-list" role="region" aria-labelledby="fq-an-toan-su-dung-btn" inert>
+          <div class="fq-list">
+            <div class="qa">
+              <h4 class="qa-h"><button class="qa-q" type="button" aria-expanded="false" aria-controls="qa-9">Genu có trả lời những nội dung không phù hợp với trẻ không?<span class="qa-ic" aria-hidden="true"></span></button></h4>
+              <div class="qa-a" id="qa-9" role="region" inert><div class="qa-a-inner"><p>Genu chỉ trả lời trong phạm vi phù hợp với lứa tuổi tiểu học.</p></div></div>
+            </div>
+            <div class="qa">
+              <h4 class="qa-h"><button class="qa-q" type="button" aria-expanded="false" aria-controls="qa-10">Genu có ghi âm con không, dữ liệu được lưu ở đâu?<span class="qa-ic" aria-hidden="true"></span></button></h4>
+              <div class="qa-a" id="qa-10" role="region" inert><div class="qa-a-inner"><!-- TODO: thay bằng câu trả lời thật --><p>Nội dung đang được cập nhật. Xem thêm mục <a href="#an-toan">An toàn và quyền riêng tư</a>.</p></div></div>
+            </div>
+            <div class="qa">
+              <h4 class="qa-h"><button class="qa-q" type="button" aria-expanded="false" aria-controls="qa-11">Bố mẹ có thể tắt micro của Genu không?<span class="qa-ic" aria-hidden="true"></span></button></h4>
+              <div class="qa-a" id="qa-11" role="region" inert><div class="qa-a-inner"><p>Có. Bố mẹ tắt micro bất cứ lúc nào, Genu không nghe khi bạn không muốn.</p></div></div>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="faq-item">
-        <h3><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-3">Genu có cần kết nối internet không?<span class="faq-icon"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></span></button></h3>
-        <div class="faq-a" id="faq-3" role="region"><div class="faq-a-inner"><!-- TODO: thay bằng câu trả lời thật --><p>Câu trả lời đang được cập nhật.</p></div></div>
+      <div class="fq-group" id="fq-quyen-loi">
+        <h3 class="fq-group-h"><button class="fq-group-q" type="button" id="fq-quyen-loi-btn" aria-expanded="false" aria-controls="fq-quyen-loi-list">Quyền lợi khách hàng<span class="fq-chev"><svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg></span></button></h3>
+        <div class="fq-panel" id="fq-quyen-loi-list" role="region" aria-labelledby="fq-quyen-loi-btn" inert>
+          <div class="fq-list">
+            <div class="qa">
+              <h4 class="qa-h"><button class="qa-q" type="button" aria-expanded="false" aria-controls="qa-12">Genu được bảo hành bao lâu?<span class="qa-ic" aria-hidden="true"></span></button></h4>
+              <div class="qa-a" id="qa-12" role="region" inert><div class="qa-a-inner"><!-- TODO: thay bằng câu trả lời thật --><p>Nội dung đang được cập nhật. Xem thêm mục <a href="#bao-hanh">Bảo hành và đổi trả</a>.</p></div></div>
+            </div>
+            <div class="qa">
+              <h4 class="qa-h"><button class="qa-q" type="button" aria-expanded="false" aria-controls="qa-13">Nếu Genu hỏng thì sửa ở đâu?<span class="qa-ic" aria-hidden="true"></span></button></h4>
+              <div class="qa-a" id="qa-13" role="region" inert><div class="qa-a-inner"><!-- TODO: thay bằng câu trả lời thật --><p>Nội dung đang được cập nhật. Xem thêm mục <a href="#bao-hanh">Bảo hành và đổi trả</a>.</p></div></div>
+            </div>
+            <div class="qa">
+              <h4 class="qa-h"><button class="qa-q" type="button" aria-expanded="false" aria-controls="qa-14">Tôi có thể đổi trả Genu trong trường hợp nào?<span class="qa-ic" aria-hidden="true"></span></button></h4>
+              <div class="qa-a" id="qa-14" role="region" inert><div class="qa-a-inner"><!-- TODO: thay bằng câu trả lời thật --><p>Nội dung đang được cập nhật.</p></div></div>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="faq-item">
-        <h3><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-4">Genu có ghi âm con không, dữ liệu lưu ở đâu?<span class="faq-icon"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></span></button></h3>
-        <div class="faq-a" id="faq-4" role="region"><div class="faq-a-inner"><!-- TODO: thay bằng câu trả lời thật --><p>Câu trả lời đang được cập nhật. Xem thêm mục <a href="#an-toan">An toàn và quyền riêng tư</a>.</p></div></div>
-      </div>
-      <div class="faq-item">
-        <h3><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-5">Genu bảo hành bao lâu?<span class="faq-icon"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></span></button></h3>
-        <div class="faq-a" id="faq-5" role="region"><div class="faq-a-inner"><!-- TODO: thay bằng câu trả lời thật --><p>Câu trả lời đang được cập nhật. Xem thêm mục <a href="#bao-hanh">Bảo hành và đổi trả</a>.</p></div></div>
-      </div>
-      <div class="faq-item">
-        <h3><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-6">Nếu Genu hỏng thì sửa ở đâu?<span class="faq-icon"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></span></button></h3>
-        <div class="faq-a" id="faq-6" role="region"><div class="faq-a-inner"><!-- TODO: thay bằng câu trả lời thật --><p>Câu trả lời đang được cập nhật. Xem thêm mục <a href="#bao-hanh">Bảo hành và đổi trả</a>.</p></div></div>
+      <div class="fq-group" id="fq-ho-tro-su-dung">
+        <h3 class="fq-group-h"><button class="fq-group-q" type="button" id="fq-ho-tro-su-dung-btn" aria-expanded="false" aria-controls="fq-ho-tro-su-dung-list">Hỗ trợ sử dụng<span class="fq-chev"><svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg></span></button></h3>
+        <div class="fq-panel" id="fq-ho-tro-su-dung-list" role="region" aria-labelledby="fq-ho-tro-su-dung-btn" inert>
+          <div class="fq-list">
+            <div class="qa">
+              <h4 class="qa-h"><button class="qa-q" type="button" aria-expanded="false" aria-controls="qa-15">Nếu gặp khó khăn khi cài đặt và sử dụng Genu, tôi có thể liên hệ với đội ngũ hỗ trợ Genu bằng cách nào?<span class="qa-ic" aria-hidden="true"></span></button></h4>
+              <div class="qa-a" id="qa-15" role="region" inert><div class="qa-a-inner"><!-- TODO: thay bằng câu trả lời thật --><p>Nội dung đang được cập nhật.</p></div></div>
+            </div>
+            <div class="qa">
+              <h4 class="qa-h"><button class="qa-q" type="button" aria-expanded="false" aria-controls="qa-16">Đội ngũ hỗ trợ Genu làm việc trong khung giờ nào?<span class="qa-ic" aria-hidden="true"></span></button></h4>
+              <div class="qa-a" id="qa-16" role="region" inert><div class="qa-a-inner"><!-- TODO: thay bằng câu trả lời thật --><p>Nội dung đang được cập nhật.</p></div></div>
+            </div>
+            <div class="qa">
+              <h4 class="qa-h"><button class="qa-q" type="button" aria-expanded="false" aria-controls="qa-17">Nếu phát hiện Genu phản hồi sai hoặc có nội dung không phù hợp, tôi có thể báo cáo ở đâu?<span class="qa-ic" aria-hidden="true"></span></button></h4>
+              <div class="qa-a" id="qa-17" role="region" inert><div class="qa-a-inner"><!-- TODO: thay bằng câu trả lời thật --><p>Nội dung đang được cập nhật.</p></div></div>
+            </div>
+            <div class="qa">
+              <h4 class="qa-h"><button class="qa-q" type="button" aria-expanded="false" aria-controls="qa-18">Tôi có thể gửi góp ý hoặc đề xuất tính năng cho Genu bằng cách nào?<span class="qa-ic" aria-hidden="true"></span></button></h4>
+              <div class="qa-a" id="qa-18" role="region" inert><div class="qa-a-inner"><!-- TODO: thay bằng câu trả lời thật --><p>Nội dung đang được cập nhật.</p></div></div>
+            </div>
+            <div class="qa">
+              <h4 class="qa-h"><button class="qa-q" type="button" aria-expanded="false" aria-controls="qa-19">Tôi cần cung cấp những thông tin gì khi yêu cầu hỗ trợ kỹ thuật?<span class="qa-ic" aria-hidden="true"></span></button></h4>
+              <div class="qa-a" id="qa-19" role="region" inert><div class="qa-a-inner"><!-- TODO: thay bằng câu trả lời thật --><p>Nội dung đang được cập nhật.</p></div></div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -395,6 +479,6 @@
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
 <script src="assets/js/main.js"></script>
-<script src="assets/js/support.js?v=20261213i"></script>
+<script src="assets/js/support.js?v=20261221a"></script>
 </body>
 </html>

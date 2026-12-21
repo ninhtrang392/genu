@@ -16,13 +16,42 @@
   if (hasGsap && window.ScrollTrigger) gsap.registerPlugin(ScrollTrigger);
 
   /* ======================================================================
-     CÂU HỎI MỞ SẴN: main.js đóng mọi câu hỏi khi tải trang → mở lại câu nào có aria-expanded="true"
+     CÂU HỎI THƯỜNG GẶP THEO NHÓM
+     - Bấm tiêu đề nhóm (.fq-group-q): mở/đóng cả nhóm, các nhóm khác giữ nguyên.
+     - Bấm câu hỏi (.qa-q): thu gọn/mở câu trả lời đó.
+     Trạng thái đóng/mở do class "is-open" quyết định (CSS đặt chiều cao 0 khi đóng);
+     GSAP chỉ làm mượt phần chiều cao rồi trả lại cho CSS.
      ====================================================================== */
-  $$('.sp-faq .faq-q[aria-expanded="true"]').forEach((btn) => {
+  const refreshST = () => { if (hasGsap && window.ScrollTrigger) ScrollTrigger.refresh(); };
+  const toggleBlock = (item, btn, panel, open, inertWhenClosed) => {
+    btn.setAttribute('aria-expanded', String(open));
+    if (open && inertWhenClosed) panel.removeAttribute('inert');
+    const done = () => {
+      if (!open && inertWhenClosed) panel.setAttribute('inert', '');
+      refreshST();
+    };
+    if (!anim) { item.classList.toggle('is-open', open); done(); return; }
+    const from = panel.offsetHeight;
+    item.classList.toggle('is-open', open);
+    gsap.fromTo(panel, { height: from }, {
+      height: open ? 'auto' : 0,
+      duration: open ? 0.5 : 0.32,
+      ease: open ? 'power3.out' : 'power2.inOut',
+      overwrite: true,
+      onComplete: () => { gsap.set(panel, { clearProps: 'height' }); done(); },
+    });
+  };
+  // GSAP không tải được → trang bỏ class "js" và hiện hết nội dung: bỏ inert để vẫn bấm được liên kết bên trong
+  if (!hasGsap) $$('.fq-panel[inert], .qa-a[inert]').forEach((p) => p.removeAttribute('inert'));
+  $$('.fq-group-q').forEach((btn) => {
+    const item = btn.closest('.fq-group');
     const panel = document.getElementById(btn.getAttribute('aria-controls'));
-    panel.setAttribute('aria-hidden', 'false');
-    panel.style.height = 'auto';
-    if (hasGsap) gsap.set(btn.querySelector('.faq-icon'), { rotate: 135 });
+    btn.addEventListener('click', () => toggleBlock(item, btn, panel, btn.getAttribute('aria-expanded') !== 'true', true));
+  });
+  $$('.qa-q').forEach((btn) => {
+    const item = btn.closest('.qa');
+    const panel = document.getElementById(btn.getAttribute('aria-controls'));
+    btn.addEventListener('click', () => toggleBlock(item, btn, panel, btn.getAttribute('aria-expanded') !== 'true', true));
   });
 
   /* ======================================================================
