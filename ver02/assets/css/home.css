@@ -271,7 +271,13 @@ h1, h2, h3 { font-weight: 700; letter-spacing: -.025em; }
 .faq-pledge { background: var(--gray); border: 1px dashed rgba(11, 18, 32, .22); border-radius: 22px; }
 .faq-pledge h3 { font-size: 17px; }
 .faq-pledge p { font-size: 15px; }
-.faq-more { margin-top: 8px; }
+.faq-more { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin-top: 24px; }
+/* Liên kết chữ xanh, không viền/không nền */
+.faq-more-link { display: inline-flex; align-items: center; gap: 8px; font: 600 16px/1.4 var(--font-h); color: var(--blue); text-decoration: none; }
+.faq-more-link .ic { width: 18px; height: 18px; transition: transform .2s ease; }
+.faq-more-link:hover { color: var(--blue-d); text-decoration: underline; text-underline-offset: 3px; }
+.faq-more-link:hover .ic { transform: translateX(4px); }
+.faq-more-link:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 4px; }
 
 /* ==========================================================================
    CTA + FOOTER
