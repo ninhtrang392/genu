@@ -179,36 +179,25 @@
 .bento-bot { position: absolute; right: 4%; bottom: -8%; width: 38%; max-width: 260px; height: auto; pointer-events: none; }
 
 /* ==========================================================================
-   5. TÀI LIỆU PHÁP LÝ: lưới thẻ tài liệu
+   5. TÀI LIỆU PHÁP LÝ: danh sách dòng, bấm cả dòng để mở
    ========================================================================== */
 .sp-legal { --bg: var(--tint); }
-.docs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
-.docs > li { display: flex; }
-.doc-card {
-  display: flex; flex-direction: column; width: 100%; padding: 14px 14px 18px; border-radius: 24px;
-  background: #fff; color: var(--ink); text-decoration: none;
-  transition: transform .3s ease, box-shadow .3s;
+.docs { margin: 0; padding: 0; list-style: none; border-top: 1px solid rgba(37, 87, 240, .18); }
+.docs > li { border-bottom: 1px solid rgba(37, 87, 240, .18); }
+.doc-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 24px 0;
+  color: var(--ink); text-decoration: none; transition: padding .3s ease;
 }
-.doc-card:hover { transform: translateY(-4px); box-shadow: 0 24px 48px -22px rgba(37, 87, 240, .35); }
-.doc-paper {
-  position: relative; display: flex; flex-direction: column; gap: 8px; aspect-ratio: 4 / 4.4; padding: 22px 18px;
-  border-radius: 16px; background: var(--gray); overflow: hidden;
-  transition: transform .45s cubic-bezier(.34, 1.56, .64, 1);
+.doc-title { margin: 0; font: 600 20px/1.4 var(--font-h); letter-spacing: -.01em; transition: color .2s; }
+.doc-desc { margin: 4px 0 0; font-size: 16px; line-height: 1.55; color: var(--ink-2); }
+.doc-go {
+  display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 50%;
+  background: #fff; color: var(--blue); transition: background .2s, color .2s;
 }
-/* Góc giấy gấp */
-.doc-paper::after {
-  content: ""; position: absolute; top: 0; right: 0; width: 28px; height: 28px;
-  background: linear-gradient(225deg, var(--tint) 50%, #DCE4F5 50%);
-  border-bottom-left-radius: 8px;
-}
-.doc-paper-h { margin-bottom: 6px; padding-right: 22px; font: 700 13px/1.3 var(--font-h); letter-spacing: -.01em; color: var(--ink); }
-.doc-paper i { display: block; height: 6px; border-radius: 3px; background: rgba(11, 18, 32, .09); }
-.doc-paper i:nth-child(3n + 2) { width: 86%; }
-.doc-paper i:nth-child(3n + 3) { width: 64%; }
-.doc-card:hover .doc-paper { transform: rotate(-2deg) translateY(-4px); }
-.doc-title { margin: 16px 4px 10px; font: 600 15px/1.4 var(--font-h); letter-spacing: -.01em; }
-.doc-meta { margin: auto 4px 0; }
-.doc-card.is-soon { cursor: default; }
+.doc-go .ic { width: 20px; height: 20px; }
+.doc-row:hover { padding-left: 12px; }
+.doc-row:hover .doc-title { color: var(--blue); }
+.doc-row:hover .doc-go { background: var(--blue); color: #fff; }
 
 /* ==========================================================================
    6. LIÊN HỆ: phiếu gửi câu hỏi + popup cảm ơn
@@ -267,9 +256,6 @@
 /* ==========================================================================
    RESPONSIVE
    ========================================================================== */
-@media (max-width: 1100px) {
-  .docs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
 @media (max-width: 899px) {
   .sp-sec { padding: 88px 0; }
   .hero.sp-hero { padding: 136px 0 72px; }
@@ -290,7 +276,9 @@
   .bento { grid-template-columns: 1fr; }
   .bento-tile.is-lg { grid-column: auto; padding-right: 26px; padding-bottom: 150px; }
   .bento-bot { width: 44%; bottom: -10%; }
-  .docs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .doc-row { gap: 16px; padding: 18px 0; }
+  .doc-title { font-size: 17px; }
+  .doc-desc { font-size: 15px; }
   .pledge { grid-template-columns: 1fr auto; }
   .pledge-num { grid-column: 1 / -1; }
   .pledge-ic { width: 32px; height: 32px; padding: 8px; }
@@ -305,5 +293,5 @@
 
 @media (prefers-reduced-motion: reduce) {
   .bento-tile.is-pending .bento-v::before { animation: none; }
-  .reel-art img, .doc-paper { transition: none; }
+  .reel-art img, .doc-row { transition: none; }
 }

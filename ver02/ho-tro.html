@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="assets/css/style.css?v=20261213f" />
   <!-- Dùng chung giao diện tối giản của trang chủ (màu, font, nút, header, FAQ, phiếu, footer) -->
   <link rel="stylesheet" href="assets/css/home.css" />
-  <link rel="stylesheet" href="assets/css/support.css?v=20261221b" />
+  <link rel="stylesheet" href="assets/css/support.css?v=20261229b" />
   <script>
     // Ẩn nội dung intro cho tới khi GSAP chạy; nếu GSAP không tải được thì hiện lại.
     document.documentElement.classList.add('js');
@@ -125,7 +125,7 @@
 </section>
 
 <!-- ================= 2. CÂU HỎI THƯỜNG GẶP (chia theo nhóm) =================
-     Mỗi nhóm là một khối .fq-group: bấm tiêu đề nhóm để mở/đóng. Nhóm mở sẵn khi tải trang: thêm class "is-open",
+     Mỗi nhóm là một khối .fq-group: bấm tiêu đề nhóm để mở/đóng. Mặc định mọi nhóm đều đóng; muốn một nhóm mở sẵn: thêm class "is-open",
      aria-expanded="true" và bỏ thuộc tính inert ở .fq-panel. Bên trong, mỗi câu hỏi là một .qa: mặc định chỉ hiện câu hỏi, bấm vào mới mở câu trả lời.
      Thêm câu hỏi: chép 1 khối .qa trong nhóm, đổi id "qa-…" (ở cả aria-controls và id của .qa-a).
      Thêm nhóm: chép 1 khối .fq-group, đổi các id "fq-…". Tương tác nằm ở support.js. -->
@@ -138,9 +138,9 @@
     </header>
 
     <div class="fq-groups" data-reveal>
-      <div class="fq-group is-open" id="fq-kham-pha">
-        <h3 class="fq-group-h"><button class="fq-group-q" type="button" id="fq-kham-pha-btn" aria-expanded="true" aria-controls="fq-kham-pha-list">Tìm hiểu về Genu<span class="fq-chev"><svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg></span></button></h3>
-        <div class="fq-panel" id="fq-kham-pha-list" role="region" aria-labelledby="fq-kham-pha-btn">
+      <div class="fq-group" id="fq-kham-pha">
+        <h3 class="fq-group-h"><button class="fq-group-q" type="button" id="fq-kham-pha-btn" aria-expanded="false" aria-controls="fq-kham-pha-list">Tìm hiểu về Genu<span class="fq-chev"><svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg></span></button></h3>
+        <div class="fq-panel" id="fq-kham-pha-list" role="region" aria-labelledby="fq-kham-pha-btn" inert>
           <div class="fq-list">
             <div class="qa">
               <h4 class="qa-h"><button class="qa-q" type="button" aria-expanded="false" aria-controls="qa-1">Genu phù hợp với trẻ ở độ tuổi nào?<span class="qa-ic" aria-hidden="true"></span></button></h4>
@@ -316,9 +316,9 @@
   </div>
 </section>
 
-<!-- ================= 5. TÀI LIỆU PHÁP LÝ (lưới thẻ kiểu gallery) =================
+<!-- ================= 5. TÀI LIỆU PHÁP LÝ (danh sách dòng) =================
      Mỗi thẻ mở trang riêng của tài liệu (dieu-khoan-su-dung.html, chinh-sach-quyen-rieng-tu.html, …; giao diện ở legal.css).
-     TODO: khi tài liệu có bản chính thức, bỏ thẻ "Sắp ra mắt" ở đây và trên trang tài liệu đó. -->
+     TODO: khi các tài liệu có bản chính thức, bỏ câu "Các tài liệu đang được hoàn thiện…" ở đầu phần này. -->
 <section class="sec sp-sec sp-legal" id="phap-ly" aria-labelledby="legal-title">
   <div class="container">
     <header class="sp-head" data-reveal>
@@ -328,40 +328,50 @@
       </div>
     </header>
 
-    <ul class="docs" role="list">
-      <li data-pop>
-        <a class="doc-card" href="dieu-khoan-su-dung.html">
-          <div class="doc-paper" aria-hidden="true"><span class="doc-paper-h">Điều khoản sử dụng</span><i></i><i></i><i></i><i></i><i></i></div>
-          <h3 class="doc-title">Điều khoản sử dụng</h3>
-          <p class="doc-meta"><span class="soon-pill">Sắp ra mắt</span></p>
+    <ul class="docs" role="list" data-reveal>
+      <li>
+        <a class="doc-row" href="dieu-khoan-su-dung.html">
+          <div class="doc-text">
+            <h3 class="doc-title">Điều khoản sử dụng</h3>
+            <p class="doc-desc">Các điều khoản khi bố mẹ mua, cài đặt và sử dụng robot Genu cùng ứng dụng dành cho bố mẹ.</p>
+          </div>
+          <span class="doc-go" aria-hidden="true"><svg class="ic"><use href="#i-arrow"/></svg></span>
         </a>
       </li>
-      <li data-pop>
-        <a class="doc-card" href="chinh-sach-quyen-rieng-tu.html">
-          <div class="doc-paper" aria-hidden="true"><span class="doc-paper-h">Chính sách quyền riêng tư</span><i></i><i></i><i></i><i></i><i></i></div>
-          <h3 class="doc-title">Chính sách quyền riêng tư</h3>
-          <p class="doc-meta"><span class="soon-pill">Sắp ra mắt</span></p>
+      <li>
+        <a class="doc-row" href="chinh-sach-quyen-rieng-tu.html">
+          <div class="doc-text">
+            <h3 class="doc-title">Chính sách quyền riêng tư</h3>
+            <p class="doc-desc">Genu thu thập những thông tin nào, dùng vào việc gì và bố mẹ quản lý dữ liệu của gia đình ra sao.</p>
+          </div>
+          <span class="doc-go" aria-hidden="true"><svg class="ic"><use href="#i-arrow"/></svg></span>
         </a>
       </li>
-      <li data-pop>
-        <a class="doc-card" href="quyen-rieng-tu-tre-em.html">
-          <div class="doc-paper" aria-hidden="true"><span class="doc-paper-h">Quyền riêng tư cho trẻ em</span><i></i><i></i><i></i><i></i><i></i></div>
-          <h3 class="doc-title">Chính sách quyền riêng tư dành cho trẻ em</h3>
-          <p class="doc-meta"><span class="soon-pill">Sắp ra mắt</span></p>
+      <li>
+        <a class="doc-row" href="quyen-rieng-tu-tre-em.html">
+          <div class="doc-text">
+            <h3 class="doc-title">Chính sách quyền riêng tư dành cho trẻ em</h3>
+            <p class="doc-desc">Cách Genu bảo vệ giọng nói, hình ảnh và kết quả học tập của con.</p>
+          </div>
+          <span class="doc-go" aria-hidden="true"><svg class="ic"><use href="#i-arrow"/></svg></span>
         </a>
       </li>
-      <li data-pop>
-        <a class="doc-card" href="bao-hanh-doi-tra.html">
-          <div class="doc-paper" aria-hidden="true"><span class="doc-paper-h">Bảo hành và đổi trả</span><i></i><i></i><i></i><i></i><i></i></div>
-          <h3 class="doc-title">Chính sách bảo hành và đổi trả</h3>
-          <p class="doc-meta"><span class="soon-pill">Sắp ra mắt</span></p>
+      <li>
+        <a class="doc-row" href="bao-hanh-doi-tra.html">
+          <div class="doc-text">
+            <h3 class="doc-title">Chính sách bảo hành và đổi trả</h3>
+            <p class="doc-desc">Thời gian bảo hành, phạm vi bảo hành và điều kiện đổi trả robot Genu.</p>
+          </div>
+          <span class="doc-go" aria-hidden="true"><svg class="ic"><use href="#i-arrow"/></svg></span>
         </a>
       </li>
-      <li data-pop>
-        <a class="doc-card" href="dat-truoc-hoan-tien.html">
-          <div class="doc-paper" aria-hidden="true"><span class="doc-paper-h">Đặt trước và hoàn tiền</span><i></i><i></i><i></i><i></i><i></i></div>
-          <h3 class="doc-title">Chính sách đặt trước và hoàn tiền</h3>
-          <p class="doc-meta"><span class="soon-pill">Sắp ra mắt</span></p>
+      <li>
+        <a class="doc-row" href="dat-truoc-hoan-tien.html">
+          <div class="doc-text">
+            <h3 class="doc-title">Chính sách đặt trước và hoàn tiền</h3>
+            <p class="doc-desc">Quy định khi đặt trước Genu, thời gian giao hàng và cách hoàn tiền nếu bố mẹ đổi ý.</p>
+          </div>
+          <span class="doc-go" aria-hidden="true"><svg class="ic"><use href="#i-arrow"/></svg></span>
         </a>
       </li>
     </ul>
