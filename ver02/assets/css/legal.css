@@ -23,7 +23,7 @@
 .lg-doc h2 { margin: 40px 0 12px; font: 700 22px/1.3 var(--font-h); letter-spacing: -.015em; }
 .lg-doc h2:first-child { margin-top: 0; }
 .lg-doc h3 { margin: 28px 0 8px; font: 600 18px/1.35 var(--font-h); }
-.lg-doc p, .lg-doc li { font-size: 16px; line-height: 1.7; color: var(--ink-2); }
+.lg-doc p, .lg-doc li { font-size: 16px; line-height: 1.7; color: var(--ink-2); text-align: justify; }
 .lg-doc p { margin: 0 0 14px; }
 .lg-doc ul, .lg-doc ol { margin: 0 0 14px; padding-left: 22px; }
 .lg-doc a { color: var(--blue); }
