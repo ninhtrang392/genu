@@ -119,6 +119,7 @@
 .js .qa:not(.is-open) .qa-a { height: 0; }
 .qa-a-inner { padding: 0 20px 16px; max-width: 820px; font-size: 14.5px; line-height: 1.6; color: var(--ink-2); }
 .qa-a-inner p { margin: 0; }
+.qa-a-inner p + p { margin-top: 10px; }
 .qa-a-inner a { color: var(--blue); font-weight: 600; }
 
 /* ==========================================================================
